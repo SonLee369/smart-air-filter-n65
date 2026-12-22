@@ -1,0 +1,448 @@
+{
+ "horizons": {
+  "1": {
+   "n": {
+    "train": 30714,
+    "val": 6582,
+    "test": 6582
+   },
+   "xgb_target": "log",
+   "test": {
+    "Persistence": {
+     "MAE": 8.9,
+     "RMSE": 15.87,
+     "R2": 0.777
+    },
+    "XGBoost": {
+     "MAE": 8.21,
+     "RMSE": 14.05,
+     "R2": 0.825
+    },
+    "LSTM": {
+     "MAE": 8.23,
+     "RMSE": 14.48,
+     "R2": 0.814
+    },
+    "GRU": {
+     "MAE": 8.21,
+     "RMSE": 14.55,
+     "R2": 0.813
+    }
+   },
+   "seasonal_naive_on_subset": {
+    "n": 6582,
+    "MAE": 21.42,
+    "RMSE": 31.32,
+    "R2": 0.131
+   },
+   "persistence_on_same_subset": {
+    "MAE": 8.9,
+    "RMSE": 15.87,
+    "R2": 0.777
+   },
+   "rnn_runs": {
+    "LSTM": [
+     {
+      "seed": 0,
+      "epochs": 10,
+      "MAE": 8.28,
+      "RMSE": 14.55,
+      "R2": 0.812
+     },
+     {
+      "seed": 1,
+      "epochs": 19,
+      "MAE": 8.26,
+      "RMSE": 14.47,
+      "R2": 0.814
+     },
+     {
+      "seed": 2,
+      "epochs": 11,
+      "MAE": 8.29,
+      "RMSE": 14.56,
+      "R2": 0.812
+     }
+    ],
+    "GRU": [
+     {
+      "seed": 0,
+      "epochs": 14,
+      "MAE": 8.21,
+      "RMSE": 14.47,
+      "R2": 0.814
+     },
+     {
+      "seed": 1,
+      "epochs": 17,
+      "MAE": 8.26,
+      "RMSE": 14.65,
+      "R2": 0.81
+     },
+     {
+      "seed": 2,
+      "epochs": 11,
+      "MAE": 8.27,
+      "RMSE": 14.62,
+      "R2": 0.811
+     }
+    ]
+   },
+   "rnn_seed_std_RMSE": {
+    "LSTM": 0.04,
+    "GRU": 0.08
+   },
+   "skill_vs_persistence_RMSE_pct": {
+    "Persistence": 0.0,
+    "XGBoost": 11.5,
+    "LSTM": 8.8,
+    "GRU": 8.3
+   },
+   "gru_gain_vs_xgb_ci95": {
+    "MAE": [
+     -0.15,
+     0.13
+    ],
+    "RMSE": [
+     -1.54,
+     0.27
+    ]
+   },
+   "sec": 119
+  },
+  "3": {
+   "n": {
+    "train": 30499,
+    "val": 6539,
+    "test": 6563
+   },
+   "xgb_target": "raw",
+   "test": {
+    "Persistence": {
+     "MAE": 15.58,
+     "RMSE": 24.68,
+     "R2": 0.461
+    },
+    "XGBoost": {
+     "MAE": 12.76,
+     "RMSE": 19.59,
+     "R2": 0.66
+    },
+    "LSTM": {
+     "MAE": 12.4,
+     "RMSE": 19.35,
+     "R2": 0.669
+    },
+    "GRU": {
+     "MAE": 12.42,
+     "RMSE": 19.38,
+     "R2": 0.668
+    }
+   },
+   "seasonal_naive_on_subset": {
+    "n": 6552,
+    "MAE": 21.47,
+    "RMSE": 31.38,
+    "R2": 0.13
+   },
+   "persistence_on_same_subset": {
+    "MAE": 15.59,
+    "RMSE": 24.69,
+    "R2": 0.461
+   },
+   "rnn_runs": {
+    "LSTM": [
+     {
+      "seed": 0,
+      "epochs": 15,
+      "MAE": 12.46,
+      "RMSE": 19.45,
+      "R2": 0.666
+     },
+     {
+      "seed": 1,
+      "epochs": 14,
+      "MAE": 12.6,
+      "RMSE": 19.59,
+      "R2": 0.661
+     },
+     {
+      "seed": 2,
+      "epochs": 13,
+      "MAE": 12.56,
+      "RMSE": 19.61,
+      "R2": 0.66
+     }
+    ],
+    "GRU": [
+     {
+      "seed": 0,
+      "epochs": 14,
+      "MAE": 12.46,
+      "RMSE": 19.44,
+      "R2": 0.666
+     },
+     {
+      "seed": 1,
+      "epochs": 16,
+      "MAE": 12.66,
+      "RMSE": 19.66,
+      "R2": 0.658
+     },
+     {
+      "seed": 2,
+      "epochs": 14,
+      "MAE": 12.58,
+      "RMSE": 19.65,
+      "R2": 0.658
+     }
+    ]
+   },
+   "rnn_seed_std_RMSE": {
+    "LSTM": 0.07,
+    "GRU": 0.1
+   },
+   "skill_vs_persistence_RMSE_pct": {
+    "Persistence": 0.0,
+    "XGBoost": 20.6,
+    "LSTM": 21.6,
+    "GRU": 21.5
+   },
+   "gru_gain_vs_xgb_ci95": {
+    "MAE": [
+     0.14,
+     0.57
+    ],
+    "RMSE": [
+     -0.51,
+     0.83
+    ]
+   },
+   "sec": 120
+  },
+  "6": {
+   "n": {
+    "train": 30249,
+    "val": 6478,
+    "test": 6537
+   },
+   "xgb_target": "raw",
+   "test": {
+    "Persistence": {
+     "MAE": 20.4,
+     "RMSE": 30.75,
+     "R2": 0.165
+    },
+    "XGBoost": {
+     "MAE": 15.46,
+     "RMSE": 22.72,
+     "R2": 0.544
+    },
+    "LSTM": {
+     "MAE": 14.54,
+     "RMSE": 21.74,
+     "R2": 0.582
+    },
+    "GRU": {
+     "MAE": 14.38,
+     "RMSE": 21.53,
+     "R2": 0.591
+    }
+   },
+   "seasonal_naive_on_subset": {
+    "n": 6517,
+    "MAE": 21.47,
+    "RMSE": 31.37,
+    "R2": 0.132
+   },
+   "persistence_on_same_subset": {
+    "MAE": 20.42,
+    "RMSE": 30.79,
+    "R2": 0.164
+   },
+   "rnn_runs": {
+    "LSTM": [
+     {
+      "seed": 0,
+      "epochs": 14,
+      "MAE": 14.54,
+      "RMSE": 21.55,
+      "R2": 0.59
+     },
+     {
+      "seed": 1,
+      "epochs": 15,
+      "MAE": 14.64,
+      "RMSE": 22.07,
+      "R2": 0.57
+     },
+     {
+      "seed": 2,
+      "epochs": 12,
+      "MAE": 15.09,
+      "RMSE": 22.38,
+      "R2": 0.558
+     }
+    ],
+    "GRU": [
+     {
+      "seed": 0,
+      "epochs": 14,
+      "MAE": 14.38,
+      "RMSE": 21.59,
+      "R2": 0.588
+     },
+     {
+      "seed": 1,
+      "epochs": 16,
+      "MAE": 14.53,
+      "RMSE": 21.74,
+      "R2": 0.583
+     },
+     {
+      "seed": 2,
+      "epochs": 10,
+      "MAE": 14.86,
+      "RMSE": 22.08,
+      "R2": 0.569
+     }
+    ]
+   },
+   "rnn_seed_std_RMSE": {
+    "LSTM": 0.34,
+    "GRU": 0.2
+   },
+   "skill_vs_persistence_RMSE_pct": {
+    "Persistence": 0.0,
+    "XGBoost": 26.1,
+    "LSTM": 29.3,
+    "GRU": 30.0
+   },
+   "gru_gain_vs_xgb_ci95": {
+    "MAE": [
+     0.78,
+     1.41
+    ],
+    "RMSE": [
+     0.6,
+     1.79
+    ]
+   },
+   "sec": 112
+  },
+  "24": {
+   "n": {
+    "train": 29523,
+    "val": 6149,
+    "test": 6412
+   },
+   "xgb_target": "raw",
+   "test": {
+    "Persistence": {
+     "MAE": 21.47,
+     "RMSE": 31.39,
+     "R2": 0.129
+    },
+    "XGBoost": {
+     "MAE": 17.96,
+     "RMSE": 25.88,
+     "R2": 0.408
+    },
+    "LSTM": {
+     "MAE": 17.35,
+     "RMSE": 25.54,
+     "R2": 0.424
+    },
+    "GRU": {
+     "MAE": 17.06,
+     "RMSE": 25.22,
+     "R2": 0.438
+    }
+   },
+   "seasonal_naive_on_subset": {
+    "n": 6412,
+    "MAE": 21.47,
+    "RMSE": 31.39,
+    "R2": 0.129
+   },
+   "persistence_on_same_subset": {
+    "MAE": 21.47,
+    "RMSE": 31.39,
+    "R2": 0.129
+   },
+   "rnn_runs": {
+    "LSTM": [
+     {
+      "seed": 0,
+      "epochs": 9,
+      "MAE": 17.74,
+      "RMSE": 25.9,
+      "R2": 0.407
+     },
+     {
+      "seed": 1,
+      "epochs": 8,
+      "MAE": 17.61,
+      "RMSE": 26.22,
+      "R2": 0.393
+     },
+     {
+      "seed": 2,
+      "epochs": 9,
+      "MAE": 17.31,
+      "RMSE": 25.19,
+      "R2": 0.439
+     }
+    ],
+    "GRU": [
+     {
+      "seed": 0,
+      "epochs": 10,
+      "MAE": 17.05,
+      "RMSE": 25.38,
+      "R2": 0.431
+     },
+     {
+      "seed": 1,
+      "epochs": 10,
+      "MAE": 17.68,
+      "RMSE": 26.05,
+      "R2": 0.401
+     },
+     {
+      "seed": 2,
+      "epochs": 12,
+      "MAE": 17.01,
+      "RMSE": 24.9,
+      "R2": 0.452
+     }
+    ]
+   },
+   "rnn_seed_std_RMSE": {
+    "LSTM": 0.43,
+    "GRU": 0.47
+   },
+   "skill_vs_persistence_RMSE_pct": {
+    "Persistence": 0.0,
+    "XGBoost": 17.6,
+    "LSTM": 18.6,
+    "GRU": 19.7
+   },
+   "gru_gain_vs_xgb_ci95": {
+    "MAE": [
+     0.45,
+     1.37
+    ],
+    "RMSE": [
+     0.08,
+     1.26
+    ]
+   },
+   "sec": 80
+  }
+ },
+ "split": {
+  "train_end": "2021-12-30 02:00:00",
+  "val_end": "2023-09-24 14:00:00"
+ }
+}

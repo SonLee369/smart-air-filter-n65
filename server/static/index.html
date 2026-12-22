@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cột lọc bụi – theo dõi</title>
+<style>
+  :root {
+    --bg:#eef2f7; --card:#fff; --ink:#172033; --muted:#5f6b7d; --line:#e3e8ef;
+    --in:#e8590c; --out:#1c7ed6; --fan:#7c8aa0; --warn:#c92a2a; --ok:#2b8a3e; --accent:#3b5bdb;
+    --band:#94a3b8; --band-ink:#172033;
+    --r:18px; --shadow:0 1px 2px rgba(16,24,40,.05), 0 8px 24px rgba(16,24,40,.06);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink);
+         background:linear-gradient(180deg, color-mix(in srgb, var(--band) 22%, var(--bg)) 0, var(--bg) 420px) no-repeat, var(--bg);
+         transition:background .6s; }
+  header { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; justify-content:space-between;
+           padding:12px max(20px, calc((100vw - 1180px)/2)); background:rgba(255,255,255,.82); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .brand { display:flex; align-items:center; gap:10px; }
+  .brand svg { width:34px; height:34px; flex:none; }
+  h1 { font-size:17px; margin:0; line-height:1.2; }
+  h1 small { display:block; font-weight:400; color:var(--muted); font-size:12px; }
+  .pills { display:flex; gap:8px; flex-wrap:wrap; }
+  .pill { display:inline-flex; align-items:center; gap:6px; padding:4px 11px; border-radius:999px; background:#eef1f5; color:var(--muted); font-size:12px; font-weight:500; }
+  .pill::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; opacity:.8; }
+  .pill.ok { background:#e6f6ea; color:#1e6b34; } .pill.bad { background:#fdecec; color:var(--warn); }
+  .pill.plain::before { display:none; }
+  main { max-width:1180px; margin:0 auto; padding:20px 20px 48px; display:grid; gap:18px; }
+  .card { background:var(--card); border-radius:var(--r); padding:18px 20px; box-shadow:var(--shadow); }
+  h2 { font-size:16px; margin:0; }
+  .muted { color:var(--muted); } .note { font-size:12.5px; color:var(--muted); margin:8px 0 0; }
+
+  /* --- Thẻ chính --- */
+  .hero { display:grid; grid-template-columns:minmax(300px, 1.1fr) 1fr; gap:18px; align-items:start; }
+  @media (max-width:860px) { .hero { grid-template-columns:1fr; } }
+  .aqi { position:relative; overflow:hidden; border-radius:var(--r); padding:22px 24px 20px; color:var(--band-ink); box-shadow:var(--shadow);
+         background:linear-gradient(135deg, color-mix(in srgb, var(--band) 92%, #fff) 0%, var(--band) 55%, color-mix(in srgb, var(--band) 80%, #000) 100%);
+         transition:background .6s, color .6s; }
+  .aqi::after { content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px; border-radius:50%; background:rgba(255,255,255,.16); }
+  .aqi .top { display:flex; justify-content:space-between; gap:10px; font-size:13px; font-weight:600; opacity:.9; }
+  .live { display:inline-flex; align-items:center; gap:6px; }
+  .live::before { content:""; width:8px; height:8px; border-radius:50%; background:currentColor; animation:pulse 1.6s infinite; }
+  @keyframes pulse { 0%,100% { opacity:1 } 50% { opacity:.25 } }
+  .aqi .big { display:flex; align-items:flex-end; gap:16px; margin:6px 0 2px; position:relative; z-index:1; }
+  .aqi .n { font-size:84px; font-weight:800; line-height:.95; letter-spacing:-2px; font-variant-numeric:tabular-nums; }
+  .aqi .b { font-size:24px; font-weight:700; padding-bottom:8px; }
+  .aqi .sub { font-size:13px; opacity:.88; position:relative; z-index:1; }
+  .scale { position:relative; margin:18px 0 4px; z-index:1; }
+  .scale .bar { display:grid; grid-template-columns:repeat(6,1fr); gap:3px; height:10px; }
+  .scale .bar i { border-radius:4px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.08); }
+  .scale .lab { display:grid; grid-template-columns:repeat(6,1fr); font-size:11px; margin-top:6px; opacity:.85; }
+  .scale .lab span { text-align:center; }
+  .marker { position:absolute; top:-6px; width:22px; height:22px; margin-left:-11px; border-radius:50%; background:#fff; border:4px solid var(--band);
+            box-shadow:0 2px 6px rgba(0,0,0,.3); transition:left .8s cubic-bezier(.2,.8,.2,1); }
+  .advice { display:grid; gap:12px; align-content:start; }
+  .advice .eff { font-weight:600; }
+  .advice .who { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:520px) { .advice .who { grid-template-columns:1fr; } }
+  .advice .who div { background:#f6f8fb; border-radius:12px; padding:12px 14px; border-top:4px solid var(--band); }
+  .advice .who b { display:flex; gap:8px; align-items:center; font-size:13px; margin-bottom:4px; }
+  .advice .who svg { width:20px; height:20px; }
+
+  /* --- Ô chỉ số --- */
+  .tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(146px, 1fr)); gap:14px; }
+  .tile { background:var(--card); border-radius:16px; padding:12px 14px 14px; box-shadow:var(--shadow);
+          border-top:5px solid var(--c, #cbd5e1); transition:border-color .6s, opacity .3s; }
+  .tile.stale { opacity:.55; }
+  .tile .hd { display:flex; gap:8px; align-items:center; }
+  .tile .ic { width:30px; height:30px; flex:none; display:grid; place-items:center; border-radius:9px; background:color-mix(in srgb, var(--c, #cbd5e1) 18%, #fff); color:color-mix(in srgb, var(--c, #64748b) 70%, #000); }
+  .tile .ic svg { width:19px; height:19px; }
+  .tile .k { font-size:12.5px; color:var(--muted); line-height:1.25; }
+  .tile .v { font-size:28px; font-weight:700; line-height:1.15; margin-top:6px; font-variant-numeric:tabular-nums; }
+  .tile .v small { font-size:12px; font-weight:500; color:var(--muted); margin-left:3px; }
+  .tile .t { font-size:11.5px; font-weight:600; color:color-mix(in srgb, var(--c, #64748b) 75%, #000); }
+
+  /* --- Quạt & kết nối --- */
+  .duo { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:860px) { .duo { grid-template-columns:1fr; } }
+  .fan { display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:center; }
+  .rotor { width:112px; height:112px; color:var(--accent); }
+  .rotor .blades { transform-origin:50px 50px; animation:spin var(--dur, 0s) linear infinite; animation-play-state:var(--play, paused); }
+  .rotor.stall { color:var(--warn); }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .rotor .blades, .live::before { animation:none; } }
+  .meter { height:10px; background:#edf1f7; border-radius:999px; overflow:hidden; margin:6px 0 4px; }
+  .meter i { display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg, #74c0fc, var(--accent)); transition:width .8s; }
+  .kv { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; font-size:14px; }
+  .kv dt { color:var(--muted); } .kv dd { margin:0; font-weight:600; font-variant-numeric:tabular-nums; }
+  .chip { display:inline-block; padding:2px 10px; border-radius:999px; font-size:12.5px; font-weight:600; background:#e7ecff; color:var(--accent); }
+  .signal { display:inline-flex; align-items:flex-end; gap:3px; height:20px; vertical-align:-3px; margin-right:6px; }
+  .signal i { width:5px; border-radius:2px; background:#d0d7e2; }
+  .signal i.on { background:var(--ok); }
+  .flags { margin-top:10px; display:flex; flex-wrap:wrap; gap:6px; }
+  .flag { font-size:12px; padding:3px 10px; border-radius:999px; background:#fff4e6; color:#a14a00; }
+  .flag.bad { background:#fdecec; color:var(--warn); }
+
+  /* --- Biểu đồ --- */
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .row h2 { margin-right:auto; }
+  .seg { display:inline-flex; background:#eef1f6; border-radius:12px; padding:3px; gap:2px; }
+  .seg button { border:0; background:transparent; border-radius:9px; padding:6px 12px; font:inherit; font-size:13px; cursor:pointer; color:var(--muted); }
+  .seg button.on { background:#fff; color:var(--ink); font-weight:600; box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); margin:10px 0 4px; }
+  .legend i { display:inline-block; width:16px; height:4px; border-radius:2px; vertical-align:middle; margin-right:6px; }
+  .chartbox { position:relative; }
+  svg.chart { width:100%; height:auto; display:block; touch-action:pan-y; }
+  .tip { position:absolute; pointer-events:none; background:rgba(23,32,51,.92); color:#fff; font-size:12.5px; padding:8px 10px; border-radius:10px;
+         white-space:nowrap; transform:translate(-50%, -110%); opacity:0; transition:opacity .15s; }
+  .tip b { display:block; font-size:12px; opacity:.8; font-weight:500; }
+
+  /* --- Điều khiển --- */
+  .ctl { display:grid; gap:14px; }
+  .modes { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  @media (max-width:620px) { .modes { grid-template-columns:1fr; } }
+  .modes button { display:grid; gap:2px; text-align:left; border:2px solid var(--line); background:#fff; border-radius:14px; padding:12px 14px; font:inherit; cursor:pointer; transition:border-color .2s, background .2s; }
+  .modes button b { font-size:15px; } .modes button span { font-size:12.5px; color:var(--muted); }
+  .modes button:hover { border-color:#c5cee0; }
+  .modes button.on { border-color:var(--accent); background:#f1f4ff; }
+  .slider { display:flex; gap:14px; align-items:center; }
+  .slider input { flex:1; accent-color:var(--accent); height:28px; }
+  .slider output { font-size:22px; font-weight:700; min-width:64px; text-align:right; font-variant-numeric:tabular-nums; }
+  button:focus-visible, input:focus-visible { outline:3px solid #91a7ff; outline-offset:2px; }
+  #msg { font-size:13.5px; min-height:1.5em; padding:8px 12px; border-radius:10px; background:#f6f8fb; color:var(--muted); }
+  #msg.ok { background:#e6f6ea; color:#1e6b34; } #msg.err { background:#fdecec; color:var(--warn); }
+  #ai-warn { font-size:13.5px; margin-top:8px; padding:8px 12px; border-radius:10px; background:#fdecec; color:var(--warn); }
+  .empty { color:var(--muted); text-align:center; padding:40px; }
+  #view { display:grid; gap:18px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#3b5bdb"/><path d="M11 25c4 0 4-4 8-4s4 4 8 4M11 18c4 0 4-4 8-4s4 4 8 4" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+    <h1>Cột lọc bụi thông minh<small>Bảng theo dõi chất lượng không khí và điều khiển quạt</small></h1>
+  </div>
+  <div class="pills"><span id="p-mqtt" class="pill">MQTT …</span><span id="p-gw" class="pill">Gateway …</span><span id="p-upd" class="pill plain">…</span></div>
+</header>
+
+<main>
+  <div id="view"><div class="card empty">Đang tải…</div></div>
+
+  <section class="card" aria-labelledby="h-chart">
+    <div class="row">
+      <h2 id="h-chart">Diễn biến PM2.5 – nút <span id="chart-node">1</span></h2>
+      <div class="seg" id="ranges" role="group" aria-label="Khoảng thời gian"></div>
+    </div>
+    <div class="legend"><span><i style="background:var(--in)"></i>PM2.5 đầu vào đã hiệu chỉnh (PMS5003 × 0,30)</span><span><i style="background:var(--out)"></i>Sau lọc (BGSY210 × 0,27)</span><span><i style="background:var(--fan)"></i>Quạt %</span><span>Nền màu = mức PM2.5 theo QĐ 1459</span></div>
+    <div class="chartbox">
+      <svg id="chart" class="chart" viewBox="0 0 1000 320" role="img" aria-label="Biểu đồ PM2.5 theo thời gian"></svg>
+      <div id="tip" class="tip" role="presentation"></div>
+    </div>
+    <p class="note">Hệ số sơ bộ theo trạm chuẩn Công viên Nhân Chính (06/12/2026): PM2.5 × 0,30 (sai số ~8 µg/m³), PM10 × 0,66 (~18 µg/m³), PM1 dùng chung hệ số PM2.5 (giả định, trạm không đo PM1). "Sau lọc" (BGSY210) × 0,27: hiệu chuẩn chéo với PMS5003 khi quạt tắt (PMS = 0,896 × BGSY, 5 phút, RH 84%) để hai cảm biến bằng nhau khi không lọc; BGSY210 từng trôi ngoài trời nên cần đo lại định kỳ. Cơ sở dữ liệu vẫn lưu số thô.</p>
+  </section>
+
+  <section class="card ctl" aria-labelledby="h-ctl">
+    <div class="row"><h2 id="h-ctl">Điều khiển quạt – nút <span id="ctl-node">1</span></h2></div>
+    <div class="slider">
+      <label for="pwm" class="muted">Mức quạt</label>
+      <input id="pwm" type="range" min="0" max="100" step="5" value="0" aria-describedby="pwmv">
+      <output id="pwmv" for="pwm">0%</output>
+    </div>
+    <div class="modes">
+      <button data-mode="manual"><b>Thủ công</b><span>Chạy đúng mức quạt đã chọn</span></button>
+      <button data-mode="remote"><b>Theo server</b><span>Mức quạt do server/AI đặt</span></button>
+      <button data-mode="auto"><b>Tự động (dự phòng)</b><span>Nút tự chọn mức theo PM2.5</span></button>
+    </div>
+    <p class="note">Hybrid dùng PM2.5 cửa hút đã hiệu chỉnh. Dưới 25 µg/m³, AI đặt quạt về 0% dù dự báo cao. Từ 25, 50, 80 và 150 µg/m³, mức cơ bản lần lượt là 40%, 60%, 80% và 95%. Để bật AI, đặt thanh trượt ở 0% rồi chọn “Theo server” khi chương trình điều khiển đang chạy.</p>
+    <div id="msg" role="status">Chọn chế độ để gửi lệnh.</div>
+    <div id="ai-warn" class="err" role="alert" hidden></div>
+    <p class="note">Gateway phát lệnh ngay khi nhận, nút áp dụng trong khoảng 1 giây. Trạng thái mới hiện lên bảng này sau tối đa khoảng 25 giây, vì nút chỉ được phát lại sau 23 giây để giữ chu kỳ chiếm kênh 1%. "Theo server" phải được gửi lại ít nhất mỗi 10 phút, nếu không nút tự chuyển sang tự động sau 15 phút.</p>
+  </section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+let node = 1, hours = 6, rows = [];
+
+// VN_AQI theo QĐ 1459/QĐ-TCMT (12/11/2019): Bảng 1 (mức, màu), Bảng 2 (ngưỡng PM), Bảng 4–5 (sức khỏe, khuyến nghị) – trích nguyên văn
+const BANDS = [
+  { max: 50, name: "Tốt", rgb: [0, 228, 0], eff: "Chất lượng không khí tốt, không ảnh hưởng tới sức khỏe",
+    normal: "Tự do thực hiện các hoạt động ngoài trời", sens: "Tự do thực hiện các hoạt động ngoài trời" },
+  { max: 100, name: "Trung bình", rgb: [255, 255, 0], eff: "Chất lượng không khí ở mức chấp nhận được. Tuy nhiên, đối với những người nhạy cảm (người già, trẻ em, người mắc các bệnh hô hấp, tim mạch…) có thể chịu những tác động nhất định tới sức khỏe.",
+    normal: "Tự do thực hiện các hoạt động ngoài trời", sens: "Nên theo dõi các triệu chứng như ho hoặc khó thở, nhưng vẫn có thể hoạt động bên ngoài." },
+  { max: 150, name: "Kém", rgb: [255, 126, 0], eff: "Những người nhạy cảm gặp phải các vấn đề về sức khỏe, những người bình thường ít ảnh hưởng.",
+    normal: "Những người thấy có triệu chứng đau mắt, ho hoặc đau họng… nên cân nhắc giảm các hoạt động ngoài trời. Đối với học sinh, có thể hoạt động bên ngoài, nhưng nên giảm bớt việc tập thể dục kéo dài.",
+    sens: "Nên giảm các hoạt động mạnh và giảm thời gian hoạt động ngoài trời. Những người mắc bệnh hen suyễn có thể cần sử dụng thuốc thường xuyên hơn." },
+  { max: 200, name: "Xấu", rgb: [255, 0, 0], eff: "Những người bình thường bắt đầu có các ảnh hưởng tới sức khỏe, nhóm người nhạy cảm có thể gặp những vấn đề sức khỏe nghiêm trọng hơn.",
+    normal: "Mọi người nên giảm các hoạt động mạnh khi ở ngoài trời, tránh tập thể dục kéo dài và nghỉ ngơi nhiều hơn trong nhà.",
+    sens: "Nên ở trong nhà và giảm hoạt động mạnh. Nếu cần thiết phải ra ngoài, hãy đeo khẩu trang đạt tiêu chuẩn." },
+  { max: 300, name: "Rất xấu", rgb: [143, 63, 151], eff: "Cảnh báo hưởng tới sức khỏe: mọi người bị ảnh hưởng tới sức khỏe nghiêm trọng hơn.",
+    normal: "Mọi người hạn chế tối đa các hoạt động ngoài trời và chuyển tất cả các hoạt động vào trong nhà. Nếu cần thiết phải ra ngoài, hãy đeo khẩu trang đạt tiêu chuẩn.",
+    sens: "Nên ở trong nhà và giảm hoạt động mạnh." },
+  { max: 500, name: "Nguy hại", rgb: [126, 0, 35], eff: "Cảnh báo khẩn cấp về sức khỏe: Toàn bộ dân số bị ảnh hưởng tới sức khỏe tới mức nghiêm trọng.",
+    normal: "Mọi người nên ở trong nhà, đóng cửa ra vào và cửa sổ. Nếu cần thiết phải ra ngoài, hãy đeo khẩu trang đạt tiêu chuẩn.",
+    sens: "Mọi người nên ở trong nhà, đóng cửa ra vào và cửa sổ. Nếu cần thiết phải ra ngoài, hãy đeo khẩu trang đạt tiêu chuẩn." },
+];
+const AQI_I = [0, 50, 100, 150, 200, 300, 400, 500];
+const BP = { pm25: [0, 25, 50, 80, 150, 250, 350, 500], pm10: [0, 50, 150, 250, 350, 420, 500, 600] };
+
+// Chỉ số thành phần tức thời từ một nồng độ (nội suy Bảng 2). Không phải AQI giờ chính thức (cần NowCast 12 giờ).
+function aqiOf(c, key) {
+  if (c == null) return null;
+  const bp = BP[key];
+  for (let i = 1; i < bp.length; i++)
+    if (c < bp[i]) return Math.round(AQI_I[i - 1] + (AQI_I[i] - AQI_I[i - 1]) / (bp[i] - bp[i - 1]) * (c - bp[i - 1]));
+  return 500;
+}
+const bandOf = a => a == null ? null : BANDS.find(b => a <= b.max) ?? BANDS[5];
+const rgb = c => `rgb(${c.join(",")})`;
+const inkOn = c => (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) > 150 ? "#172033" : "#fff";
+const fmt = (v, d = 0) => v == null ? "–" : Number(v).toFixed(d);
+const ago = s => s < 90 ? `${s} giây trước` : s < 5400 ? `${Math.round(s / 60)} phút trước` : `${(s / 3600).toFixed(1)} giờ trước`;
+// vị trí con trỏ trên thang: mỗi mức chiếm một ô bằng nhau
+const scalePos = a => { const lo = [0, 51, 101, 151, 201, 301], hi = [50, 100, 150, 200, 300, 500];
+  const i = Math.max(0, BANDS.findIndex(b => a <= b.max)); return (i + Math.min(1, Math.max(0, (a - lo[i]) / (hi[i] - lo[i])))) / 6 * 100; };
+
+const ICON = {
+  dust: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="8" r="2"/><circle cx="13" cy="6" r="1.4"/><circle cx="18" cy="10" r="2.4"/><circle cx="9" cy="14" r="2.6"/><circle cx="16" cy="17" r="1.6"/><circle cx="5" cy="19" r="1.2"/></svg>',
+  fine: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="7" r="1"/><circle cx="11" cy="5" r=".8"/><circle cx="17" cy="7" r="1.2"/><circle cx="8" cy="12" r="1.3"/><circle cx="14" cy="12" r="1"/><circle cx="19" cy="14" r=".9"/><circle cx="6" cy="18" r="1"/><circle cx="12" cy="18" r="1.4"/><circle cx="18" cy="19" r=".8"/></svg>',
+  filter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></svg>',
+  co: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15a4 4 0 0 1 3-6.8A5.5 5.5 0 0 1 17.6 9 3.5 3.5 0 0 1 18 16H6"/><path d="M8 20h8"/></svg>',
+  temp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14.5V5a2 2 0 1 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></svg>',
+  drop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/></svg>',
+  person: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="3.2"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+};
+const ROTOR = '<svg class="rotor" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="4"/>' +
+  '<g class="blades" fill="currentColor">' + [0, 72, 144, 216, 288].map(r => `<path transform="rotate(${r} 50 50)" d="M50 50 C44 38 44 20 54 12 C60 22 60 38 50 50z" opacity=".85"/>`).join("") +
+  '</g><circle cx="50" cy="50" r="7" fill="currentColor"/></svg>';
+
+function tile(icon, k, v, unit, c, tag, stale) {
+  return `<div class="tile${stale ? " stale" : ""}" style="--c:${c ? rgb(c) : "#94a3b8"}">
+    <div class="hd"><div class="ic">${ICON[icon]}</div><div class="k">${k}</div></div>
+    <div class="v">${v}<small>${unit}</small></div><div class="t">${tag || "&nbsp;"}</div></div>`;
+}
+
+function bars(rssi) {
+  const n = rssi == null ? 0 : rssi >= -70 ? 4 : rssi >= -85 ? 3 : rssi >= -100 ? 2 : rssi >= -115 ? 1 : 0;
+  return `<span class="signal" aria-label="${n}/4 vạch sóng">${[8, 12, 16, 20].map((h, i) => `<i style="height:${h}px" class="${i < n ? "on" : ""}"></i>`).join("")}</span>`;
+}
+
+function render(s, gw) {
+  const L = s.last, stale = s.age_s > 180;
+  // AQI giờ chính thức nếu đủ NowCast; nếu chưa, ước tính tức thời từ PM2.5/PM10 hiện tại (ghi rõ)
+  const pm = s.pm25_cal ?? (L.pm25 == null ? null : L.pm25 * (s.pm25_k ?? 1));  // PM2.5 đã hiệu chỉnh
+  const C = s.cal || {}, pm10 = C.pm10 ?? null;  // giá trị đã hiệu chỉnh của từng kênh
+  const inst = Math.max(aqiOf(pm, "pm25") ?? -1, aqiOf(pm10, "pm10") ?? -1);
+  const official = s.aqi != null, a = official ? s.aqi : (inst >= 0 ? inst : null), B = bandOf(a);
+  const root = document.documentElement.style;
+  root.setProperty("--band", B ? rgb(B.rgb) : "#94a3b8");
+  root.setProperty("--band-ink", B ? inkOn(B.rgb) : "#172033");
+  const b25 = bandOf(aqiOf(pm, "pm25")), b10 = bandOf(aqiOf(pm10, "pm10"));
+  const rpm = L.rpm ?? 0, stall = s.flags.includes("kẹt quạt");
+  const dur = rpm > 0 ? Math.max(0.25, 600 / rpm) : 0;  // 1 000 rpm → 0,6 s/vòng trên màn hình (chậm hơn thật để nhìn được)
+  const pdr = L.rx ? 100 * L.rx / (L.rx + (L.lost ?? 0)) : null;
+  return `
+  <section class="hero">
+    <div class="aqi" aria-label="Chỉ số VN_AQI">
+      <div class="top"><span class="live">${official ? "VN_AQI giờ" : "VN_AQI tức thời (ước tính)"}</span><span>Nút ${s.node} · ${stale ? "⚠ " : ""}${ago(s.age_s)}</span></div>
+      <div class="big"><div class="n">${a ?? "–"}</div><div class="b">${B ? B.name : "Chưa có dữ liệu"}</div></div>
+      <div class="sub">${official
+        ? `NowCast PM2.5 ${fmt(s.nowcast_pm25, 1)} µg/m³ · ${s.hours_with_data}/12 giờ có số liệu`
+        : `Tính từ nồng độ hiện tại, chưa đủ 12 giờ để tính AQI giờ (NowCast): ${s.hours_with_data}/12 giờ`}</div>
+      <div class="scale">
+        <div class="bar">${BANDS.map(b => `<i style="background:${rgb(b.rgb)}"></i>`).join("")}</div>
+        ${a != null ? `<div class="marker" style="left:${scalePos(a)}%"></div>` : ""}
+        <div class="lab">${BANDS.map(b => `<span>${b.name}</span>`).join("")}</div>
+      </div>
+      <div class="sub">Tính từ PM2.5 đã hiệu chỉnh sơ bộ theo trạm Nhân Chính (PM2.5 × ${s.pm25_k}, PM10 × ${s.pm_k?.pm10}). Cảm biến giá rẻ – không phải số liệu quan trắc chính thức.</div>
+    </div>
+    <div class="card advice">
+      <h2>Ảnh hưởng sức khỏe và khuyến nghị</h2>
+      ${B ? `<div class="eff">${B.eff}</div>
+      <div class="who">
+        <div><b>${ICON.person}Người bình thường</b>${B.normal}</div>
+        <div><b>${ICON.heart}Nhóm nhạy cảm</b>${B.sens}</div>
+      </div>` : `<div class="muted">Chưa có số liệu PM.</div>`}
+      <p class="note">Nguồn: Quyết định 1459/QĐ-TCMT (12/11/2019), Bảng 4 và Bảng 5. Nhóm nhạy cảm: người già, trẻ em, người mắc các bệnh hô hấp, tim mạch.</p>
+    </div>
+  </section>
+
+  <section class="tiles" aria-label="Các chỉ số đo">
+    ${tile("dust", "PM2.5 (hiệu chỉnh)", fmt(pm, 1), "µg/m³", b25?.rgb, (b25 ? "Mức tức thời: " + b25.name + " · " : "") + "thô " + fmt(L.pm25), stale)}
+    ${(() => {  // quạt tắt: khoang sau lọc đứng gió; BGSY trôi: số không dùng được → làm mờ, ghi rõ lý do
+      const drift = s.flags.includes("BGSY210 đang trôi"), off = !L.pwm;
+      const why = drift ? "BGSY210 đang trôi – không dùng" : off ? "quạt tắt – chưa tin cậy" : "hiệu chuẩn chéo × " + (s.pm_k?.pm25_out ?? "");
+      return tile("filter", "PM2.5 sau lọc", fmt(C.pm25_out), "µg/m³", null, why + " · thô " + fmt(L.pm25_out), stale || drift || off);
+    })()}
+    ${tile("fine", "PM1 (ước tính)", fmt(C.pm1), "µg/m³", null, "dùng hệ số PM2.5 · thô " + fmt(L.pm1), stale)}
+    ${tile("dust", "PM10 (hiệu chỉnh)", fmt(pm10), "µg/m³", b10?.rgb, (b10 ? "Mức tức thời: " + b10.name + " · " : "") + "thô " + fmt(L.pm10), stale)}
+    ${tile("co", "CO (tín hiệu thô)", fmt(L.co_mv), "mV", null, "chưa quy đổi ppm", stale)}
+    ${tile("temp", "Nhiệt độ", fmt(L.temp, 1), "°C", null, "", stale)}
+    ${tile("drop", "Độ ẩm", fmt(L.rh), "%", null, L.rh >= 80 ? "ẩm cao, PM có thể đọc cao" : "", stale)}
+  </section>
+
+  <section class="duo">
+    <div class="card">
+      <div class="row"><h2>Quạt lọc</h2><span class="chip">${s.mode_name}</span></div>
+      <div class="fan" style="margin-top:12px">
+        <div style="--dur:${dur}s;--play:${dur ? "running" : "paused"}">${ROTOR.replace('class="rotor"', `class="rotor${stall ? " stall" : ""}"`)}</div>
+        <div>
+          <div class="muted" style="font-size:13px">Mức PWM</div>
+          <div style="font-size:30px;font-weight:800">${fmt(L.pwm)}%</div>
+          <div class="meter"><i style="width:${Math.min(100, L.pwm ?? 0)}%"></i></div>
+          <dl class="kv"><dt>Tốc độ</dt><dd>${fmt(L.rpm)} rpm</dd><dt>Hiệu suất lọc</dt><dd>chờ hiệu chuẩn</dd></dl>
+        </div>
+      </div>
+      ${stall ? `<div class="flags"><span class="flag bad">⚠ Kẹt quạt – kiểm tra cánh quạt và nguồn 24 V</span></div>` : ""}
+    </div>
+    <div class="card">
+      <div class="row"><h2>Kết nối</h2></div>
+      <dl class="kv" style="margin-top:12px">
+        <dt>LoRa</dt><dd>${bars(L.rssi)}${fmt(L.rssi)} dBm · SNR ${fmt(L.snr, 1)} dB</dd>
+        <dt>Gói nhận / mất</dt><dd>${fmt(L.rx)} / ${fmt(L.lost)}${pdr != null ? ` · ${pdr.toFixed(1)}%` : ""}</dd>
+        <dt>Gói cuối</dt><dd>${stale ? "⚠ " : ""}${ago(s.age_s)}</dd>
+        <dt>Gateway</dt><dd>${gw}</dd>
+      </dl>
+      ${s.flags.filter(f => f !== "kẹt quạt").length ? `<div class="flags">${s.flags.filter(f => f !== "kẹt quạt").map(f => `<span class="flag">${f}</span>`).join("")}</div>` : ""}
+    </div>
+  </section>`;
+}
+
+function chart() {
+  const svg = $("#chart"), W = Math.round(Math.min(1000, Math.max(320, svg.parentElement.clientWidth || 1000))), H = W < 600 ? 260 : 320;
+  const l = 40, r = 38, t = 12, b = 30;  // vẽ theo bề rộng thật để chữ không bị thu nhỏ trên điện thoại
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const now = Date.now() / 1000, x0 = now - hours * 3600;
+  const X = ts => l + (ts - x0) / (now - x0) * (W - l - r);
+  const vals = rows.map(d => d.pm25).filter(v => v != null);  // trục theo PM2.5 đã hiệu chỉnh; BGSY chưa hiệu chuẩn bị cắt ở mép trên
+  const p98 = vals.length ? [...vals].sort((a, b) => a - b)[Math.floor(vals.length * 0.98)] : 0;  // gai ngắn (khói cục bộ) bị cắt ở mép trên
+  const ymax = Math.max(50, Math.ceil(p98 * 1.15 / 25) * 25);
+  const Y = v => H - b - Math.min(v, ymax) / ymax * (H - t - b), Yf = v => H - b - v / 100 * (H - t - b);
+  const gap = Math.max(300, hours * 3600 / 150);  // > gap giây giữa hai mẫu thì ngắt đường
+  const segs = key => { const out = []; let cur = null, prev = null;
+    for (const p of rows) { if (p[key] == null) { prev = null; continue; }
+      if (prev == null || p.ts - prev > gap) out.push(cur = []);
+      cur.push([X(p.ts), key === "pwm" ? Yf(p[key]) : Y(p[key])]); prev = p.ts; }
+    return out; };
+  const line = s => s.map(g => "M" + g.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join("L")).join("");
+  const area = s => s.map(g => `M${g[0][0].toFixed(1)},${H - b}L` + g.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join("L") + `L${g[g.length - 1][0].toFixed(1)},${H - b}Z`).join("");
+  let g = `<defs><linearGradient id="gin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8590c" stop-opacity=".28"/><stop offset="1" stop-color="#e8590c" stop-opacity="0"/></linearGradient></defs>`;
+  const bp = BP.pm25;  // dải nền theo mức PM2.5
+  for (let i = 0; i < 6 && bp[i] < ymax; i++)
+    g += `<rect x="${l}" width="${W - l - r}" y="${Y(Math.min(bp[i + 1], ymax))}" height="${Y(bp[i]) - Y(Math.min(bp[i + 1], ymax))}" fill="${rgb(BANDS[i].rgb)}" opacity=".09"/>`;
+  for (let v = 0; v <= ymax; v += ymax / 5) g += `<line x1="${l}" x2="${W - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3e8ef"/><text x="${l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#5f6b7d">${v}</text>`;
+  for (const v of [0, 50, 100]) g += `<text x="${W - r + 6}" y="${Yf(v) + 4}" font-size="11" fill="#7c8aa0">${v}%</text>`;
+  const step = (hours <= 1 ? 900 : hours <= 6 ? 3600 : hours <= 24 ? 3 * 3600 : 24 * 3600) * (W < 600 ? 2 : 1);
+  for (let ts = Math.ceil(x0 / step) * step; ts < now; ts += step) {
+    const d = new Date(ts * 1000), lab = hours > 24 ? `${d.getDate()}/${d.getMonth() + 1}` : `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    g += `<text x="${X(ts)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#5f6b7d">${lab}</text>`;
+  }
+  g += `<text x="${l}" y="${t}" font-size="11" fill="#5f6b7d">µg/m³</text>`;
+  if (rows.length) {
+    const sin = segs("pm25");
+    g += `<path d="${area(sin)}" fill="url(#gin)"/>
+      <path d="${line(segs("pwm"))}" fill="none" stroke="var(--fan)" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <path d="${line(sin)}" fill="none" stroke="var(--in)" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="${line(segs("pm25_out"))}" fill="none" stroke="var(--out)" stroke-width="2.4" stroke-linejoin="round"/>
+      <g id="cross" style="display:none"><line id="cx" y1="${t}" y2="${H - b}" stroke="#172033" stroke-opacity=".35" stroke-dasharray="3 3"/>
+        <circle id="cin" r="5" fill="var(--in)" stroke="#fff" stroke-width="2"/><circle id="cout" r="5" fill="var(--out)" stroke="#fff" stroke-width="2"/></g>
+      <rect id="hit" x="${l}" y="${t}" width="${W - l - r}" height="${H - t - b}" fill="transparent"/>`;
+  } else g += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="#5f6b7d">Chưa có dữ liệu trong ${hours} giờ qua</text>`;
+  svg.innerHTML = g;
+  const hit = $("#hit"); if (!hit) return;
+  const tip = $("#tip"), cross = $("#cross");
+  const move = e => {
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse()), ts = x0 + (p.x - l) / (W - l - r) * (now - x0);
+    let best = rows[0]; for (const d of rows) if (Math.abs(d.ts - ts) < Math.abs(best.ts - ts)) best = d;
+    const x = X(best.ts); cross.style.display = "";
+    $("#cx").setAttribute("x1", x); $("#cx").setAttribute("x2", x);
+    for (const [id, k] of [["#cin", "pm25"], ["#cout", "pm25_out"]]) { const c = $(id); c.style.display = best[k] == null ? "none" : ""; if (best[k] != null) { c.setAttribute("cx", x); c.setAttribute("cy", Y(best[k])); } }
+    const box = svg.getBoundingClientRect();
+    tip.style.left = (x / W * box.width) + "px"; tip.style.top = (Y(best.pm25 ?? 0) / H * box.height) + "px"; tip.style.opacity = 1;
+    tip.innerHTML = `<b>${new Date(best.ts * 1000).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" })}</b>PM2.5 ${fmt(best.pm25)} (thô ${fmt(best.pm25_raw)}) · sau lọc ${fmt(best.pm25_out)} (thô ${fmt(best.pm25_out_raw)}) µg/m³ · quạt ${fmt(best.pwm)}%`;
+  };
+  const leave = () => { cross.style.display = "none"; tip.style.opacity = 0; };
+  hit.addEventListener("pointermove", move); hit.addEventListener("pointerdown", move); hit.addEventListener("pointerleave", leave);
+}
+
+function pill(el, text, ok) { el.textContent = text; el.className = "pill " + (ok ? "ok" : "bad"); }
+
+async function refresh() {
+  try {
+    const s = await (await fetch("/api/nodes")).json();
+    pill($("#p-mqtt"), "MQTT: " + (s.mqtt === "connected" ? "đã kết nối" : s.mqtt), s.mqtt === "connected");
+    pill($("#p-gw"), "Gateway: " + s.gateway, s.gateway === "online");
+    $("#p-upd").textContent = "Cập nhật " + new Date().toLocaleTimeString("vi-VN");
+    if (s.nodes.length && !s.nodes.some(n => n.node === node)) node = s.nodes[0].node;
+    const cur = s.nodes.find(n => n.node === node);
+    $("#view").innerHTML = cur ? render(cur, s.gateway) : `<div class="card empty">Chưa có nút nào gửi dữ liệu.</div>`;
+    $("#chart-node").textContent = $("#ctl-node").textContent = node;
+    document.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("on", !!cur && ["manual", "auto", "remote"][cur.last.mode] === b.dataset.mode));
+    // "Theo server" mà controller.py không gửi lệnh trong 10 phút → AI không chạy; quạt chỉ còn mức cũ + sàn an toàn của nút
+    const aiOff = cur && cur.last.mode === 2 && (cur.ai_age_s == null || cur.ai_age_s > 600);
+    $("#ai-warn").hidden = !aiOff;
+    if (aiOff) $("#ai-warn").textContent = `Bộ điều khiển AI không chạy (${cur.ai_age_s == null ? "chưa gửi lệnh nào" : "lệnh cuối " + Math.round(cur.ai_age_s / 60) + " phút trước"}). Nút tự chuyển về chế độ tự động sau 15 phút không có lệnh. Bật AI: scripts/bench.sh controller.`;
+    rows = await (await fetch(`/api/history?node=${node}&hours=${hours}`)).json();
+    chart();
+  } catch (e) { pill($("#p-upd"), "Mất kết nối server", false); }
+}
+
+$("#ranges").innerHTML = [1, 6, 24, 168].map(h => `<button data-h="${h}">${h < 168 ? h + " giờ" : "7 ngày"}</button>`).join("");
+const markRange = () => document.querySelectorAll("[data-h]").forEach(b => { b.classList.toggle("on", +b.dataset.h === hours); b.setAttribute("aria-pressed", +b.dataset.h === hours); });
+$("#ranges").addEventListener("click", e => { const h = e.target.closest("[data-h]"); if (h) { hours = +h.dataset.h; markRange(); refresh(); } });
+$("#pwm").addEventListener("input", e => $("#pwmv").textContent = e.target.value + "%");
+document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", async () => {
+  const body = { node, mode: b.dataset.mode };
+  if (body.mode !== "auto") body.pwm = +$("#pwm").value;
+  const m = $("#msg");
+  try {
+    const r = await fetch("/api/cmd", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const j = await r.json();
+    m.className = r.ok ? "ok" : "err";
+    m.textContent = r.ok ? `Đã gửi lệnh "${b.querySelector("b").textContent}"${body.pwm != null ? ` ${body.pwm}%` : ""} tới nút ${node}. Nút áp dụng trong khoảng 1 giây; bảng cập nhật sau tối đa khoảng 25 giây.` : "Lỗi: " + j.error;
+  } catch (e) { m.className = "err"; m.textContent = "Không gửi được lệnh: mất kết nối server."; }
+}));
+window.addEventListener("resize", () => rows.length && chart());
+markRange(); refresh(); setInterval(refresh, 10000);
+</script>
+</body>
+</html>

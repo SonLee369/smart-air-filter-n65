@@ -1,0 +1,33 @@
+{
+ "features": [
+  "pm_lag0",
+  "pm_lag1",
+  "pm_lag2",
+  "pm_lag23",
+  "pm_mean6",
+  "pm_d1",
+  "hour_sin",
+  "hour_cos",
+  "mon_sin",
+  "mon_cos",
+  "temp",
+  "rh",
+  "dew",
+  "pres",
+  "wind",
+  "cloud",
+  "blh",
+  "rain3",
+  "wdir_sin",
+  "wdir_cos"
+ ],
+ "target": "log",
+ "best_iteration": 180,
+ "test": {
+  "MAE": 8.21,
+  "RMSE": 14.05,
+  "R2": 0.825
+ },
+ "trained_until": "2021-12-30 02:00:00",
+ "data": "PM2.5 giờ Đại sứ quán Hoa Kỳ – Hà Nội (OpenAQ 7441) + Open-Meteo"
+}

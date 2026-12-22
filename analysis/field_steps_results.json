@@ -1,0 +1,152 @@
+{
+ "a": 1.154,
+ "skip_s": 60,
+ "steps": [
+  {
+   "pwm": 40,
+   "round": 1,
+   "n": 3,
+   "in": 29.0,
+   "out": 8.6667,
+   "rpm": 876.6667,
+   "eta": 0.6551
+  },
+  {
+   "pwm": 95,
+   "round": 1,
+   "n": 3,
+   "in": 30.3333,
+   "out": 5.0,
+   "rpm": 1983.3333,
+   "eta": 0.8098
+  },
+  {
+   "pwm": 20,
+   "round": 1,
+   "n": 3,
+   "in": 26.3333,
+   "out": 9.3333,
+   "rpm": 473.3333,
+   "eta": 0.591
+  },
+  {
+   "pwm": 0,
+   "round": 1,
+   "n": 2,
+   "in": 32.0,
+   "out": 22.5,
+   "rpm": 0.0,
+   "eta": 0.1886
+  },
+  {
+   "pwm": 40,
+   "round": 2,
+   "n": 2,
+   "in": 35.0,
+   "out": 10.5,
+   "rpm": 870.0,
+   "eta": 0.6538
+  },
+  {
+   "pwm": 0,
+   "round": 2,
+   "n": 3,
+   "in": 29.3333,
+   "out": 22.0,
+   "rpm": 0.0,
+   "eta": 0.1345
+  },
+  {
+   "pwm": 20,
+   "round": 2,
+   "n": 0,
+   "in": NaN,
+   "out": NaN,
+   "rpm": NaN,
+   "eta": NaN
+  },
+  {
+   "pwm": 95,
+   "round": 2,
+   "n": 0,
+   "in": NaN,
+   "out": NaN,
+   "rpm": NaN,
+   "eta": NaN
+  },
+  {
+   "pwm": 20,
+   "round": 3,
+   "n": 0,
+   "in": NaN,
+   "out": NaN,
+   "rpm": NaN,
+   "eta": NaN
+  },
+  {
+   "pwm": 95,
+   "round": 3,
+   "n": 0,
+   "in": NaN,
+   "out": NaN,
+   "rpm": NaN,
+   "eta": NaN
+  },
+  {
+   "pwm": 0,
+   "round": 3,
+   "n": 0,
+   "in": NaN,
+   "out": NaN,
+   "rpm": NaN,
+   "eta": NaN
+  },
+  {
+   "pwm": 40,
+   "round": 3,
+   "n": 0,
+   "in": NaN,
+   "out": NaN,
+   "rpm": NaN,
+   "eta": NaN
+  }
+ ],
+ "by_pwm": [
+  {
+   "pwm": 0,
+   "eta": 0.1615,
+   "eta_min": 0.1345,
+   "eta_max": 0.1886,
+   "n": 5,
+   "rpm": 0.0,
+   "c_in": 30.6667
+  },
+  {
+   "pwm": 20,
+   "eta": 0.591,
+   "eta_min": 0.591,
+   "eta_max": 0.591,
+   "n": 3,
+   "rpm": 473.3333,
+   "c_in": 26.3333
+  },
+  {
+   "pwm": 40,
+   "eta": 0.6545,
+   "eta_min": 0.6538,
+   "eta_max": 0.6551,
+   "n": 5,
+   "rpm": 873.3333,
+   "c_in": 32.0
+  },
+  {
+   "pwm": 95,
+   "eta": 0.8098,
+   "eta_min": 0.8098,
+   "eta_max": 0.8098,
+   "n": 3,
+   "rpm": 1983.3333,
+   "c_in": 30.3333
+  }
+ ]
+}

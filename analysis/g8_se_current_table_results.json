@@ -1,0 +1,1370 @@
+{
+ "note": "G8 – S_E so với bảng mức đang nạp (20/40/40/40/95 %) và độ nhạy S_E theo công suất cố định của quạt.",
+ "share_current_table_pct": {
+  "20": 22.0,
+  "40": 76.2,
+  "95": 1.8
+ },
+ "đo E1": {
+  "0.0": {
+   "bảng cũ 20/40/60/80/95|dự báo AI": {
+    "base_energy_pct": 21.063,
+    "base_pm": 48.9933,
+    "opt_energy_at_same_pm": 6.588,
+    "S_E_pct": 68.7
+   },
+   "bảng cũ 20/40/60/80/95|Persistence": {
+    "base_energy_pct": 21.063,
+    "base_pm": 48.9933,
+    "opt_energy_at_same_pm": 6.601,
+    "S_E_pct": 68.7
+   },
+   "bảng cũ 20/40/60/80/95|biết trước": {
+    "base_energy_pct": 21.063,
+    "base_pm": 48.9933,
+    "opt_energy_at_same_pm": 6.445,
+    "S_E_pct": 69.4
+   },
+   "bảng đang nạp 20/40/40/40/95|dự báo AI": {
+    "base_energy_pct": 9.293,
+    "base_pm": 48.9548,
+    "opt_energy_at_same_pm": 7.92,
+    "S_E_pct": 14.8
+   },
+   "bảng đang nạp 20/40/40/40/95|Persistence": {
+    "base_energy_pct": 9.293,
+    "base_pm": 48.9548,
+    "opt_energy_at_same_pm": 7.924,
+    "S_E_pct": 14.7
+   },
+   "bảng đang nạp 20/40/40/40/95|biết trước": {
+    "base_energy_pct": 9.293,
+    "base_pm": 48.9548,
+    "opt_energy_at_same_pm": 7.786,
+    "S_E_pct": 16.2
+   }
+  },
+  "0.05": {
+   "bảng cũ 20/40/60/80/95|dự báo AI": {
+    "base_energy_pct": 25.009,
+    "base_pm": 48.9933,
+    "opt_energy_at_same_pm": 10.958,
+    "S_E_pct": 56.2
+   },
+   "bảng cũ 20/40/60/80/95|Persistence": {
+    "base_energy_pct": 25.009,
+    "base_pm": 48.9933,
+    "opt_energy_at_same_pm": 10.96,
+    "S_E_pct": 56.2
+   },
+   "bảng cũ 20/40/60/80/95|biết trước": {
+    "base_energy_pct": 25.009,
+    "base_pm": 48.9933,
+    "opt_energy_at_same_pm": 10.722,
+    "S_E_pct": 57.1
+   },
+   "bảng đang nạp 20/40/40/40/95|dự báo AI": {
+    "base_energy_pct": 13.828,
+    "base_pm": 48.9548,
+    "opt_energy_at_same_pm": 12.419,
+    "S_E_pct": 10.2
+   },
+   "bảng đang nạp 20/40/40/40/95|Persistence": {
+    "base_energy_pct": 13.828,
+    "base_pm": 48.9548,
+    "opt_energy_at_same_pm": 12.421,
+    "S_E_pct": 10.2
+   },
+   "bảng đang nạp 20/40/40/40/95|biết trước": {
+    "base_energy_pct": 13.828,
+    "base_pm": 48.9548,
+    "opt_energy_at_same_pm": 12.221,
+    "S_E_pct": 11.6
+   }
+  },
+  "0.1": {
+   "bảng cũ 20/40/60/80/95|dự báo AI": {
+    "base_energy_pct": 28.956,
+    "base_pm": 48.9933,
+    "opt_energy_at_same_pm": 14.551,
+    "S_E_pct": 49.7
+   },
+   "bảng cũ 20/40/60/80/95|Persistence": {
+    "base_energy_pct": 28.956,
+    "base_pm": 48.9933,
+    "opt_energy_at_same_pm": 14.555,
+    "S_E_pct": 49.7
+   },
+   "bảng cũ 20/40/60/80/95|biết trước": {
+    "base_energy_pct": 28.956,
+    "base_pm": 48.9933,
+    "opt_energy_at_same_pm": 14.225,
+    "S_E_pct": 50.9
+   },
+   "bảng đang nạp 20/40/40/40/95|dự báo AI": {
+    "base_energy_pct": 18.364,
+    "base_pm": 48.9548,
+    "opt_energy_at_same_pm": 16.46,
+    "S_E_pct": 10.4
+   },
+   "bảng đang nạp 20/40/40/40/95|Persistence": {
+    "base_energy_pct": 18.364,
+    "base_pm": 48.9548,
+    "opt_energy_at_same_pm": 16.477,
+    "S_E_pct": 10.3
+   },
+   "bảng đang nạp 20/40/40/40/95|biết trước": {
+    "base_energy_pct": 18.364,
+    "base_pm": 48.9548,
+    "opt_energy_at_same_pm": 16.189,
+    "S_E_pct": 11.8
+   }
+  },
+  "0.2": {
+   "bảng cũ 20/40/60/80/95|dự báo AI": {
+    "base_energy_pct": 36.85,
+    "base_pm": 48.9933,
+    "opt_energy_at_same_pm": 21.633,
+    "S_E_pct": 41.3
+   },
+   "bảng cũ 20/40/60/80/95|Persistence": {
+    "base_energy_pct": 36.85,
+    "base_pm": 48.9933,
+    "opt_energy_at_same_pm": 21.674,
+    "S_E_pct": 41.2
+   },
+   "bảng cũ 20/40/60/80/95|biết trước": {
+    "base_energy_pct": 36.85,
+    "base_pm": 48.9933,
+    "opt_energy_at_same_pm": 21.176,
+    "S_E_pct": 42.5
+   },
+   "bảng đang nạp 20/40/40/40/95|dự báo AI": {
+    "base_energy_pct": 27.434,
+    "base_pm": 48.9548,
+    "opt_energy_at_same_pm": 24.541,
+    "S_E_pct": 10.5
+   },
+   "bảng đang nạp 20/40/40/40/95|Persistence": {
+    "base_energy_pct": 27.434,
+    "base_pm": 48.9548,
+    "opt_energy_at_same_pm": 24.541,
+    "S_E_pct": 10.5
+   },
+   "bảng đang nạp 20/40/40/40/95|biết trước": {
+    "base_energy_pct": 27.434,
+    "base_pm": 48.9548,
+    "opt_energy_at_same_pm": 24.138,
+    "S_E_pct": 12.0
+   }
+  },
+  "0.3": {
+   "bảng cũ 20/40/60/80/95|dự báo AI": {
+    "base_energy_pct": 44.744,
+    "base_pm": 48.9933,
+    "opt_energy_at_same_pm": 28.773,
+    "S_E_pct": 35.7
+   },
+   "bảng cũ 20/40/60/80/95|Persistence": {
+    "base_energy_pct": 44.744,
+    "base_pm": 48.9933,
+    "opt_energy_at_same_pm": 28.817,
+    "S_E_pct": 35.6
+   },
+   "bảng cũ 20/40/60/80/95|biết trước": {
+    "base_energy_pct": 44.744,
+    "base_pm": 48.9933,
+    "opt_energy_at_same_pm": 28.163,
+    "S_E_pct": 37.1
+   },
+   "bảng đang nạp 20/40/40/40/95|dự báo AI": {
+    "base_energy_pct": 36.505,
+    "base_pm": 48.9548,
+    "opt_energy_at_same_pm": 32.606,
+    "S_E_pct": 10.7
+   },
+   "bảng đang nạp 20/40/40/40/95|Persistence": {
+    "base_energy_pct": 36.505,
+    "base_pm": 48.9548,
+    "opt_energy_at_same_pm": 32.624,
+    "S_E_pct": 10.6
+   },
+   "bảng đang nạp 20/40/40/40/95|biết trước": {
+    "base_energy_pct": 36.505,
+    "base_pm": 48.9548,
+    "opt_energy_at_same_pm": 32.063,
+    "S_E_pct": 12.2
+   }
+  }
+ },
+ "lý tưởng": {
+  "0.0": {
+   "bảng cũ 20/40/60/80/95|dự báo AI": {
+    "base_energy_pct": 21.063,
+    "base_pm": 48.1465,
+    "opt_energy_at_same_pm": 20.65,
+    "S_E_pct": 2.0
+   },
+   "bảng cũ 20/40/60/80/95|Persistence": {
+    "base_energy_pct": 21.063,
+    "base_pm": 48.1465,
+    "opt_energy_at_same_pm": 20.795,
+    "S_E_pct": 1.3
+   },
+   "bảng cũ 20/40/60/80/95|biết trước": {
+    "base_energy_pct": 21.063,
+    "base_pm": 48.1465,
+    "opt_energy_at_same_pm": 19.815,
+    "S_E_pct": 5.9
+   },
+   "bảng đang nạp 20/40/40/40/95|dự báo AI": {
+    "base_energy_pct": 9.293,
+    "base_pm": 48.5654,
+    "opt_energy_at_same_pm": 8.41,
+    "S_E_pct": 9.5
+   },
+   "bảng đang nạp 20/40/40/40/95|Persistence": {
+    "base_energy_pct": 9.293,
+    "base_pm": 48.5654,
+    "opt_energy_at_same_pm": 8.494,
+    "S_E_pct": 8.6
+   },
+   "bảng đang nạp 20/40/40/40/95|biết trước": {
+    "base_energy_pct": 9.293,
+    "base_pm": 48.5654,
+    "opt_energy_at_same_pm": 8.085,
+    "S_E_pct": 13.0
+   }
+  },
+  "0.05": {
+   "bảng cũ 20/40/60/80/95|dự báo AI": {
+    "base_energy_pct": 25.009,
+    "base_pm": 48.1465,
+    "opt_energy_at_same_pm": 24.552,
+    "S_E_pct": 1.8
+   },
+   "bảng cũ 20/40/60/80/95|Persistence": {
+    "base_energy_pct": 25.009,
+    "base_pm": 48.1465,
+    "opt_energy_at_same_pm": 24.68,
+    "S_E_pct": 1.3
+   },
+   "bảng cũ 20/40/60/80/95|biết trước": {
+    "base_energy_pct": 25.009,
+    "base_pm": 48.1465,
+    "opt_energy_at_same_pm": 23.775,
+    "S_E_pct": 4.9
+   },
+   "bảng đang nạp 20/40/40/40/95|dự báo AI": {
+    "base_energy_pct": 13.828,
+    "base_pm": 48.5654,
+    "opt_energy_at_same_pm": 12.69,
+    "S_E_pct": 8.2
+   },
+   "bảng đang nạp 20/40/40/40/95|Persistence": {
+    "base_energy_pct": 13.828,
+    "base_pm": 48.5654,
+    "opt_energy_at_same_pm": 12.787,
+    "S_E_pct": 7.5
+   },
+   "bảng đang nạp 20/40/40/40/95|biết trước": {
+    "base_energy_pct": 13.828,
+    "base_pm": 48.5654,
+    "opt_energy_at_same_pm": 12.252,
+    "S_E_pct": 11.4
+   }
+  },
+  "0.1": {
+   "bảng cũ 20/40/60/80/95|dự báo AI": {
+    "base_energy_pct": 28.956,
+    "base_pm": 48.1465,
+    "opt_energy_at_same_pm": 28.078,
+    "S_E_pct": 3.0
+   },
+   "bảng cũ 20/40/60/80/95|Persistence": {
+    "base_energy_pct": 28.956,
+    "base_pm": 48.1465,
+    "opt_energy_at_same_pm": 28.212,
+    "S_E_pct": 2.6
+   },
+   "bảng cũ 20/40/60/80/95|biết trước": {
+    "base_energy_pct": 28.956,
+    "base_pm": 48.1465,
+    "opt_energy_at_same_pm": 27.095,
+    "S_E_pct": 6.4
+   },
+   "bảng đang nạp 20/40/40/40/95|dự báo AI": {
+    "base_energy_pct": 18.364,
+    "base_pm": 48.5654,
+    "opt_energy_at_same_pm": 15.667,
+    "S_E_pct": 14.7
+   },
+   "bảng đang nạp 20/40/40/40/95|Persistence": {
+    "base_energy_pct": 18.364,
+    "base_pm": 48.5654,
+    "opt_energy_at_same_pm": 15.764,
+    "S_E_pct": 14.2
+   },
+   "bảng đang nạp 20/40/40/40/95|biết trước": {
+    "base_energy_pct": 18.364,
+    "base_pm": 48.5654,
+    "opt_energy_at_same_pm": 14.984,
+    "S_E_pct": 18.4
+   }
+  },
+  "0.2": {
+   "bảng cũ 20/40/60/80/95|dự báo AI": {
+    "base_energy_pct": 36.85,
+    "base_pm": 48.1465,
+    "opt_energy_at_same_pm": 33.387,
+    "S_E_pct": 9.4
+   },
+   "bảng cũ 20/40/60/80/95|Persistence": {
+    "base_energy_pct": 36.85,
+    "base_pm": 48.1465,
+    "opt_energy_at_same_pm": 33.56,
+    "S_E_pct": 8.9
+   },
+   "bảng cũ 20/40/60/80/95|biết trước": {
+    "base_energy_pct": 36.85,
+    "base_pm": 48.1465,
+    "opt_energy_at_same_pm": 32.083,
+    "S_E_pct": 12.9
+   },
+   "bảng đang nạp 20/40/40/40/95|dự báo AI": {
+    "base_energy_pct": 27.434,
+    "base_pm": 48.5654,
+    "opt_energy_at_same_pm": 19.766,
+    "S_E_pct": 28.0
+   },
+   "bảng đang nạp 20/40/40/40/95|Persistence": {
+    "base_energy_pct": 27.434,
+    "base_pm": 48.5654,
+    "opt_energy_at_same_pm": 19.91,
+    "S_E_pct": 27.4
+   },
+   "bảng đang nạp 20/40/40/40/95|biết trước": {
+    "base_energy_pct": 27.434,
+    "base_pm": 48.5654,
+    "opt_energy_at_same_pm": 18.801,
+    "S_E_pct": 31.5
+   }
+  },
+  "0.3": {
+   "bảng cũ 20/40/60/80/95|dự báo AI": {
+    "base_energy_pct": 44.744,
+    "base_pm": 48.1465,
+    "opt_energy_at_same_pm": 36.536,
+    "S_E_pct": 18.3
+   },
+   "bảng cũ 20/40/60/80/95|Persistence": {
+    "base_energy_pct": 44.744,
+    "base_pm": 48.1465,
+    "opt_energy_at_same_pm": 36.764,
+    "S_E_pct": 17.8
+   },
+   "bảng cũ 20/40/60/80/95|biết trước": {
+    "base_energy_pct": 44.744,
+    "base_pm": 48.1465,
+    "opt_energy_at_same_pm": 35.147,
+    "S_E_pct": 21.4
+   },
+   "bảng đang nạp 20/40/40/40/95|dự báo AI": {
+    "base_energy_pct": 36.505,
+    "base_pm": 48.5654,
+    "opt_energy_at_same_pm": 22.176,
+    "S_E_pct": 39.3
+   },
+   "bảng đang nạp 20/40/40/40/95|Persistence": {
+    "base_energy_pct": 36.505,
+    "base_pm": 48.5654,
+    "opt_energy_at_same_pm": 22.457,
+    "S_E_pct": 38.5
+   },
+   "bảng đang nạp 20/40/40/40/95|biết trước": {
+    "base_energy_pct": 36.505,
+    "base_pm": 48.5654,
+    "opt_energy_at_same_pm": 21.172,
+    "S_E_pct": 42.0
+   }
+  }
+ },
+ "cấp thấp": {
+  "0.0": {
+   "bảng cũ 20/40/60/80/95|dự báo AI": {
+    "base_energy_pct": 21.063,
+    "base_pm": 49.4015,
+    "opt_energy_at_same_pm": 18.76,
+    "S_E_pct": 10.9
+   },
+   "bảng cũ 20/40/60/80/95|Persistence": {
+    "base_energy_pct": 21.063,
+    "base_pm": 49.4015,
+    "opt_energy_at_same_pm": 18.878,
+    "S_E_pct": 10.4
+   },
+   "bảng cũ 20/40/60/80/95|biết trước": {
+    "base_energy_pct": 21.063,
+    "base_pm": 49.4015,
+    "opt_energy_at_same_pm": 18.291,
+    "S_E_pct": 13.2
+   },
+   "bảng đang nạp 20/40/40/40/95|dự báo AI": {
+    "base_energy_pct": 9.293,
+    "base_pm": 49.4105,
+    "opt_energy_at_same_pm": 8.478,
+    "S_E_pct": 8.8
+   },
+   "bảng đang nạp 20/40/40/40/95|Persistence": {
+    "base_energy_pct": 9.293,
+    "base_pm": 49.4105,
+    "opt_energy_at_same_pm": 8.524,
+    "S_E_pct": 8.3
+   },
+   "bảng đang nạp 20/40/40/40/95|biết trước": {
+    "base_energy_pct": 9.293,
+    "base_pm": 49.4105,
+    "opt_energy_at_same_pm": 8.235,
+    "S_E_pct": 11.4
+   }
+  },
+  "0.05": {
+   "bảng cũ 20/40/60/80/95|dự báo AI": {
+    "base_energy_pct": 25.009,
+    "base_pm": 49.4015,
+    "opt_energy_at_same_pm": 22.854,
+    "S_E_pct": 8.6
+   },
+   "bảng cũ 20/40/60/80/95|Persistence": {
+    "base_energy_pct": 25.009,
+    "base_pm": 49.4015,
+    "opt_energy_at_same_pm": 22.992,
+    "S_E_pct": 8.1
+   },
+   "bảng cũ 20/40/60/80/95|biết trước": {
+    "base_energy_pct": 25.009,
+    "base_pm": 49.4015,
+    "opt_energy_at_same_pm": 22.376,
+    "S_E_pct": 10.5
+   },
+   "bảng đang nạp 20/40/40/40/95|dự báo AI": {
+    "base_energy_pct": 13.828,
+    "base_pm": 49.4105,
+    "opt_energy_at_same_pm": 13.071,
+    "S_E_pct": 5.5
+   },
+   "bảng đang nạp 20/40/40/40/95|Persistence": {
+    "base_energy_pct": 13.828,
+    "base_pm": 49.4105,
+    "opt_energy_at_same_pm": 13.104,
+    "S_E_pct": 5.2
+   },
+   "bảng đang nạp 20/40/40/40/95|biết trước": {
+    "base_energy_pct": 13.828,
+    "base_pm": 49.4105,
+    "opt_energy_at_same_pm": 12.817,
+    "S_E_pct": 7.3
+   }
+  },
+  "0.1": {
+   "bảng cũ 20/40/60/80/95|dự báo AI": {
+    "base_energy_pct": 28.956,
+    "base_pm": 49.4015,
+    "opt_energy_at_same_pm": 26.919,
+    "S_E_pct": 7.0
+   },
+   "bảng cũ 20/40/60/80/95|Persistence": {
+    "base_energy_pct": 28.956,
+    "base_pm": 49.4015,
+    "opt_energy_at_same_pm": 27.004,
+    "S_E_pct": 6.7
+   },
+   "bảng cũ 20/40/60/80/95|biết trước": {
+    "base_energy_pct": 28.956,
+    "base_pm": 49.4015,
+    "opt_energy_at_same_pm": 26.418,
+    "S_E_pct": 8.8
+   },
+   "bảng đang nạp 20/40/40/40/95|dự báo AI": {
+    "base_energy_pct": 18.364,
+    "base_pm": 49.4105,
+    "opt_energy_at_same_pm": 17.647,
+    "S_E_pct": 3.9
+   },
+   "bảng đang nạp 20/40/40/40/95|Persistence": {
+    "base_energy_pct": 18.364,
+    "base_pm": 49.4105,
+    "opt_energy_at_same_pm": 17.661,
+    "S_E_pct": 3.8
+   },
+   "bảng đang nạp 20/40/40/40/95|biết trước": {
+    "base_energy_pct": 18.364,
+    "base_pm": 49.4105,
+    "opt_energy_at_same_pm": 17.402,
+    "S_E_pct": 5.2
+   }
+  },
+  "0.2": {
+   "bảng cũ 20/40/60/80/95|dự báo AI": {
+    "base_energy_pct": 36.85,
+    "base_pm": 49.4015,
+    "opt_energy_at_same_pm": 35.037,
+    "S_E_pct": 4.9
+   },
+   "bảng cũ 20/40/60/80/95|Persistence": {
+    "base_energy_pct": 36.85,
+    "base_pm": 49.4015,
+    "opt_energy_at_same_pm": 35.143,
+    "S_E_pct": 4.6
+   },
+   "bảng cũ 20/40/60/80/95|biết trước": {
+    "base_energy_pct": 36.85,
+    "base_pm": 49.4015,
+    "opt_energy_at_same_pm": 34.624,
+    "S_E_pct": 6.0
+   },
+   "bảng đang nạp 20/40/40/40/95|dự báo AI": {
+    "base_energy_pct": 27.434,
+    "base_pm": 49.4105,
+    "opt_energy_at_same_pm": 26.807,
+    "S_E_pct": 2.3
+   },
+   "bảng đang nạp 20/40/40/40/95|Persistence": {
+    "base_energy_pct": 27.434,
+    "base_pm": 49.4105,
+    "opt_energy_at_same_pm": 26.858,
+    "S_E_pct": 2.1
+   },
+   "bảng đang nạp 20/40/40/40/95|biết trước": {
+    "base_energy_pct": 27.434,
+    "base_pm": 49.4105,
+    "opt_energy_at_same_pm": 26.577,
+    "S_E_pct": 3.1
+   }
+  },
+  "0.3": {
+   "bảng cũ 20/40/60/80/95|dự báo AI": {
+    "base_energy_pct": 44.744,
+    "base_pm": 49.4015,
+    "opt_energy_at_same_pm": 43.139,
+    "S_E_pct": 3.6
+   },
+   "bảng cũ 20/40/60/80/95|Persistence": {
+    "base_energy_pct": 44.744,
+    "base_pm": 49.4015,
+    "opt_energy_at_same_pm": 43.303,
+    "S_E_pct": 3.2
+   },
+   "bảng cũ 20/40/60/80/95|biết trước": {
+    "base_energy_pct": 44.744,
+    "base_pm": 49.4015,
+    "opt_energy_at_same_pm": 42.801,
+    "S_E_pct": 4.3
+   },
+   "bảng đang nạp 20/40/40/40/95|dự báo AI": {
+    "base_energy_pct": 36.505,
+    "base_pm": 49.4105,
+    "opt_energy_at_same_pm": 35.925,
+    "S_E_pct": 1.6
+   },
+   "bảng đang nạp 20/40/40/40/95|Persistence": {
+    "base_energy_pct": 36.505,
+    "base_pm": 49.4105,
+    "opt_energy_at_same_pm": 36.015,
+    "S_E_pct": 1.3
+   },
+   "bảng đang nạp 20/40/40/40/95|biết trước": {
+    "base_energy_pct": 36.505,
+    "base_pm": 49.4105,
+    "opt_energy_at_same_pm": 35.669,
+    "S_E_pct": 2.3
+   }
+  }
+ },
+ "rule_tot_off": {
+  "note": "bảng 0/40/40/40/95 vs bộ tối ưu có ràng buộc mức Tốt tắt quạt (cùng PM2.5 cục bộ TB)",
+  "share_new_table_pct": {
+   "0": 22.0,
+   "40": 76.2,
+   "95": 1.8
+  },
+  "đo E1": {
+   "0.0": {
+    "dự báo AI": {
+     "base_energy_pct": 8.999,
+     "base_pm": 48.9892,
+     "share_off_opt_pct": 22.3,
+     "opt_energy_at_same_pm": 9.447,
+     "S_E_pct": -5.0
+    },
+    "Persistence": {
+     "base_energy_pct": 8.999,
+     "base_pm": 48.9892,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 9.099,
+     "S_E_pct": -1.1
+    },
+    "biết trước": {
+     "base_energy_pct": 8.999,
+     "base_pm": 48.9892,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 7.439,
+     "S_E_pct": 17.3
+    }
+   },
+   "0.05": {
+    "dự báo AI": {
+     "base_energy_pct": 12.452,
+     "base_pm": 48.9892,
+     "share_off_opt_pct": 22.3,
+     "opt_energy_at_same_pm": 12.86,
+     "S_E_pct": -3.3
+    },
+    "Persistence": {
+     "base_energy_pct": 12.452,
+     "base_pm": 48.9892,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 12.55,
+     "S_E_pct": -0.8
+    },
+    "biết trước": {
+     "base_energy_pct": 12.452,
+     "base_pm": 48.9892,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 10.964,
+     "S_E_pct": 11.9
+    }
+   },
+   "0.1": {
+    "dự báo AI": {
+     "base_energy_pct": 15.904,
+     "base_pm": 48.9892,
+     "share_off_opt_pct": 22.3,
+     "opt_energy_at_same_pm": 16.204,
+     "S_E_pct": -1.9
+    },
+    "Persistence": {
+     "base_energy_pct": 15.904,
+     "base_pm": 48.9892,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 15.996,
+     "S_E_pct": -0.6
+    },
+    "biết trước": {
+     "base_energy_pct": 15.904,
+     "base_pm": 48.9892,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 14.491,
+     "S_E_pct": 8.9
+    }
+   },
+   "0.2": {
+    "dự báo AI": {
+     "base_energy_pct": 22.809,
+     "base_pm": 48.9892,
+     "share_off_opt_pct": 22.3,
+     "opt_energy_at_same_pm": 23.093,
+     "S_E_pct": -1.2
+    },
+    "Persistence": {
+     "base_energy_pct": 22.809,
+     "base_pm": 48.9892,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 22.886,
+     "S_E_pct": -0.3
+    },
+    "biết trước": {
+     "base_energy_pct": 22.809,
+     "base_pm": 48.9892,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 21.545,
+     "S_E_pct": 5.5
+    }
+   },
+   "0.3": {
+    "dự báo AI": {
+     "base_energy_pct": 29.713,
+     "base_pm": 48.9892,
+     "share_off_opt_pct": 22.3,
+     "opt_energy_at_same_pm": 29.928,
+     "S_E_pct": -0.7
+    },
+    "Persistence": {
+     "base_energy_pct": 29.713,
+     "base_pm": 48.9892,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 29.759,
+     "S_E_pct": -0.2
+    },
+    "biết trước": {
+     "base_energy_pct": 29.713,
+     "base_pm": 48.9892,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 28.598,
+     "S_E_pct": 3.8
+    }
+   }
+  },
+  "lý tưởng": {
+   "0.0": {
+    "dự báo AI": {
+     "base_energy_pct": 8.999,
+     "base_pm": 48.6179,
+     "share_off_opt_pct": 22.3,
+     "opt_energy_at_same_pm": 8.136,
+     "S_E_pct": 9.6
+    },
+    "Persistence": {
+     "base_energy_pct": 8.999,
+     "base_pm": 48.6179,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 8.204,
+     "S_E_pct": 8.8
+    },
+    "biết trước": {
+     "base_energy_pct": 8.999,
+     "base_pm": 48.6179,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 7.692,
+     "S_E_pct": 14.5
+    }
+   },
+   "0.05": {
+    "dự báo AI": {
+     "base_energy_pct": 12.452,
+     "base_pm": 48.6179,
+     "share_off_opt_pct": 22.3,
+     "opt_energy_at_same_pm": 11.627,
+     "S_E_pct": 6.6
+    },
+    "Persistence": {
+     "base_energy_pct": 12.452,
+     "base_pm": 48.6179,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 11.691,
+     "S_E_pct": 6.1
+    },
+    "biết trước": {
+     "base_energy_pct": 12.452,
+     "base_pm": 48.6179,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 11.158,
+     "S_E_pct": 10.4
+    }
+   },
+   "0.1": {
+    "dự báo AI": {
+     "base_energy_pct": 15.904,
+     "base_pm": 48.6179,
+     "share_off_opt_pct": 22.3,
+     "opt_energy_at_same_pm": 14.407,
+     "S_E_pct": 9.4
+    },
+    "Persistence": {
+     "base_energy_pct": 15.904,
+     "base_pm": 48.6179,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 14.466,
+     "S_E_pct": 9.0
+    },
+    "biết trước": {
+     "base_energy_pct": 15.904,
+     "base_pm": 48.6179,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 13.815,
+     "S_E_pct": 13.1
+    }
+   },
+   "0.2": {
+    "dự báo AI": {
+     "base_energy_pct": 22.809,
+     "base_pm": 48.6179,
+     "share_off_opt_pct": 22.3,
+     "opt_energy_at_same_pm": 18.308,
+     "S_E_pct": 19.7
+    },
+    "Persistence": {
+     "base_energy_pct": 22.809,
+     "base_pm": 48.6179,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 18.496,
+     "S_E_pct": 18.9
+    },
+    "biết trước": {
+     "base_energy_pct": 22.809,
+     "base_pm": 48.6179,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 17.51,
+     "S_E_pct": 23.2
+    }
+   },
+   "0.3": {
+    "dự báo AI": {
+     "base_energy_pct": 29.713,
+     "base_pm": 48.6179,
+     "share_off_opt_pct": 22.3,
+     "opt_energy_at_same_pm": 20.733,
+     "S_E_pct": 30.2
+    },
+    "Persistence": {
+     "base_energy_pct": 29.713,
+     "base_pm": 48.6179,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 20.963,
+     "S_E_pct": 29.4
+    },
+    "biết trước": {
+     "base_energy_pct": 29.713,
+     "base_pm": 48.6179,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 19.66,
+     "S_E_pct": 33.8
+    }
+   }
+  },
+  "cấp thấp": {
+   "0.0": {
+    "dự báo AI": {
+     "base_energy_pct": 8.999,
+     "base_pm": 49.4368,
+     "share_off_opt_pct": 22.3,
+     "opt_energy_at_same_pm": 8.667,
+     "S_E_pct": 3.7
+    },
+    "Persistence": {
+     "base_energy_pct": 8.999,
+     "base_pm": 49.4368,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 8.326,
+     "S_E_pct": 7.5
+    },
+    "biết trước": {
+     "base_energy_pct": 8.999,
+     "base_pm": 49.4368,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 6.418,
+     "S_E_pct": 28.7
+    }
+   },
+   "0.05": {
+    "dự báo AI": {
+     "base_energy_pct": 12.452,
+     "base_pm": 49.4368,
+     "share_off_opt_pct": 22.3,
+     "opt_energy_at_same_pm": 12.105,
+     "S_E_pct": 2.8
+    },
+    "Persistence": {
+     "base_energy_pct": 12.452,
+     "base_pm": 49.4368,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 11.819,
+     "S_E_pct": 5.1
+    },
+    "biết trước": {
+     "base_energy_pct": 12.452,
+     "base_pm": 49.4368,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 9.977,
+     "S_E_pct": 19.9
+    }
+   },
+   "0.1": {
+    "dự báo AI": {
+     "base_energy_pct": 15.904,
+     "base_pm": 49.4368,
+     "share_off_opt_pct": 22.3,
+     "opt_energy_at_same_pm": 15.573,
+     "S_E_pct": 2.1
+    },
+    "Persistence": {
+     "base_energy_pct": 15.904,
+     "base_pm": 49.4368,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 15.291,
+     "S_E_pct": 3.9
+    },
+    "biết trước": {
+     "base_energy_pct": 15.904,
+     "base_pm": 49.4368,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 13.573,
+     "S_E_pct": 14.7
+    }
+   },
+   "0.2": {
+    "dự báo AI": {
+     "base_energy_pct": 22.809,
+     "base_pm": 49.4368,
+     "share_off_opt_pct": 22.3,
+     "opt_energy_at_same_pm": 22.459,
+     "S_E_pct": 1.5
+    },
+    "Persistence": {
+     "base_energy_pct": 22.809,
+     "base_pm": 49.4368,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 22.267,
+     "S_E_pct": 2.4
+    },
+    "biết trước": {
+     "base_energy_pct": 22.809,
+     "base_pm": 49.4368,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 20.71,
+     "S_E_pct": 9.2
+    }
+   },
+   "0.3": {
+    "dự báo AI": {
+     "base_energy_pct": 29.713,
+     "base_pm": 49.4368,
+     "share_off_opt_pct": 22.3,
+     "opt_energy_at_same_pm": 29.375,
+     "S_E_pct": 1.1
+    },
+    "Persistence": {
+     "base_energy_pct": 29.713,
+     "base_pm": 49.4368,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 29.222,
+     "S_E_pct": 1.7
+    },
+    "biết trước": {
+     "base_energy_pct": 29.713,
+     "base_pm": 49.4368,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 27.879,
+     "S_E_pct": 6.2
+    }
+   }
+  },
+  "variants_e1": {
+   "0.0": {
+    "tắt theo PM hiện tại|dự báo AI": {
+     "base_energy_pct": 8.999,
+     "base_pm": 48.9892,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 9.115,
+     "S_E_pct": -1.3
+    },
+    "Ĉ = max(hiện tại, dự báo hiệu chỉnh)|dự báo AI": {
+     "base_energy_pct": 8.999,
+     "base_pm": 48.9892,
+     "share_off_opt_pct": 19.2,
+     "opt_energy_at_same_pm": 7.463,
+     "S_E_pct": 17.1
+    }
+   },
+   "0.1": {
+    "tắt theo PM hiện tại|dự báo AI": {
+     "base_energy_pct": 15.904,
+     "base_pm": 48.9892,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 15.953,
+     "S_E_pct": -0.3
+    },
+    "Ĉ = max(hiện tại, dự báo hiệu chỉnh)|dự báo AI": {
+     "base_energy_pct": 15.904,
+     "base_pm": 48.9892,
+     "share_off_opt_pct": 19.2,
+     "opt_energy_at_same_pm": 14.745,
+     "S_E_pct": 7.3
+    }
+   },
+   "0.3": {
+    "tắt theo PM hiện tại|dự báo AI": {
+     "base_energy_pct": 29.713,
+     "base_pm": 48.9892,
+     "share_off_opt_pct": 22.0,
+     "opt_energy_at_same_pm": 29.763,
+     "S_E_pct": -0.2
+    },
+    "Ĉ = max(hiện tại, dự báo hiệu chỉnh)|dự báo AI": {
+     "base_energy_pct": 29.713,
+     "base_pm": 48.9892,
+     "share_off_opt_pct": 19.2,
+     "opt_energy_at_same_pm": 29.203,
+     "S_E_pct": 1.7
+    }
+   }
+  },
+  "deployed": {
+   "đo E1": {
+    "0.0": {
+     "dự báo AI": {
+      "base_energy_pct": 8.999,
+      "base_pm": 48.9892,
+      "share_off_opt_pct": 19.2,
+      "opt_energy_at_same_pm": 7.463,
+      "S_E_pct": 17.1
+     },
+     "Persistence": {
+      "base_energy_pct": 8.999,
+      "base_pm": 48.9892,
+      "share_off_opt_pct": 22.0,
+      "opt_energy_at_same_pm": 9.099,
+      "S_E_pct": -1.1
+     },
+     "biết trước": {
+      "base_energy_pct": 8.999,
+      "base_pm": 48.9892,
+      "share_off_opt_pct": 17.2,
+      "opt_energy_at_same_pm": 7.191,
+      "S_E_pct": 20.1
+     }
+    },
+    "0.05": {
+     "dự báo AI": {
+      "base_energy_pct": 12.452,
+      "base_pm": 48.9892,
+      "share_off_opt_pct": 19.2,
+      "opt_energy_at_same_pm": 11.128,
+      "S_E_pct": 10.6
+     },
+     "Persistence": {
+      "base_energy_pct": 12.452,
+      "base_pm": 48.9892,
+      "share_off_opt_pct": 22.0,
+      "opt_energy_at_same_pm": 12.55,
+      "S_E_pct": -0.8
+     },
+     "biết trước": {
+      "base_energy_pct": 12.452,
+      "base_pm": 48.9892,
+      "share_off_opt_pct": 17.2,
+      "opt_energy_at_same_pm": 10.957,
+      "S_E_pct": 12.0
+     }
+    },
+    "0.1": {
+     "dự báo AI": {
+      "base_energy_pct": 15.904,
+      "base_pm": 48.9892,
+      "share_off_opt_pct": 19.2,
+      "opt_energy_at_same_pm": 14.745,
+      "S_E_pct": 7.3
+     },
+     "Persistence": {
+      "base_energy_pct": 15.904,
+      "base_pm": 48.9892,
+      "share_off_opt_pct": 22.0,
+      "opt_energy_at_same_pm": 15.996,
+      "S_E_pct": -0.6
+     },
+     "biết trước": {
+      "base_energy_pct": 15.904,
+      "base_pm": 48.9892,
+      "share_off_opt_pct": 17.2,
+      "opt_energy_at_same_pm": 14.506,
+      "S_E_pct": 8.8
+     }
+    },
+    "0.2": {
+     "dự báo AI": {
+      "base_energy_pct": 22.809,
+      "base_pm": 48.9892,
+      "share_off_opt_pct": 19.2,
+      "opt_energy_at_same_pm": 21.975,
+      "S_E_pct": 3.7
+     },
+     "Persistence": {
+      "base_energy_pct": 22.809,
+      "base_pm": 48.9892,
+      "share_off_opt_pct": 22.0,
+      "opt_energy_at_same_pm": 22.886,
+      "S_E_pct": -0.3
+     },
+     "biết trước": {
+      "base_energy_pct": 22.809,
+      "base_pm": 48.9892,
+      "share_off_opt_pct": 17.2,
+      "opt_energy_at_same_pm": 21.651,
+      "S_E_pct": 5.1
+     }
+    },
+    "0.3": {
+     "dự báo AI": {
+      "base_energy_pct": 29.713,
+      "base_pm": 48.9892,
+      "share_off_opt_pct": 19.2,
+      "opt_energy_at_same_pm": 29.203,
+      "S_E_pct": 1.7
+     },
+     "Persistence": {
+      "base_energy_pct": 29.713,
+      "base_pm": 48.9892,
+      "share_off_opt_pct": 22.0,
+      "opt_energy_at_same_pm": 29.759,
+      "S_E_pct": -0.2
+     },
+     "biết trước": {
+      "base_energy_pct": 29.713,
+      "base_pm": 48.9892,
+      "share_off_opt_pct": 17.2,
+      "opt_energy_at_same_pm": 28.747,
+      "S_E_pct": 3.3
+     }
+    }
+   },
+   "lý tưởng": {
+    "0.0": {
+     "dự báo AI": {
+      "base_energy_pct": 8.999,
+      "base_pm": 48.6179,
+      "share_off_opt_pct": 19.2,
+      "opt_energy_at_same_pm": 8.015,
+      "S_E_pct": 10.9
+     },
+     "Persistence": {
+      "base_energy_pct": 8.999,
+      "base_pm": 48.6179,
+      "share_off_opt_pct": 22.0,
+      "opt_energy_at_same_pm": 8.204,
+      "S_E_pct": 8.8
+     },
+     "biết trước": {
+      "base_energy_pct": 8.999,
+      "base_pm": 48.6179,
+      "share_off_opt_pct": 17.2,
+      "opt_energy_at_same_pm": 7.645,
+      "S_E_pct": 15.1
+     }
+    },
+    "0.05": {
+     "dự báo AI": {
+      "base_energy_pct": 12.452,
+      "base_pm": 48.6179,
+      "share_off_opt_pct": 19.2,
+      "opt_energy_at_same_pm": 11.607,
+      "S_E_pct": 6.8
+     },
+     "Persistence": {
+      "base_energy_pct": 12.452,
+      "base_pm": 48.6179,
+      "share_off_opt_pct": 22.0,
+      "opt_energy_at_same_pm": 11.691,
+      "S_E_pct": 6.1
+     },
+     "biết trước": {
+      "base_energy_pct": 12.452,
+      "base_pm": 48.6179,
+      "share_off_opt_pct": 17.2,
+      "opt_energy_at_same_pm": 11.347,
+      "S_E_pct": 8.9
+     }
+    },
+    "0.1": {
+     "dự báo AI": {
+      "base_energy_pct": 15.904,
+      "base_pm": 48.6179,
+      "share_off_opt_pct": 19.2,
+      "opt_energy_at_same_pm": 14.445,
+      "S_E_pct": 9.2
+     },
+     "Persistence": {
+      "base_energy_pct": 15.904,
+      "base_pm": 48.6179,
+      "share_off_opt_pct": 22.0,
+      "opt_energy_at_same_pm": 14.466,
+      "S_E_pct": 9.0
+     },
+     "biết trước": {
+      "base_energy_pct": 15.904,
+      "base_pm": 48.6179,
+      "share_off_opt_pct": 17.2,
+      "opt_energy_at_same_pm": 14.056,
+      "S_E_pct": 11.6
+     }
+    },
+    "0.2": {
+     "dự báo AI": {
+      "base_energy_pct": 22.809,
+      "base_pm": 48.6179,
+      "share_off_opt_pct": 19.2,
+      "opt_energy_at_same_pm": 18.435,
+      "S_E_pct": 19.2
+     },
+     "Persistence": {
+      "base_energy_pct": 22.809,
+      "base_pm": 48.6179,
+      "share_off_opt_pct": 22.0,
+      "opt_energy_at_same_pm": 18.496,
+      "S_E_pct": 18.9
+     },
+     "biết trước": {
+      "base_energy_pct": 22.809,
+      "base_pm": 48.6179,
+      "share_off_opt_pct": 17.2,
+      "opt_energy_at_same_pm": 17.828,
+      "S_E_pct": 21.8
+     }
+    },
+    "0.3": {
+     "dự báo AI": {
+      "base_energy_pct": 29.713,
+      "base_pm": 48.6179,
+      "share_off_opt_pct": 19.2,
+      "opt_energy_at_same_pm": 20.785,
+      "S_E_pct": 30.0
+     },
+     "Persistence": {
+      "base_energy_pct": 29.713,
+      "base_pm": 48.6179,
+      "share_off_opt_pct": 22.0,
+      "opt_energy_at_same_pm": 20.963,
+      "S_E_pct": 29.4
+     },
+     "biết trước": {
+      "base_energy_pct": 29.713,
+      "base_pm": 48.6179,
+      "share_off_opt_pct": 17.2,
+      "opt_energy_at_same_pm": 20.031,
+      "S_E_pct": 32.6
+     }
+    }
+   },
+   "cấp thấp": {
+    "0.0": {
+     "dự báo AI": {
+      "base_energy_pct": 8.999,
+      "base_pm": 49.4368,
+      "share_off_opt_pct": 19.2,
+      "opt_energy_at_same_pm": 5.726,
+      "S_E_pct": 36.4
+     },
+     "Persistence": {
+      "base_energy_pct": 8.999,
+      "base_pm": 49.4368,
+      "share_off_opt_pct": 22.0,
+      "opt_energy_at_same_pm": 8.326,
+      "S_E_pct": 7.5
+     },
+     "biết trước": {
+      "base_energy_pct": 8.999,
+      "base_pm": 49.4368,
+      "share_off_opt_pct": 17.2,
+      "opt_energy_at_same_pm": 3.752,
+      "S_E_pct": 58.3
+     }
+    },
+    "0.05": {
+     "dự báo AI": {
+      "base_energy_pct": 12.452,
+      "base_pm": 49.4368,
+      "share_off_opt_pct": 19.2,
+      "opt_energy_at_same_pm": 9.467,
+      "S_E_pct": 24.0
+     },
+     "Persistence": {
+      "base_energy_pct": 12.452,
+      "base_pm": 49.4368,
+      "share_off_opt_pct": 22.0,
+      "opt_energy_at_same_pm": 11.819,
+      "S_E_pct": 5.1
+     },
+     "biết trước": {
+      "base_energy_pct": 12.452,
+      "base_pm": 49.4368,
+      "share_off_opt_pct": 17.2,
+      "opt_energy_at_same_pm": 7.713,
+      "S_E_pct": 38.1
+     }
+    },
+    "0.1": {
+     "dự báo AI": {
+      "base_energy_pct": 15.904,
+      "base_pm": 49.4368,
+      "share_off_opt_pct": 19.2,
+      "opt_energy_at_same_pm": 13.225,
+      "S_E_pct": 16.8
+     },
+     "Persistence": {
+      "base_energy_pct": 15.904,
+      "base_pm": 49.4368,
+      "share_off_opt_pct": 22.0,
+      "opt_energy_at_same_pm": 15.291,
+      "S_E_pct": 3.9
+     },
+     "biết trước": {
+      "base_energy_pct": 15.904,
+      "base_pm": 49.4368,
+      "share_off_opt_pct": 17.2,
+      "opt_energy_at_same_pm": 11.664,
+      "S_E_pct": 26.7
+     }
+    },
+    "0.2": {
+     "dự báo AI": {
+      "base_energy_pct": 22.809,
+      "base_pm": 49.4368,
+      "share_off_opt_pct": 19.2,
+      "opt_energy_at_same_pm": 20.725,
+      "S_E_pct": 9.1
+     },
+     "Persistence": {
+      "base_energy_pct": 22.809,
+      "base_pm": 49.4368,
+      "share_off_opt_pct": 22.0,
+      "opt_energy_at_same_pm": 22.267,
+      "S_E_pct": 2.4
+     },
+     "biết trước": {
+      "base_energy_pct": 22.809,
+      "base_pm": 49.4368,
+      "share_off_opt_pct": 17.2,
+      "opt_energy_at_same_pm": 19.568,
+      "S_E_pct": 14.2
+     }
+    },
+    "0.3": {
+     "dự báo AI": {
+      "base_energy_pct": 29.713,
+      "base_pm": 49.4368,
+      "share_off_opt_pct": 19.2,
+      "opt_energy_at_same_pm": 28.236,
+      "S_E_pct": 5.0
+     },
+     "Persistence": {
+      "base_energy_pct": 29.713,
+      "base_pm": 49.4368,
+      "share_off_opt_pct": 22.0,
+      "opt_energy_at_same_pm": 29.222,
+      "S_E_pct": 1.7
+     },
+     "biết trước": {
+      "base_energy_pct": 29.713,
+      "base_pm": 49.4368,
+      "share_off_opt_pct": 17.2,
+      "opt_energy_at_same_pm": 27.473,
+      "S_E_pct": 7.5
+     }
+    }
+   }
+  },
+  "raw_e1_f0": {
+   "bảng 0/40/40/40/95": {
+    "energy_pct": 8.999,
+    "pm": 48.9892
+   },
+   "tối ưu λ* có ràng buộc (dự báo AI)": {
+    "energy_pct": 7.193,
+    "pm": 49.0012
+   }
+  }
+ },
+ "raw_e1_f0": {
+  "bảng cũ": {
+   "energy_pct": 21.063,
+   "pm": 48.9933
+  },
+  "bảng đang nạp": {
+   "energy_pct": 9.293,
+   "pm": 48.9548
+  },
+  "tối ưu λ*": {
+   "energy_pct": 7.733,
+   "pm": 48.9594
+  }
+ }
+}

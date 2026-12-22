@@ -1,0 +1,1722 @@
+{
+ "n_hours": 6582,
+ "period": [
+  "2023-09-24 14:00:00",
+  "2025-04-09 21:00:00"
+ ],
+ "ambient_ge50_pct": 37.8,
+ "ambient_pm25_mean": 49.73,
+ "alpha_main": 0.05,
+ "results": {
+  "Cố định 20%": {
+   "energy_pct_of_max": 1.3,
+   "local_pm25_mean": 49.13,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 49.0,
+   "under_by_10pts_when_bad_pct": 100.0,
+   "switches_per_day": 0.0,
+   "pm_reduction_per_energy_pct": 0.462
+  },
+  "Cố định 40%": {
+   "energy_pct_of_max": 9.4,
+   "local_pm25_mean": 48.59,
+   "hours_local_ge50_pct": 35.4,
+   "shortfall_when_bad_pts": 29.0,
+   "under_by_10pts_when_bad_pct": 100.0,
+   "switches_per_day": 0.0,
+   "pm_reduction_per_energy_pct": 0.121
+  },
+  "Luôn tối đa": {
+   "energy_pct_of_max": 100.0,
+   "local_pm25_mean": 47.24,
+   "hours_local_ge50_pct": 34.5,
+   "shortfall_when_bad_pts": 0.0,
+   "under_by_10pts_when_bad_pct": 0.0,
+   "switches_per_day": 0.0,
+   "pm_reduction_per_energy_pct": 0.025
+  },
+  "Theo ngưỡng (nút)": {
+   "energy_pct_of_max": 21.1,
+   "local_pm25_mean": 48.15,
+   "hours_local_ge50_pct": 35.3,
+   "shortfall_when_bad_pts": 4.9,
+   "under_by_10pts_when_bad_pct": 23.1,
+   "switches_per_day": 4.4,
+   "pm_reduction_per_energy_pct": 0.075
+  },
+  "Dự báo (server)": {
+   "energy_pct_of_max": 21.6,
+   "local_pm25_mean": 48.13,
+   "hours_local_ge50_pct": 35.3,
+   "shortfall_when_bad_pts": 4.3,
+   "under_by_10pts_when_bad_pct": 20.8,
+   "switches_per_day": 4.42,
+   "pm_reduction_per_energy_pct": 0.074
+  },
+  "Mờ (dự báo)": {
+   "energy_pct_of_max": 16.5,
+   "local_pm25_mean": 48.26,
+   "hours_local_ge50_pct": 35.4,
+   "shortfall_when_bad_pts": 9.5,
+   "under_by_10pts_when_bad_pct": 41.8,
+   "switches_per_day": 8.19,
+   "pm_reduction_per_energy_pct": 0.089
+  },
+  "Lý tưởng (biết trước)": {
+   "energy_pct_of_max": 21.1,
+   "local_pm25_mean": 48.12,
+   "hours_local_ge50_pct": 35.4,
+   "shortfall_when_bad_pts": 0.0,
+   "under_by_10pts_when_bad_pct": 0.0,
+   "switches_per_day": 6.18,
+   "pm_reduction_per_energy_pct": 0.076
+  },
+  "Tối ưu (dự báo AI)": {
+   "energy_pct_of_max": 21.1,
+   "local_pm25_mean": 48.13,
+   "hours_local_ge50_pct": 35.4,
+   "shortfall_when_bad_pts": 5.0,
+   "under_by_10pts_when_bad_pct": 24.7,
+   "switches_per_day": 5.19,
+   "pm_reduction_per_energy_pct": 0.076
+  },
+  "Tối ưu (biết trước)": {
+   "energy_pct_of_max": 22.3,
+   "local_pm25_mean": 48.08,
+   "hours_local_ge50_pct": 35.4,
+   "shortfall_when_bad_pts": 1.7,
+   "under_by_10pts_when_bad_pct": 8.5,
+   "switches_per_day": 5.89,
+   "pm_reduction_per_energy_pct": 0.074
+  },
+  "Tối ưu (dự báo AI, hiệu chỉnh lệch)": {
+   "energy_pct_of_max": 22.4,
+   "local_pm25_mean": 48.1,
+   "hours_local_ge50_pct": 35.4,
+   "shortfall_when_bad_pts": 4.2,
+   "under_by_10pts_when_bad_pct": 20.5,
+   "switches_per_day": 5.33
+  }
+ },
+ "results_measured_filter": {
+  "Cố định 20%": {
+   "energy_pct_of_max": 1.3,
+   "local_pm25_mean": 49.43,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 49.0,
+   "under_by_10pts_when_bad_pct": 100.0,
+   "switches_per_day": 0.0,
+   "pm_reduction_per_energy_pct": 0.231
+  },
+  "Cố định 40%": {
+   "energy_pct_of_max": 9.4,
+   "local_pm25_mean": 49.41,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 29.0,
+   "under_by_10pts_when_bad_pct": 100.0,
+   "switches_per_day": 0.0,
+   "pm_reduction_per_energy_pct": 0.034
+  },
+  "Luôn tối đa": {
+   "energy_pct_of_max": 100.0,
+   "local_pm25_mean": 49.38,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 0.0,
+   "under_by_10pts_when_bad_pct": 0.0,
+   "switches_per_day": 0.0,
+   "pm_reduction_per_energy_pct": 0.003
+  },
+  "Theo ngưỡng (nút)": {
+   "energy_pct_of_max": 21.1,
+   "local_pm25_mean": 49.4,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 4.9,
+   "under_by_10pts_when_bad_pct": 23.1,
+   "switches_per_day": 4.4,
+   "pm_reduction_per_energy_pct": 0.016
+  },
+  "Dự báo (server)": {
+   "energy_pct_of_max": 21.6,
+   "local_pm25_mean": 49.4,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 4.3,
+   "under_by_10pts_when_bad_pct": 20.8,
+   "switches_per_day": 4.42,
+   "pm_reduction_per_energy_pct": 0.015
+  },
+  "Mờ (dự báo)": {
+   "energy_pct_of_max": 16.5,
+   "local_pm25_mean": 49.4,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 9.5,
+   "under_by_10pts_when_bad_pct": 41.8,
+   "switches_per_day": 8.19,
+   "pm_reduction_per_energy_pct": 0.02
+  },
+  "Lý tưởng (biết trước)": {
+   "energy_pct_of_max": 21.1,
+   "local_pm25_mean": 49.4,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 0.0,
+   "under_by_10pts_when_bad_pct": 0.0,
+   "switches_per_day": 6.18,
+   "pm_reduction_per_energy_pct": 0.016
+  },
+  "Tối ưu (dự báo AI)": {
+   "energy_pct_of_max": 1.3,
+   "local_pm25_mean": 49.43,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 49.0,
+   "under_by_10pts_when_bad_pct": 100.0,
+   "switches_per_day": 0.01,
+   "pm_reduction_per_energy_pct": 0.231
+  },
+  "Tối ưu (biết trước)": {
+   "energy_pct_of_max": 1.3,
+   "local_pm25_mean": 49.43,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 49.0,
+   "under_by_10pts_when_bad_pct": 100.0,
+   "switches_per_day": 0.05,
+   "pm_reduction_per_energy_pct": 0.231
+  },
+  "Tối ưu (dự báo AI, hiệu chỉnh lệch)": {
+   "energy_pct_of_max": 1.3,
+   "local_pm25_mean": 49.43,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 49.0,
+   "under_by_10pts_when_bad_pct": 100.0,
+   "switches_per_day": 0.01
+  }
+ },
+ "sensitivity": {
+  "0.02": {
+   "Cố định 20%": {
+    "local_pm25_mean": 49.49,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Cố định 40%": {
+    "local_pm25_mean": 49.27,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Luôn tối đa": {
+    "local_pm25_mean": 48.73,
+    "hours_local_ge50_pct": 35.4
+   },
+   "Theo ngưỡng (nút)": {
+    "local_pm25_mean": 49.09,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Dự báo (server)": {
+    "local_pm25_mean": 49.09,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Mờ (dự báo)": {
+    "local_pm25_mean": 49.14,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Lý tưởng (biết trước)": {
+    "local_pm25_mean": 49.08,
+    "hours_local_ge50_pct": 36.6
+   }
+  },
+  "0.05": {
+   "Cố định 20%": {
+    "local_pm25_mean": 49.13,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Cố định 40%": {
+    "local_pm25_mean": 48.59,
+    "hours_local_ge50_pct": 35.4
+   },
+   "Luôn tối đa": {
+    "local_pm25_mean": 47.24,
+    "hours_local_ge50_pct": 34.5
+   },
+   "Theo ngưỡng (nút)": {
+    "local_pm25_mean": 48.15,
+    "hours_local_ge50_pct": 35.3
+   },
+   "Dự báo (server)": {
+    "local_pm25_mean": 48.13,
+    "hours_local_ge50_pct": 35.3
+   },
+   "Mờ (dự báo)": {
+    "local_pm25_mean": 48.26,
+    "hours_local_ge50_pct": 35.4
+   },
+   "Lý tưởng (biết trước)": {
+    "local_pm25_mean": 48.12,
+    "hours_local_ge50_pct": 35.4
+   }
+  },
+  "0.12": {
+   "Cố định 20%": {
+    "local_pm25_mean": 48.31,
+    "hours_local_ge50_pct": 35.4
+   },
+   "Cố định 40%": {
+    "local_pm25_mean": 47.01,
+    "hours_local_ge50_pct": 34.5
+   },
+   "Luôn tối đa": {
+    "local_pm25_mean": 43.76,
+    "hours_local_ge50_pct": 30.6
+   },
+   "Theo ngưỡng (nút)": {
+    "local_pm25_mean": 45.94,
+    "hours_local_ge50_pct": 33.3
+   },
+   "Dự báo (server)": {
+    "local_pm25_mean": 45.9,
+    "hours_local_ge50_pct": 33.3
+   },
+   "Mờ (dự báo)": {
+    "local_pm25_mean": 46.2,
+    "hours_local_ge50_pct": 33.7
+   },
+   "Lý tưởng (biết trước)": {
+    "local_pm25_mean": 45.86,
+    "hours_local_ge50_pct": 32.6
+   }
+  },
+  "0.5": {
+   "Cố định 20%": {
+    "local_pm25_mean": 43.82,
+    "hours_local_ge50_pct": 30.6
+   },
+   "Cố định 40%": {
+    "local_pm25_mean": 38.41,
+    "hours_local_ge50_pct": 24.6
+   },
+   "Luôn tối đa": {
+    "local_pm25_mean": 24.86,
+    "hours_local_ge50_pct": 8.8
+   },
+   "Theo ngưỡng (nút)": {
+    "local_pm25_mean": 33.94,
+    "hours_local_ge50_pct": 16.7
+   },
+   "Dự báo (server)": {
+    "local_pm25_mean": 33.79,
+    "hours_local_ge50_pct": 16.3
+   },
+   "Mờ (dự báo)": {
+    "local_pm25_mean": 35.02,
+    "hours_local_ge50_pct": 18.4
+   },
+   "Lý tưởng (biết trước)": {
+    "local_pm25_mean": 33.64,
+    "hours_local_ge50_pct": 15.0
+   }
+  }
+ },
+ "sensitivity_measured_filter": {
+  "0.02": {
+   "Cố định 20%": {
+    "local_pm25_mean": 49.61,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Cố định 40%": {
+    "local_pm25_mean": 49.6,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Luôn tối đa": {
+    "local_pm25_mean": 49.59,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Theo ngưỡng (nút)": {
+    "local_pm25_mean": 49.6,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Dự báo (server)": {
+    "local_pm25_mean": 49.6,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Mờ (dự báo)": {
+    "local_pm25_mean": 49.6,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Lý tưởng (biết trước)": {
+    "local_pm25_mean": 49.6,
+    "hours_local_ge50_pct": 36.6
+   }
+  },
+  "0.05": {
+   "Cố định 20%": {
+    "local_pm25_mean": 49.43,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Cố định 40%": {
+    "local_pm25_mean": 49.41,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Luôn tối đa": {
+    "local_pm25_mean": 49.38,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Theo ngưỡng (nút)": {
+    "local_pm25_mean": 49.4,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Dự báo (server)": {
+    "local_pm25_mean": 49.4,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Mờ (dự báo)": {
+    "local_pm25_mean": 49.4,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Lý tưởng (biết trước)": {
+    "local_pm25_mean": 49.4,
+    "hours_local_ge50_pct": 36.6
+   }
+  },
+  "0.12": {
+   "Cố định 20%": {
+    "local_pm25_mean": 49.02,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Cố định 40%": {
+    "local_pm25_mean": 48.97,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Luôn tối đa": {
+    "local_pm25_mean": 48.91,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Theo ngưỡng (nút)": {
+    "local_pm25_mean": 48.95,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Dự báo (server)": {
+    "local_pm25_mean": 48.95,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Mờ (dự báo)": {
+    "local_pm25_mean": 48.95,
+    "hours_local_ge50_pct": 36.6
+   },
+   "Lý tưởng (biết trước)": {
+    "local_pm25_mean": 48.95,
+    "hours_local_ge50_pct": 36.6
+   }
+  },
+  "0.5": {
+   "Cố định 20%": {
+    "local_pm25_mean": 46.77,
+    "hours_local_ge50_pct": 33.6
+   },
+   "Cố định 40%": {
+    "local_pm25_mean": 46.58,
+    "hours_local_ge50_pct": 33.6
+   },
+   "Luôn tối đa": {
+    "local_pm25_mean": 46.32,
+    "hours_local_ge50_pct": 33.6
+   },
+   "Theo ngưỡng (nút)": {
+    "local_pm25_mean": 46.49,
+    "hours_local_ge50_pct": 33.6
+   },
+   "Dự báo (server)": {
+    "local_pm25_mean": 46.49,
+    "hours_local_ge50_pct": 33.6
+   },
+   "Mờ (dự báo)": {
+    "local_pm25_mean": 46.51,
+    "hours_local_ge50_pct": 33.6
+   },
+   "Lý tưởng (biết trước)": {
+    "local_pm25_mean": 46.48,
+    "hours_local_ge50_pct": 33.6
+   }
+  }
+ },
+ "forecast_vs_threshold_ci95": {
+  "under_by_10pts_when_bad_pct": [
+   1.729,
+   3.032
+  ],
+  "hours_local_ge50_pct": [
+   0.0,
+   0.0
+  ],
+  "local_pm25_mean": [
+   0.012,
+   0.019
+  ],
+  "energy_pct_of_max": [
+   0.386,
+   0.603
+  ]
+ },
+ "forecast_vs_threshold_ci95_measured_filter": {
+  "under_by_10pts_when_bad_pct": [
+   1.778,
+   3.032
+  ],
+  "hours_local_ge50_pct": [
+   0.0,
+   0.0
+  ],
+  "local_pm25_mean": [
+   0.0,
+   0.0
+  ],
+  "energy_pct_of_max": [
+   0.386,
+   0.604
+  ]
+ },
+ "threshold_vs_fixed20_ci95_measured_filter": {
+  "under_by_10pts_when_bad_pct": [
+   74.629,
+   79.059
+  ],
+  "hours_local_ge50_pct": [
+   0.0,
+   0.0
+  ],
+  "local_pm25_mean": [
+   0.026,
+   0.032
+  ],
+  "energy_pct_of_max": [
+   17.621,
+   21.802
+  ]
+ },
+ "optimal": {
+  "lambda_star": 2.488,
+  "levels": [
+   0.0,
+   20.0,
+   40.0,
+   60.0,
+   80.0,
+   95.0
+  ]
+ },
+ "optimal_vs_threshold_ci95": {
+  "under_by_10pts_when_bad_pct": [
+   -3.299,
+   0.251
+  ],
+  "hours_local_ge50_pct": [
+   -0.046,
+   0.0
+  ],
+  "local_pm25_mean": [
+   0.004,
+   0.024
+  ],
+  "energy_pct_of_max": [
+   -0.413,
+   0.404
+  ]
+ },
+ "optimal_vs_threshold_ci95_measured_filter": {
+  "under_by_10pts_when_bad_pct": [
+   -79.052,
+   -74.477
+  ],
+  "hours_local_ge50_pct": [
+   0.0,
+   0.0
+  ],
+  "local_pm25_mean": [
+   -0.032,
+   -0.026
+  ],
+  "energy_pct_of_max": [
+   -21.898,
+   -17.714
+  ]
+ },
+ "optimal_forecast_vs_persistence_ci95": {
+  "under_by_10pts_when_bad_pct": [
+   -4.022,
+   -1.832
+  ],
+  "hours_local_ge50_pct": [
+   0.0,
+   0.0
+  ],
+  "local_pm25_mean": [
+   -0.033,
+   -0.021
+  ],
+  "energy_pct_of_max": [
+   -1.504,
+   -1.024
+  ]
+ },
+ "results_e1": {
+  "Cố định 20%": {
+   "energy_pct_of_max": 1.3,
+   "local_pm25_mean": 49.34,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 49.0,
+   "under_by_10pts_when_bad_pct": 100.0,
+   "switches_per_day": 0.0
+  },
+  "Cố định 40%": {
+   "energy_pct_of_max": 9.4,
+   "local_pm25_mean": 48.92,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 29.0,
+   "under_by_10pts_when_bad_pct": 100.0,
+   "switches_per_day": 0.0
+  },
+  "Luôn tối đa": {
+   "energy_pct_of_max": 100.0,
+   "local_pm25_mean": 48.8,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 0.0,
+   "under_by_10pts_when_bad_pct": 0.0,
+   "switches_per_day": 0.0
+  },
+  "Theo ngưỡng (nút)": {
+   "energy_pct_of_max": 21.1,
+   "local_pm25_mean": 48.99,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 4.9,
+   "under_by_10pts_when_bad_pct": 23.1,
+   "switches_per_day": 4.4
+  },
+  "Dự báo (server)": {
+   "energy_pct_of_max": 21.6,
+   "local_pm25_mean": 48.99,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 4.3,
+   "under_by_10pts_when_bad_pct": 20.8,
+   "switches_per_day": 4.42
+  },
+  "Mờ (dự báo)": {
+   "energy_pct_of_max": 16.5,
+   "local_pm25_mean": 49.0,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 9.5,
+   "under_by_10pts_when_bad_pct": 41.8,
+   "switches_per_day": 8.19
+  },
+  "Lý tưởng (biết trước)": {
+   "energy_pct_of_max": 21.1,
+   "local_pm25_mean": 48.99,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 0.0,
+   "under_by_10pts_when_bad_pct": 0.0,
+   "switches_per_day": 6.18
+  },
+  "Theo ngưỡng, chặn 40%": {
+   "energy_pct_of_max": 7.7,
+   "local_pm25_mean": 48.96,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 29.1,
+   "under_by_10pts_when_bad_pct": 100.0,
+   "switches_per_day": 1.27
+  },
+  "Tối ưu (dự báo AI)": {
+   "energy_pct_of_max": 7.7,
+   "local_pm25_mean": 48.96,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 29.1,
+   "under_by_10pts_when_bad_pct": 100.0,
+   "switches_per_day": 1.97
+  },
+  "Tối ưu (Persistence)": {
+   "energy_pct_of_max": 7.6,
+   "local_pm25_mean": 48.96,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 29.1,
+   "under_by_10pts_when_bad_pct": 100.0,
+   "switches_per_day": 2.3
+  },
+  "Tối ưu (biết trước)": {
+   "energy_pct_of_max": 7.6,
+   "local_pm25_mean": 48.96,
+   "hours_local_ge50_pct": 36.6,
+   "shortfall_when_bad_pts": 29.0,
+   "under_by_10pts_when_bad_pct": 100.0,
+   "switches_per_day": 2.28
+  }
+ },
+ "optimal_level_share_e1": {
+  "0": 0.0,
+  "20": 21.0,
+  "40": 79.0,
+  "60": 0.0,
+  "80": 0.0,
+  "95": 0.0
+ },
+ "optimal_vs_threshold_ci95_e1": {
+  "under_by_10pts_when_bad_pct": [
+   -78.985,
+   -74.61
+  ],
+  "hours_local_ge50_pct": [
+   0.0,
+   0.0
+  ],
+  "local_pm25_mean": [
+   0.029,
+   0.039
+  ],
+  "energy_pct_of_max": [
+   -15.242,
+   -11.557
+  ]
+ },
+ "cap40_vs_threshold_ci95_e1": {
+  "under_by_10pts_when_bad_pct": [
+   -78.904,
+   -74.408
+  ],
+  "hours_local_ge50_pct": [
+   0.0,
+   0.0
+  ],
+  "local_pm25_mean": [
+   0.027,
+   0.036
+  ],
+  "energy_pct_of_max": [
+   -15.323,
+   -11.624
+  ]
+ },
+ "sensitivity_e1": {
+  "0.02": {
+   "Theo ngưỡng (nút)": 49.43,
+   "Theo ngưỡng, chặn 40%": 49.42,
+   "Luôn tối đa": 49.36
+  },
+  "0.05": {
+   "Theo ngưỡng (nút)": 48.99,
+   "Theo ngưỡng, chặn 40%": 48.96,
+   "Luôn tối đa": 48.8
+  },
+  "0.12": {
+   "Theo ngưỡng (nút)": 47.97,
+   "Theo ngưỡng, chặn 40%": 47.89,
+   "Luôn tối đa": 47.51
+  },
+  "0.5": {
+   "Theo ngưỡng (nút)": 42.41,
+   "Theo ngưỡng, chặn 40%": 42.09,
+   "Luôn tối đa": 40.48
+  }
+ },
+ "smearing": {
+  "factor": 1.0437,
+  "test_bias_raw": -1.583,
+  "test_bias_smeared": 0.565,
+  "test_rmse_raw": 14.052,
+  "test_rmse_smeared": 14.013
+ },
+ "optimal_smeared_vs_raw_ci95": {
+  "under_by_10pts_when_bad_pct": [
+   3.408,
+   4.96
+  ],
+  "hours_local_ge50_pct": [
+   0.0,
+   0.0
+  ],
+  "local_pm25_mean": [
+   0.028,
+   0.036
+  ],
+  "energy_pct_of_max": [
+   1.14,
+   1.463
+  ]
+ },
+ "optimal_level_share_measured_filter": {
+  "0": 0.0,
+  "20": 100.0,
+  "40": 0.0,
+  "60": 0.0,
+  "80": 0.0,
+  "95": 0.0
+ },
+ "pareto": {
+  "lý tưởng": {
+   "dự báo AI": [
+    [
+     100.0,
+     47.24
+    ],
+    [
+     100.0,
+     47.24
+    ],
+    [
+     99.8,
+     47.24
+    ],
+    [
+     99.4,
+     47.24
+    ],
+    [
+     98.1,
+     47.24
+    ],
+    [
+     95.0,
+     47.26
+    ],
+    [
+     88.8,
+     47.28
+    ],
+    [
+     79.3,
+     47.34
+    ],
+    [
+     67.7,
+     47.43
+    ],
+    [
+     55.0,
+     47.56
+    ],
+    [
+     42.5,
+     47.72
+    ],
+    [
+     31.3,
+     47.91
+    ],
+    [
+     21.9,
+     48.11
+    ],
+    [
+     15.0,
+     48.31
+    ],
+    [
+     10.0,
+     48.49
+    ],
+    [
+     6.7,
+     48.65
+    ],
+    [
+     4.4,
+     48.8
+    ],
+    [
+     3.1,
+     48.91
+    ],
+    [
+     2.2,
+     49.0
+    ],
+    [
+     1.6,
+     49.09
+    ],
+    [
+     1.2,
+     49.16
+    ],
+    [
+     0.9,
+     49.22
+    ],
+    [
+     0.7,
+     49.29
+    ],
+    [
+     0.5,
+     49.38
+    ],
+    [
+     0.3,
+     49.47
+    ],
+    [
+     0.2,
+     49.57
+    ],
+    [
+     0.1,
+     49.65
+    ],
+    [
+     0.0,
+     49.7
+    ],
+    [
+     0.0,
+     49.72
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ]
+   ],
+   "Persistence": [
+    [
+     99.9,
+     47.24
+    ],
+    [
+     99.9,
+     47.24
+    ],
+    [
+     99.7,
+     47.24
+    ],
+    [
+     99.1,
+     47.24
+    ],
+    [
+     97.3,
+     47.25
+    ],
+    [
+     94.1,
+     47.26
+    ],
+    [
+     88.1,
+     47.29
+    ],
+    [
+     79.1,
+     47.34
+    ],
+    [
+     68.1,
+     47.43
+    ],
+    [
+     55.2,
+     47.56
+    ],
+    [
+     43.6,
+     47.71
+    ],
+    [
+     32.1,
+     47.9
+    ],
+    [
+     23.1,
+     48.09
+    ],
+    [
+     15.8,
+     48.29
+    ],
+    [
+     10.7,
+     48.47
+    ],
+    [
+     7.2,
+     48.63
+    ],
+    [
+     4.8,
+     48.78
+    ],
+    [
+     3.2,
+     48.9
+    ],
+    [
+     2.3,
+     48.99
+    ],
+    [
+     1.7,
+     49.07
+    ],
+    [
+     1.2,
+     49.15
+    ],
+    [
+     0.9,
+     49.22
+    ],
+    [
+     0.7,
+     49.28
+    ],
+    [
+     0.5,
+     49.37
+    ],
+    [
+     0.3,
+     49.47
+    ],
+    [
+     0.2,
+     49.55
+    ],
+    [
+     0.1,
+     49.63
+    ],
+    [
+     0.0,
+     49.69
+    ],
+    [
+     0.0,
+     49.72
+    ],
+    [
+     0.0,
+     49.72
+    ],
+    [
+     0.0,
+     49.72
+    ],
+    [
+     0.0,
+     49.72
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ]
+   ],
+   "biết trước": [
+    [
+     99.9,
+     47.24
+    ],
+    [
+     99.9,
+     47.24
+    ],
+    [
+     99.7,
+     47.24
+    ],
+    [
+     99.1,
+     47.24
+    ],
+    [
+     97.3,
+     47.25
+    ],
+    [
+     94.1,
+     47.26
+    ],
+    [
+     88.1,
+     47.28
+    ],
+    [
+     79.1,
+     47.33
+    ],
+    [
+     68.1,
+     47.41
+    ],
+    [
+     55.2,
+     47.54
+    ],
+    [
+     43.6,
+     47.68
+    ],
+    [
+     32.1,
+     47.87
+    ],
+    [
+     23.1,
+     48.06
+    ],
+    [
+     15.9,
+     48.26
+    ],
+    [
+     10.7,
+     48.45
+    ],
+    [
+     7.2,
+     48.61
+    ],
+    [
+     4.8,
+     48.76
+    ],
+    [
+     3.2,
+     48.88
+    ],
+    [
+     2.3,
+     48.98
+    ],
+    [
+     1.7,
+     49.06
+    ],
+    [
+     1.2,
+     49.14
+    ],
+    [
+     0.9,
+     49.21
+    ],
+    [
+     0.7,
+     49.28
+    ],
+    [
+     0.5,
+     49.36
+    ],
+    [
+     0.3,
+     49.45
+    ],
+    [
+     0.2,
+     49.54
+    ],
+    [
+     0.1,
+     49.62
+    ],
+    [
+     0.0,
+     49.68
+    ],
+    [
+     0.0,
+     49.72
+    ],
+    [
+     0.0,
+     49.72
+    ],
+    [
+     0.0,
+     49.72
+    ],
+    [
+     0.0,
+     49.72
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ]
+   ]
+  },
+  "cấp thấp": {
+   "dự báo AI": [
+    [
+     11.0,
+     49.41
+    ],
+    [
+     8.6,
+     49.41
+    ],
+    [
+     6.4,
+     49.41
+    ],
+    [
+     4.8,
+     49.42
+    ],
+    [
+     3.6,
+     49.42
+    ],
+    [
+     2.6,
+     49.42
+    ],
+    [
+     1.9,
+     49.43
+    ],
+    [
+     1.5,
+     49.43
+    ],
+    [
+     1.4,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.2,
+     49.44
+    ],
+    [
+     1.0,
+     49.46
+    ],
+    [
+     0.8,
+     49.49
+    ],
+    [
+     0.6,
+     49.53
+    ],
+    [
+     0.4,
+     49.58
+    ],
+    [
+     0.2,
+     49.63
+    ],
+    [
+     0.1,
+     49.67
+    ],
+    [
+     0.0,
+     49.71
+    ],
+    [
+     0.0,
+     49.72
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ]
+   ],
+   "Persistence": [
+    [
+     11.3,
+     49.41
+    ],
+    [
+     8.8,
+     49.41
+    ],
+    [
+     6.6,
+     49.41
+    ],
+    [
+     5.0,
+     49.42
+    ],
+    [
+     3.7,
+     49.42
+    ],
+    [
+     2.7,
+     49.42
+    ],
+    [
+     2.1,
+     49.43
+    ],
+    [
+     1.6,
+     49.43
+    ],
+    [
+     1.4,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.3,
+     49.44
+    ],
+    [
+     1.1,
+     49.45
+    ],
+    [
+     1.0,
+     49.46
+    ],
+    [
+     0.8,
+     49.49
+    ],
+    [
+     0.6,
+     49.53
+    ],
+    [
+     0.4,
+     49.58
+    ],
+    [
+     0.2,
+     49.62
+    ],
+    [
+     0.1,
+     49.67
+    ],
+    [
+     0.0,
+     49.7
+    ],
+    [
+     0.0,
+     49.72
+    ],
+    [
+     0.0,
+     49.72
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ]
+   ],
+   "biết trước": [
+    [
+     11.3,
+     49.41
+    ],
+    [
+     8.8,
+     49.41
+    ],
+    [
+     6.6,
+     49.41
+    ],
+    [
+     5.0,
+     49.42
+    ],
+    [
+     3.7,
+     49.42
+    ],
+    [
+     2.7,
+     49.42
+    ],
+    [
+     2.1,
+     49.43
+    ],
+    [
+     1.6,
+     49.43
+    ],
+    [
+     1.4,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.3,
+     49.43
+    ],
+    [
+     1.1,
+     49.44
+    ],
+    [
+     1.0,
+     49.46
+    ],
+    [
+     0.8,
+     49.49
+    ],
+    [
+     0.6,
+     49.52
+    ],
+    [
+     0.4,
+     49.57
+    ],
+    [
+     0.2,
+     49.62
+    ],
+    [
+     0.1,
+     49.66
+    ],
+    [
+     0.0,
+     49.7
+    ],
+    [
+     0.0,
+     49.72
+    ],
+    [
+     0.0,
+     49.72
+    ],
+    [
+     0.0,
+     49.72
+    ],
+    [
+     0.0,
+     49.72
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ],
+    [
+     0.0,
+     49.73
+    ]
+   ]
+  }
+ }
+}

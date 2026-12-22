@@ -1,0 +1,3 @@
+dependencies:
+  # cùng phiên bản với gateway (PlatformIO jgromes/RadioLib 7.8.1); có sẵn HAL ESP-IDF (src/hal/ESP-IDF/EspHal)
+  jgromes/radiolib: "7.8.1"

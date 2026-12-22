@@ -1,0 +1,8 @@
+pandas
+matplotlib
+statsmodels
+scikit-learn
+xgboost
+pyserial
+paho-mqtt
+torch  # CPU: pip install torch --index-url https://download.pytorch.org/whl/cpu

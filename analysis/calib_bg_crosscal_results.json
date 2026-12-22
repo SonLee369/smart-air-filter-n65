@@ -1,0 +1,25 @@
+{
+ "file": "data/node_20261206_0308.csv",
+ "samples_fan_off": 255,
+ "rh_mean": 84.3,
+ "pms_mean": 57.6,
+ "bgsy_mean": 64.3,
+ "ratio_pms_over_bgsy": 0.896,
+ "ratio_ci95": [
+  0.876,
+  0.914
+ ],
+ "per_minute": [
+  0.902,
+  0.928,
+  0.879,
+  0.861,
+  0.902,
+  0.922
+ ],
+ "bg_k": 0.269,
+ "method": "tỉ số tổng 1 Hz khi quạt 0%, bootstrap khối 30 s",
+ "stat_last": [
+  "#1796501593 #STAT pms 628/628 bgsy 661/661 lora 10/11"
+ ]
+}

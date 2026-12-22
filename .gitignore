@@ -1,0 +1,43 @@
+# Chỉ đưa mã nguồn lên; mục khác giữ ở máy
+/*
+!/.gitignore
+!/README.md
+!/requirements*.txt
+!/firmware/
+!/server/
+!/analysis/
+!/scripts/
+!/broker/
+!/kicad/
+!/experiments/
+!/3d_simulation/
+
+# Bí mật
+secrets.h
+secrets.h.*
+passwd
+.env*
+
+# Tệp sinh ra, bản sao lưu
+__pycache__/
+.pio/
+build/
+node_modules/
+managed_components/
+sdkconfig
+sdkconfig.old
+dist/
+.history/
+*.bak
+*.bak_*
+*_bak_*
+bak_*/
+.~lock*
+*.docx
+*.pdf
+
+# Mô phỏng 3D: tệp nặng, ảnh
+/3d_simulation/AirTwin.html
+/3d_simulation/location/
+/3d_simulation/screenshots/
+/3d_simulation/*.jpeg

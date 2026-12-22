@@ -1,0 +1,120 @@
+{
+ "cams_start": "2022-08-05 00:00:00",
+ "test_start": "2023-09-24 14:00:00",
+ "horizons": {
+  "1": {
+   "n": {
+    "train": 4726,
+    "val": 834,
+    "test": 6582
+   },
+   "test": {
+    "Persistence": {
+     "MAE": 8.9,
+     "RMSE": 15.87,
+     "R2": 0.777
+    },
+    "D3 gốc": {
+     "MAE": 9.02,
+     "RMSE": 15.36,
+     "R2": 0.791
+    },
+    "+ CAMS(t)": {
+     "MAE": 8.64,
+     "RMSE": 14.44,
+     "R2": 0.815
+    },
+    "+ CAMS(t), CAMS(t+h)": {
+     "MAE": 8.96,
+     "RMSE": 15.31,
+     "R2": 0.792
+    }
+   },
+   "ref_full_history_xgb_rmse": 14.05,
+   "rmse_gain_ci95 + CAMS(t)": [
+    0.65,
+    1.23
+   ],
+   "rmse_gain_ci95 + CAMS(t), CAMS(t+h)": [
+    -0.01,
+    0.11
+   ]
+  },
+  "6": {
+   "n": {
+    "train": 4680,
+    "val": 826,
+    "test": 6537
+   },
+   "test": {
+    "Persistence": {
+     "MAE": 20.4,
+     "RMSE": 30.75,
+     "R2": 0.165
+    },
+    "D3 gốc": {
+     "MAE": 16.14,
+     "RMSE": 24.78,
+     "R2": 0.457
+    },
+    "+ CAMS(t)": {
+     "MAE": 16.04,
+     "RMSE": 24.6,
+     "R2": 0.465
+    },
+    "+ CAMS(t), CAMS(t+h)": {
+     "MAE": 15.62,
+     "RMSE": 24.05,
+     "R2": 0.489
+    }
+   },
+   "ref_full_history_xgb_rmse": 22.72,
+   "rmse_gain_ci95 + CAMS(t)": [
+    0.05,
+    0.31
+   ],
+   "rmse_gain_ci95 + CAMS(t), CAMS(t+h)": [
+    0.3,
+    1.13
+   ]
+  },
+  "24": {
+   "n": {
+    "train": 4536,
+    "val": 801,
+    "test": 6412
+   },
+   "test": {
+    "Persistence": {
+     "MAE": 21.47,
+     "RMSE": 31.39,
+     "R2": 0.129
+    },
+    "D3 gốc": {
+     "MAE": 18.82,
+     "RMSE": 28.34,
+     "R2": 0.29
+    },
+    "+ CAMS(t)": {
+     "MAE": 18.84,
+     "RMSE": 28.43,
+     "R2": 0.286
+    },
+    "+ CAMS(t), CAMS(t+h)": {
+     "MAE": 16.38,
+     "RMSE": 24.88,
+     "R2": 0.453
+    }
+   },
+   "ref_full_history_xgb_rmse": 25.88,
+   "rmse_gain_ci95 + CAMS(t)": [
+    -0.24,
+    0.06
+   ],
+   "rmse_gain_ci95 + CAMS(t), CAMS(t+h)": [
+    2.77,
+    4.17
+   ]
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "log": "data/node_20261221_0320.csv",
+ "segments": {
+  "R2_duoff": {
+   "pm_base": 16.2,
+   "pm_peak": 304.8,
+   "auc25_ugm3_min": 1019.7,
+   "recover_s": null,
+   "fan_on_vs_cross25_s": 0,
+   "fan_max_pct": 95,
+   "fan_changes": 11,
+   "duration_s": 596,
+   "lag_bom_to_fan40_s": 47,
+   "lag_bom_to_fanmax_s": 176,
+   "lag_bom_to_peak_s": 384,
+   "E_rel_pct": 59.32,
+   "du_boost_s": 0
+  }
+ }
+}

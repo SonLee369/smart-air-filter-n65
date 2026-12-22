@@ -1,0 +1,54 @@
+{
+ "file": "data/node_20261206_0540.csv",
+ "note": "trong nhà; eta dùng CAL_A=0.896, eta_rh dùng 0.867 (hiệu chuẩn chéo trong nhà RH 60%)",
+ "steps": [
+  {
+   "lenh": "p 0",
+   "n": 98,
+   "pwm": 0,
+   "rpm": 0,
+   "truoc_hc": 15.7,
+   "sau_hc": 15.8,
+   "sau_tren_truoc_tho": 1.128,
+   "eta_pct": -1.0,
+   "eta_rh_pct": 2.2,
+   "rh": 56.0
+  },
+  {
+   "lenh": "p 40",
+   "n": 100,
+   "pwm": 37,
+   "rpm": 880,
+   "truoc_hc": 15.2,
+   "sau_hc": 10.5,
+   "sau_tren_truoc_tho": 0.774,
+   "eta_pct": 30.7,
+   "eta_rh_pct": 32.9,
+   "rh": 58.5
+  },
+  {
+   "lenh": "p 80",
+   "n": 100,
+   "pwm": 75,
+   "rpm": 1690,
+   "truoc_hc": 14.2,
+   "sau_hc": 12.0,
+   "sau_tren_truoc_tho": 0.946,
+   "eta_pct": 15.2,
+   "eta_rh_pct": 18.0,
+   "rh": 62.9
+  },
+  {
+   "lenh": "p 95",
+   "n": 100,
+   "pwm": 90,
+   "rpm": 1980,
+   "truoc_hc": 12.9,
+   "sau_hc": 11.0,
+   "sau_tren_truoc_tho": 0.952,
+   "eta_pct": 14.7,
+   "eta_rh_pct": 17.4,
+   "rh": 67.9
+  }
+ ]
+}

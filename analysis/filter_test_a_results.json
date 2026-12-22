@@ -1,0 +1,10 @@
+{
+ "file": "data/node_20261206_1257.csv",
+ "base_ratio_bg_pms": 1.128,
+ "base_file": "data/node_20261206_0540.csv (p 0)",
+ "wrapped_ratio": 1.126,
+ "pms_mean": 34.0,
+ "bg_mean": 38.3,
+ "rh": 54.5,
+ "eta_material_pct": 0.1
+}

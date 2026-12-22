@@ -1,0 +1,77 @@
+{
+ "period": [
+  "2026-11-06 00:00:00",
+  "2026-12-14 12:50:00"
+ ],
+ "n_pm25_valid": 10901,
+ "horizons": {
+  "15 phút": {
+   "n": {
+    "train": 7531,
+    "val": 1615,
+    "test": 1614
+   },
+   "test_period": [
+    "2026-12-08 19:00:00",
+    "2026-12-14 12:35:00"
+   ],
+   "xgb_scale": "log",
+   "xgb_trees": 445,
+   "Persistence": {
+    "MAE": 2.132,
+    "RMSE": 3.192,
+    "R2": 0.95
+   },
+   "XGBoost": {
+    "MAE": 2.073,
+    "RMSE": 2.814,
+    "R2": 0.961
+   },
+   "RMSE_drop_pct": 11.9,
+   "XGB_vs_Persistence": {
+    "MAE_drop_CI95": [
+     -0.023,
+     0.143
+    ],
+    "RMSE_drop_CI95": [
+     -0.029,
+     0.755
+    ]
+   }
+  },
+  "30 phút": {
+   "n": {
+    "train": 7521,
+    "val": 1612,
+    "test": 1612
+   },
+   "test_period": [
+    "2026-12-08 18:45:00",
+    "2026-12-14 12:20:00"
+   ],
+   "xgb_scale": "log",
+   "xgb_trees": 334,
+   "Persistence": {
+    "MAE": 3.252,
+    "RMSE": 4.486,
+    "R2": 0.901
+   },
+   "XGBoost": {
+    "MAE": 3.217,
+    "RMSE": 4.12,
+    "R2": 0.917
+   },
+   "RMSE_drop_pct": 8.1,
+   "XGB_vs_Persistence": {
+    "MAE_drop_CI95": [
+     -0.292,
+     0.336
+    ],
+    "RMSE_drop_CI95": [
+     -0.067,
+     0.739
+    ]
+   }
+  }
+ }
+}

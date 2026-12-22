@@ -1,0 +1,226 @@
+{
+ "calibration_fan_off": {
+  "log": "data/node_20261214_0413.csv",
+  "period": [
+   "2026-12-14 04:10:00",
+   "2026-12-14 11:25:00"
+  ],
+  "rh_mean": 75.8,
+  "pm25_in_range": [
+   30.1,
+   51.8
+  ],
+  "all": {
+   "a": 0.916,
+   "b": 8.26,
+   "R2": 0.986,
+   "a0_through_origin": 1.154,
+   "n": 88
+  },
+  "by_rh": {
+   "70-80": {
+    "a": 0.876,
+    "b": 9.29,
+    "R2": 0.99,
+    "a0_through_origin": 1.168,
+    "n": 69
+   },
+   "80-101": {
+    "a": 0.806,
+    "b": 13.59,
+    "R2": 0.927,
+    "a0_through_origin": 1.127,
+    "n": 19
+   }
+  },
+  "stat": {
+   "pms_ok": 27140,
+   "pms_all": 27140,
+   "pms2_ok": 27501,
+   "pms2_all": 27501,
+   "lora_ack": 471,
+   "lora_sent": 477
+  },
+  "hours": 7.21
+ },
+ "fan_steps": {
+  "log": "data/node_20261214_1407.csv",
+  "steps": [
+   {
+    "pwm": 0,
+    "n_s": 120,
+    "rpm": 0.0,
+    "in": 36.5,
+    "out": 32.8,
+    "ratio": 0.898,
+    "eta_rel_to_fan_off": -0.079
+   },
+   {
+    "pwm": 18,
+    "n_s": 117,
+    "rpm": 470.0,
+    "in": 35.6,
+    "out": 13.6,
+    "ratio": 0.382,
+    "eta_rel_to_fan_off": 0.541
+   },
+   {
+    "pwm": 37,
+    "n_s": 117,
+    "rpm": 880.0,
+    "in": 35.8,
+    "out": 11.6,
+    "ratio": 0.323,
+    "eta_rel_to_fan_off": 0.612
+   },
+   {
+    "pwm": 56,
+    "n_s": 117,
+    "rpm": 1280.0,
+    "in": 34.6,
+    "out": 17.8,
+    "ratio": 0.514,
+    "eta_rel_to_fan_off": 0.382
+   },
+   {
+    "pwm": 75,
+    "n_s": 116,
+    "rpm": 1680.0,
+    "in": 30.6,
+    "out": 17.3,
+    "ratio": 0.564,
+    "eta_rel_to_fan_off": 0.322
+   },
+   {
+    "pwm": 90,
+    "n_s": 117,
+    "rpm": 1980.0,
+    "in": 28.5,
+    "out": 15.9,
+    "ratio": 0.556,
+    "eta_rel_to_fan_off": 0.332
+   },
+   {
+    "pwm": 0,
+    "n_s": 101,
+    "rpm": 0.0,
+    "in": 29.5,
+    "out": 22.6,
+    "ratio": 0.766,
+    "eta_rel_to_fan_off": 0.079
+   },
+   {
+    "pwm": 18,
+    "n_s": 115,
+    "rpm": 470.0,
+    "in": 32.3,
+    "out": 7.0,
+    "ratio": 0.217,
+    "eta_rel_to_fan_off": 0.739
+   },
+   {
+    "pwm": 37,
+    "n_s": 116,
+    "rpm": 870.0,
+    "in": 32.0,
+    "out": 5.9,
+    "ratio": 0.184,
+    "eta_rel_to_fan_off": 0.779
+   },
+   {
+    "pwm": 56,
+    "n_s": 116,
+    "rpm": 1280.0,
+    "in": 31.2,
+    "out": 14.9,
+    "ratio": 0.479,
+    "eta_rel_to_fan_off": 0.424
+   },
+   {
+    "pwm": 75,
+    "n_s": 116,
+    "rpm": 1680.0,
+    "in": 28.4,
+    "out": 15.7,
+    "ratio": 0.554,
+    "eta_rel_to_fan_off": 0.334
+   },
+   {
+    "pwm": 90,
+    "n_s": 117,
+    "rpm": 1980.0,
+    "in": 25.6,
+    "out": 13.6,
+    "ratio": 0.532,
+    "eta_rel_to_fan_off": 0.361
+   }
+  ],
+  "stat": {
+   "pms_ok": 3656,
+   "pms_all": 3656,
+   "pms2_ok": 3705,
+   "pms2_all": 3705,
+   "lora_ack": 71,
+   "lora_sent": 71
+  },
+  "summary": {
+   "by_pwm": [
+    {
+     "pwm": 0,
+     "n_steps": 2,
+     "rpm": 0.0,
+     "ratio": 0.832,
+     "eta": 0.0,
+     "eta_sd": 0.112,
+     "eta_a0": 0.04
+    },
+    {
+     "pwm": 18,
+     "n_steps": 2,
+     "rpm": 470.0,
+     "ratio": 0.3,
+     "eta": 0.64,
+     "eta_sd": 0.14,
+     "eta_a0": 0.654
+    },
+    {
+     "pwm": 37,
+     "n_steps": 2,
+     "rpm": 875.0,
+     "ratio": 0.254,
+     "eta": 0.696,
+     "eta_sd": 0.118,
+     "eta_a0": 0.707
+    },
+    {
+     "pwm": 56,
+     "n_steps": 2,
+     "rpm": 1280.0,
+     "ratio": 0.496,
+     "eta": 0.403,
+     "eta_sd": 0.03,
+     "eta_a0": 0.427
+    },
+    {
+     "pwm": 75,
+     "n_steps": 2,
+     "rpm": 1680.0,
+     "ratio": 0.559,
+     "eta": 0.328,
+     "eta_sd": 0.008,
+     "eta_a0": 0.355
+    },
+    {
+     "pwm": 90,
+     "n_steps": 2,
+     "rpm": 1980.0,
+     "ratio": 0.544,
+     "eta": 0.347,
+     "eta_sd": 0.021,
+     "eta_a0": 0.372
+    }
+   ],
+   "beta_fit": 0.533
+  }
+ }
+}

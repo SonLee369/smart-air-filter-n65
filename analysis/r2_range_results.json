@@ -1,0 +1,16 @@
+{
+ "points": [
+  {
+   "diem": "P1",
+   "d_m": 10.0,
+   "nhin_thang": "co",
+   "sf": 9,
+   "n_rx": 0,
+   "pdr_pct": 0.0,
+   "rssi_med": null,
+   "snr_med": null,
+   "path_loss_meas_dB": null,
+   "path_loss_hata_dB": 48.0
+  }
+ ]
+}

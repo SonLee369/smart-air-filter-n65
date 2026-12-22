@@ -1,0 +1,13 @@
+{
+ "file": "data/node_20261206_1341.csv",
+ "base_ratio": 0.892,
+ "fan20_ratio": 0.58,
+ "eta_vs_base_pct": 35.0,
+ "eta_firmware_pct": 48.0,
+ "rpm20": 470.0,
+ "rpm20_min": 460.0,
+ "pms_base": 39.8,
+ "pms_20": 37.1,
+ "bg_base": 35.5,
+ "bg_20": 21.6
+}

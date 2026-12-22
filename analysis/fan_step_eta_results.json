@@ -1,0 +1,49 @@
+{
+ "file": "data/node_20261206_0329.csv",
+ "steps": [
+  {
+   "lenh": "p 0",
+   "n": 77,
+   "pwm": 0,
+   "rpm": 0,
+   "truoc_hc": 23.5,
+   "sau_hc": 21.7,
+   "sau_tren_truoc_tho": 1.026,
+   "eta_pct": 8.1,
+   "rh": 95.0
+  },
+  {
+   "lenh": "p 40",
+   "n": 77,
+   "pwm": 37,
+   "rpm": 881,
+   "truoc_hc": 25.5,
+   "sau_hc": 17.2,
+   "sau_tren_truoc_tho": 0.749,
+   "eta_pct": 32.9,
+   "rh": 95.2
+  },
+  {
+   "lenh": "p 80",
+   "n": 82,
+   "pwm": 75,
+   "rpm": 1689,
+   "truoc_hc": 26.4,
+   "sau_hc": 20.3,
+   "sau_tren_truoc_tho": 0.855,
+   "eta_pct": 23.4,
+   "rh": 95.9
+  },
+  {
+   "lenh": "p 95",
+   "n": 80,
+   "pwm": 90,
+   "rpm": 1982,
+   "truoc_hc": 23.8,
+   "sau_hc": 26.8,
+   "sau_tren_truoc_tho": 1.247,
+   "eta_pct": -11.7,
+   "rh": 96.0
+  }
+ ]
+}

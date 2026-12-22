@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Nhận xét thực nghiệm EX1 – AI dự báo tại nút</title>
+<style>
+  @page { size: A4; margin: 18mm 18mm 18mm 22mm; }
+  body { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 11.5pt; line-height: 1.38; color: #111; }
+  h1 { font-size: 17pt; margin: 0 0 2pt; }
+  .sub { color: #555; font-size: 10pt; margin-bottom: 10pt; }
+  h2 { font-size: 13pt; margin: 14pt 0 4pt; border-bottom: 1px solid #999; padding-bottom: 2pt; }
+  h3 { font-size: 11.5pt; margin: 9pt 0 3pt; }
+  p { margin: 3pt 0 5pt; text-align: justify; }
+  ul, ol { margin: 2pt 0 6pt 16pt; padding: 0; }
+  li { margin: 1.5pt 0; }
+  table { border-collapse: collapse; width: 100%; margin: 5pt 0 3pt; font-size: 10pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #888; padding: 2.5pt 5pt; text-align: center; }
+  th { background: #eee; }
+  td.l, th.l { text-align: left; }
+  .cap { font-size: 9.5pt; color: #333; text-align: center; margin: 2pt 0 8pt; }
+  .src { font-size: 9pt; color: #555; text-align: left; }
+  img { display: block; margin: 4pt auto 0; max-width: 100%; }
+  .box { border: 1px solid #b33; background: #fdf3f3; padding: 5pt 8pt; margin: 6pt 0; page-break-inside: avoid; }
+  .ok { border: 1px solid #383; background: #f2f9f2; padding: 5pt 8pt; margin: 6pt 0; page-break-inside: avoid; }
+  .q { border-left: 3px solid #666; padding: 2pt 8pt; background: #f6f6f6; margin: 4pt 0; font-style: italic; }
+  h2, h3 { page-break-after: avoid; break-after: avoid; }
+  .pb { }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 9.5pt; }
+</style>
+</head>
+<body>
+
+<h1>Nhận xét thực nghiệm EX1</h1>
+<div class="sub">Kiểm thử lớp AI dự báo ("du") trên nút cột lọc bụi bằng khói nhang trong phòng kín · Thực hiện 21/12/2026, 02:51–04:06 · Báo cáo lập 21/12/2026</div>
+
+<h2>1. Tóm tắt</h2>
+<p>Lớp du được thêm vào firmware nút để quạt có thể lên sớm khi bụi có xu hướng tăng. Thực nghiệm gồm ba lượt trong phòng dưới 10 m³, theo thứ tự du on → du off → du on, mỗi lượt thắp ba nén nhang tăng dần. Kết luận chính:</p>
+<ul>
+  <li><b>Về mặt kỹ thuật, lớp du chạy đúng trên phần cứng.</b> Nó chỉ nâng quạt, không làm tăng số lần đổi mức, và thời gian suy luận cỡ micro giây.</li>
+  <li><b>Lớp du không bật quạt trước bảng ngưỡng hybrid.</b> Khói đặt gần cửa hút làm bụi vọt lên trong vài giây, nhanh hơn nhiều so với thang 5–15 phút mà lớp du học được. Tác dụng quan sát được là <b>giữ mức quạt</b> khi bụi tụt tạm thời: 122 s ở R1 và 163 s ở R3.</li>
+  <li><b>AUC thấp hơn ở hai lượt du on (705 và 648, so với 1 020) nhưng không được quy cho du.</b> Liều khói khác nhau rõ giữa các lượt, mức nền lệch nhau, và R2 chạm trần đo của PMS5003. Với n = 2 so với 1, thiết kế này không tách được ảnh hưởng của du ra khỏi ảnh hưởng của liều.</li>
+</ul>
+
+<h2>2. Thiết kế thực nghiệm</h2>
+<h3>2.1. Đối tượng kiểm thử: lớp du</h3>
+<ul>
+  <li><b>Mô hình.</b> Cây quyết định (CART) sâu 6, 65 nút (~650 B), dự báo PM2.5 sẽ tăng 0, 1 hay 2 bậc trong 15 phút tới. Ngưỡng bậc: 25/50/80/150 µg/m³.</li>
+  <li><b>Đầu vào.</b> PM hiện tại (EMA 30 s), ΔPM 5 phút, ΔPM 15 phút và khoảng cách tới ngưỡng kế tiếp. Lịch sử lấy mẫu 10 s một lần, lưu 15 phút.</li>
+  <li><b>Luật kết hợp.</b> Quạt = max(mức hybrid, mức của bậc dự báo). Mức nâng được giữ 60 s, và du chỉ được <i>nâng</i> quạt, không được hạ.</li>
+  <li><b>Dữ liệu học.</b> Số liệu 5 phút của trạm Công viên Nhân Chính (11 213 mẫu), chia theo thời gian 70/15/15. Trọng số lớp và độ sâu cây chọn theo F1 trên tập kiểm định.</li>
+</ul>
+<table>
+  <tr><th class="l">Tập kiểm tra trạm (1 682 mẫu, 89 lần bậc tăng)</th><th>Bắt sớm</th><th>Nâng thừa (% thời gian)</th><th>Điện năng tương đối</th></tr>
+  <tr><td class="l">Persistence (không nâng)</td><td>0 (0 %)</td><td>0,00</td><td>6,59 %</td></tr>
+  <tr><td class="l">Ngoại suy tuyến tính pm + ΔPM 15′</td><td>30 (33,7 %)</td><td>3,03</td><td>7,18 %</td></tr>
+  <tr><td class="l"><b>Cây du</b></td><td><b>36 (40,4 %)</b></td><td><b>2,79</b></td><td>7,17 %</td></tr>
+</table>
+<div class="src">Nguồn: <code>analysis/g10_du_bao_bac_results.json</code>. Điện năng ∝ (rpm/1 980)³ [GIẢ ĐỊNH].</div>
+<p>Cây du chỉ tốt hơn ngoại suy tuyến tính một chút. Độ quan trọng của khoảng cách tới ngưỡng chiếm 0,83, còn ΔPM 5′ và 15′ cộng lại chỉ 0,12. Nói cách khác, cây chủ yếu học được một việc: bật quạt sớm khi PM đã sát ngưỡng và đang tăng. Số liệu trạm không có giá trị nào trên 113 µg/m³ và ΔPM 5′ lớn nhất chỉ 76. Mọi đầu vào nằm ngoài dải này sẽ rơi vào lá biên của cây, tức là cây đang phải ngoại suy.</p>
+
+<h3>2.2. Bố trí và quy trình</h3>
+<ul>
+  <li><b>Phòng.</b> Dưới 10 m³, đóng kín. Cả cột lọc ở trong phòng; RH khoảng 36 %, nhiệt độ khoảng 20 °C.</li>
+  <li><b>Lịch nhang (KB1 rút gọn).</b> Thắp nén 1, 2, 3 ở phút 1, 3, 5, đặt cách cửa hút khoảng 50 cm. Dập cả ba ở phút 7, đo đến phút 10. Sau đó mở cửa và chạy quạt 95 % trong 5 phút.</li>
+  <li><b>Điều khiển.</b> Nút ở chế độ <code>ctl hybrid</code>, bậc quạt 0/40/60/80/95 %. Mỗi lượt bắt đầu bằng <code>du reset</code> (làm phẳng lịch sử 15 phút) để ba lượt có cùng điều kiện đầu.</li>
+  <li><b>Thứ tự lượt.</b> A-B-A: R1 du on, R2 du off, R3 du on. Giữa các lượt chờ phòng về gần mức nền.</li>
+  <li><b>Ghi log.</b> 1 Hz qua USB bằng <code>server/log_serial.py</code>; mốc thời gian là lệnh <code>mark</code> do máy tính gửi theo lịch, người vận hành làm theo giờ đồng hồ.</li>
+  <li><b>Đơn vị.</b> PM "hiệu chỉnh" = số thô × 0,30 (hệ số lấy theo trạm, cho bụi đô thị).</li>
+</ul>
+
+<h2>3. Kết quả</h2>
+<table>
+  <tr><th class="l">Chỉ số</th><th>R1 du on</th><th>R2 du off</th><th>R3 du on</th></tr>
+  <tr><td class="l">Nền trước nén 1 (µg/m³)</td><td>9,3</td><td>16,2</td><td>16,2</td></tr>
+  <tr><td class="l">Đỉnh hiệu chỉnh / số thô</td><td>261 / 870</td><td>305 / 1 017</td><td>218 / 726</td></tr>
+  <tr><td class="l">Thời gian số thô ≥ 500 (≥ 1 000), s</td><td>86 (0)</td><td>280 (5)</td><td>91 (0)</td></tr>
+  <tr><td class="l">AUC trên 25, cả lượt (µg/m³·phút)</td><td>705</td><td>1 020</td><td>648</td></tr>
+  <tr><td class="l">AUC trên nền, từ nén 1 tới lúc dập (µg/m³·phút)</td><td>512</td><td>569</td><td>325</td></tr>
+  <tr><td class="l">Nén 1 → PM ≥ 25 (s)</td><td>27</td><td>46</td><td>0*</td></tr>
+  <tr><td class="l">Nén 1 → quạt ≥ 40 % (s)</td><td>28</td><td>47</td><td>0*</td></tr>
+  <tr><td class="l">Số lần đổi mức quạt</td><td>11</td><td>11</td><td>9</td></tr>
+  <tr><td class="l">Thời gian du nâng quạt (s)</td><td>122</td><td>0</td><td>163</td></tr>
+  <tr><td class="l">Tốc độ giảm sau khi dập, k (1/phút) / t½ (phút)</td><td>0,30 / 2,3</td><td>0,33 / 2,1</td><td>0,45 / 1,5</td></tr>
+  <tr><td class="l">Quạt trung bình khi giảm (rpm)</td><td>1 792</td><td>1 903</td><td>1 923</td></tr>
+  <tr><td class="l">Điện năng tương đối (rpm/1 980)³ [GIẢ ĐỊNH]</td><td>49,6 %</td><td>59,3 %</td><td>49,1 %</td></tr>
+</table>
+<div class="src">* R3: PM chạm 25,5 và quạt bật 4 s <i>trước</i> mốc nén 1, nhiều khả năng do nhang được thắp sớm. Nguồn: <code>data/node_20261221_0251.csv</code>, <code>…_0320.csv</code>, <code>…_0351.csv</code>; <code>analysis/ex1_phong_results.json</code>.</div>
+
+
+
+<h3>Diễn biến quyết định của lớp du (theo các dòng <code>#DU</code> và <code>#AUTO</code> trong log)</h3>
+<ul>
+  <li><b>Lần nâng đầu tiên của du luôn đến sau hybrid.</b> Ở R1, du đòi 40 % khi EMA 30 s mới là 22,4, nhưng lúc đó PM tức thời đã 85 và hybrid đã chạy 80 %. Ở R3 cũng vậy.</li>
+  <li><b>Tác dụng giữ mức.</b> R1: du giữ 60 % khi hybrid định xuống 40 % (PM tức thời 46), và giữ 95 % sau khi dập nhang khi hybrid định xuống 80 %. R3: giữ 95 % sau khi dập.</li>
+  <li><b>Trường hợp duy nhất du đón trước xu hướng tăng</b> là ở R3, xảy ra hai lần trong lượt. PM nhích dần quanh 22–25 (ΔPM 5′ ≈ 5); hybrid tắt quạt khi PM xuống 24,9, còn du giữ 40 % thêm khoảng 1 phút.</li>
+</ul>
+<img src="../analysis/figs/ex1_phong_overlay.png" style="width:76%">
+<div class="cap">Hình 1. Ba lượt căn theo mốc nén nhang 1. Trên: PM2.5 hiệu chỉnh. Dưới: chu kỳ PWM thực ghi trong log (40/60/80/95 % lệnh tương ứng 37/56/75/90 % thang đầy).</div>
+
+<h2 class="pb">4. Nhận xét chuyên môn</h2>
+
+<h3>4.1. Độ tin cậy nội tại: so sánh giữa các lượt có công bằng không?</h3>
+<div class="box"><b>Kết luận: không.</b> Ít nhất năm yếu tố khác lớp du cùng thay đổi giữa các lượt, và mỗi yếu tố đủ lớn để tự tạo ra chênh lệch AUC đã thấy.</div>
+<ol>
+  <li><b>Liều khói không lặp lại.</b> Cùng "3 nén, 50 cm" nhưng diện tích dưới đường PM trong pha đốt chênh từ 325 đến 569. Hình 1 cho thấy hình dạng chùm khói khác hẳn nhau: R1 có xung lớn ngay ở nén 1, R2 có nhiều xung nhọn từ phút 2,8, R3 tăng đều hơn. Nhang cháy không đều, luồng khí trong phòng nhỏ lại chịu ảnh hưởng của chính dòng hút của cột. Với dao động liều cỡ ±30 %, khó phát hiện được một hiệu ứng nhỏ hơn mức đó.</li>
+  <li><b>Phép đo bị bão hòa.</b> PMS5003 chỉ tin cậy đến khoảng 500 µg/m³ số thô. R2 ở trên mức này 280 s, gấp ba lần R1 và R3, và chạm 1 017 (trần thang đo). Vì vậy đỉnh và AUC của R2, đúng là lượt đối chứng, là đại lượng kém tin cậy nhất.</li>
+  <li><b>Mức nền lệch nhau.</b> 9,3 so với 16,2. Phòng chưa về nền 12 như đã hẹn trước R2 và R3. Mức nền cao hơn cũng làm bậc 25 bị chạm sớm hơn, ảnh hưởng tới quyết định bật quạt.</li>
+  <li><b>Hiệu ứng trật tự và tích lũy.</b> Phòng chưa sạch hẳn, có thể còn bụi bám trên tường và màng lọc, và nhiệt từ nhang tích dần. Thứ tự A-B-A chỉ bù được xu hướng tuyến tính, và chỉ khi mỗi bên có từ hai lượt.</li>
+  <li><b>Mốc thao tác chưa được kiểm chứng.</b> Mốc là giờ máy tính, còn người vận hành làm theo đồng hồ. R3 cho thấy PM lên trước mốc 4 s. Sai lệch vài giây không đổi được kết luận, nhưng các chỉ số "trễ từ nén 1" (28/47/0 s) phản ánh việc khói tới cửa hút nhanh hay chậm, không phải thời gian phản ứng của bộ điều khiển.</li>
+</ol>
+<p><b>Thử tách ảnh hưởng của liều.</b> Ở pha giảm sau khi dập nhang, quạt của ba lượt gần như cùng mức (1 790–1 920 rpm), nên tốc độ giảm k có thể so được mà không phụ thuộc liều. Kết quả k = 0,30 / 0,33 / 0,45 phút⁻¹: lượt du off nằm giữa hai lượt du on. Như vậy không có dấu hiệu nào cho thấy du làm phòng sạch nhanh hơn ở pha này. Sự chênh giữa R1 và R3 (cả hai đều du on) cũng lớn hơn chênh giữa du on và du off, nên biến động ngẫu nhiên giữa các lượt lớn hơn bất kỳ hiệu ứng nào của du.</p>
+
+<h3>4.2. Độ tin cậy cấu trúc: thực nghiệm có đo đúng thứ cần đo không?</h3>
+<ol>
+  <li><b>Lệch thang thời gian.</b> Lớp du học quan hệ "ΔPM 5–15 phút → bậc sau 15 phút" trên số liệu trạm trung bình 5 phút. Khói nhang đặt cách 50 cm tạo ra những xung chỉ vài giây. Bảng hybrid đọc PM từng giây nên luôn phản ứng trước. Thêm nữa, du đọc EMA 30 s (để chống nhiễu) nên tự trễ thêm khoảng 30 s. Thực nghiệm vì vậy kiểm thử du trong vùng mà theo thiết kế du không thể có lợi. Kết quả "du không đón trước" là đúng như dự đoán, chứ không phải bằng chứng du kém.</li>
+  <li><b>Hệ số 0,30 không áp được cho khói nhang.</b> Hệ số này lấy theo trạm, cho bụi đô thị ngoài trời ở RH cao, trong khi khói nhang có phân bố kích thước và chỉ số khúc xạ khác hẳn. Giá trị "hiệu chỉnh" chỉ dùng để đặt số đo lên cùng thang với các ngưỡng 25/50/80/150 của bộ điều khiển, không phải nồng độ thật.</li>
+  <li><b>Điện năng là giả định.</b> Điện năng tính bằng (rpm/1 980)³ khi chưa có INA219/226, và chênh 49 so với 59 % gắn với liều khói nhiều hơn là với du.</li>
+  <li><b>Phòng không trộn đều.</b> Nguồn khói cách cửa hút 50 cm, nên cảm biến cửa hút đo chùm khói cục bộ chứ không đo nồng độ trung bình của phòng. Mô hình hộp CADR (mục 2.7.1 của quyển) không áp được, nên không thể suy ra hiệu quả làm sạch của phòng từ số liệu này.</li>
+  <li><b><code>du reset</code> là điều kiện nhân tạo.</b> Lệnh này giả định 15 phút nền ổn định trước mỗi lượt. Làm vậy cần thiết để ba lượt so được với nhau, nhưng ngoài hiện trường lịch sử không phẳng như thế. Phải ghi rõ khi trình bày kết quả.</li>
+</ol>
+
+<h3>4.3. Thống kê</h3>
+<p>Thực nghiệm có hai lượt du on và một lượt du off, không có lặp ở phía đối chứng, nên không ước lượng được phương sai giữa các lượt trong cùng điều kiện. Chỉ riêng R1 và R3 (cùng du on) đã chênh 8 % về AUC và 50 % về k. Để phát hiện được một hiệu ứng khoảng 10 % trên nền biến động cỡ 20–30 %, cần ước chừng 8–10 lượt mỗi bên với liều được kiểm soát tốt hơn [GIẢ ĐỊNH: ước lượng thô, chưa tính công suất thống kê]. Vì vậy báo cáo không đưa khoảng tin cậy hay kiểm định nào.</p>
+
+<h3>4.4. Những gì kết luận được</h3>
+<div class="ok">
+<ul>
+  <li>Lớp du chạy ổn định trên ESP32-S3 trong vòng điều khiển kín. Không gặp <code>#BOOT</code>, <code>#FAN_STALL</code> hay lỗi cảm biến trong ba lượt. Thời gian suy luận được đo là 6–26 µs mỗi lần.</li>
+  <li>Luật "chỉ nâng" hoạt động đúng: du không bao giờ làm quạt thấp hơn hybrid, và không làm tăng số lần đổi mức (11/11/9).</li>
+  <li>Với đường bụi kiểu xung, tác dụng của du là giữ mức quạt khi PM tụt tạm thời (122–163 s mỗi lượt). Du có một lần đón trước xu hướng tăng, khi PM tăng chậm sát ngưỡng 25.</li>
+  <li>Đánh giá ngoại tuyến trên số liệu trạm (mục 2.1) vẫn là bằng chứng chính cho khả năng dự báo của du. Thực nghiệm phòng chỉ xác nhận cơ chế chạy đúng trên phần cứng.</li>
+</ul>
+</div>
+
+<h2>5. Đề xuất thực nghiệm lại</h2>
+<table>
+  <tr><th class="l">Vấn đề</th><th class="l">Đề xuất</th></tr>
+  <tr><td class="l">Khói vọt lên vài giây, du không có cơ hội tác động</td><td class="l">Đặt nhang cách cửa hút 1,5–2 m, dùng thêm một quạt bàn nhỏ để trộn khí, chỉ 1–2 nén. Mục tiêu: PM tăng đều trong 5–10 phút.</td></tr>
+  <tr><td class="l">PMS bão hòa</td><td class="l">Giữ số thô dưới 500. Lượt đầu tiên dùng để chỉnh liều và không tính vào kết quả.</td></tr>
+  <tr><td class="l">Liều không lặp lại</td><td class="l">Thêm lượt C0 (quạt tắt) đầu và cuối buổi để đo liều chuẩn. Chuẩn hóa AUC theo liều C0 gần nhất. Dùng cùng loại nhang, cắt cùng chiều dài.</td></tr>
+  <tr><td class="l">n quá nhỏ, có trôi</td><td class="l">Thứ tự on-off-off-on (hoặc ngẫu nhiên theo khối), mỗi bên ít nhất 3 lượt. Khi nghi có trôi thì báo cáo theo từng cặp liền kề.</td></tr>
+  <tr><td class="l">Mức nền lệch</td><td class="l">Chỉ bắt đầu khi số thô ≤ 40 ổn định trong 1 phút. Thông gió đủ lâu, không cố định 5 phút.</td></tr>
+  <tr><td class="l">Mốc thao tác</td><td class="l">Lệnh <code>mark</code> do người vận hành tự gõ (hoặc dùng nút bấm GPIO6) đúng lúc thắp nhang, thay cho mốc theo lịch.</td></tr>
+  <tr><td class="l">Điện năng giả định</td><td class="l">Đo dòng 24 V bằng INA219/226 hoặc ampe kìm (bài T3) trước khi kết luận về điện năng.</td></tr>
+  <tr><td class="l">Kiểm thử quyết định tất định</td><td class="l">Chạy phần A (phát lại <code>inj</code> các đường dốc và xung). Đây là cách duy nhất để so du on với du off trên <i>cùng một</i> đường PM.</td></tr>
+</table>
+
+<h2>6. Câu chữ đề xuất cho quyển</h2>
+<div class="q">Lớp dự báo bậc (cây CART sâu 6, 65 nút) được nạp lên nút và chạy trong vòng điều khiển kín với khói nhang trong phòng dưới 10 m³ (ba lượt, 21/12/2026). Lớp này chỉ nâng mức quạt và không làm tăng số lần đổi mức. Ở đường bụi tăng nhanh do nguồn khói đặt gần cửa hút, bảng ngưỡng đọc PM tức thời luôn đổi mức trước; lớp dự báo chủ yếu giữ mức quạt khi nồng độ tụt tạm thời (122–163 s mỗi lượt). Chênh lệch AUC giữa các lượt (648–1 020 µg/m³·phút) chủ yếu do liều khói không lặp lại và cảm biến bão hòa, nên thực nghiệm chưa đủ cơ sở để đánh giá lợi ích của lớp dự báo đối với mức phơi nhiễm hay điện năng.</div>
+<p class="src">Khi đưa vào quyển: dẫn kèm bảng mục 3 và Hình 1, ghi [GIẢ ĐỊNH] cho điện năng, và nêu hệ số 0,30 chỉ là thang so sánh.</p>
+
+<h2>7. Tệp liên quan</h2>
+<p class="src">Log <code>data/node_20261221_0251.csv</code>, <code>_0320.csv</code>, <code>_0351.csv</code> · chỉ số <code>analysis/ex1_phong_results.json</code> · hình <code>analysis/figs/ex1_phong_overlay.png</code> · mô hình <code>analysis/g10_du_bao_bac.py</code> → <code>firmware/node_idf/main/du_tree.h</code> (firmware trước khi thêm du: <code>main.cpp.bak_20261221</code>) · công cụ <code>experiments/ex1_seq.py</code>, <code>analysis/ex1_analyze.py</code> · ghi chép nhanh <code>experiments/EX1_ket_qua.md</code>.</p>
+
+</body>
+</html>

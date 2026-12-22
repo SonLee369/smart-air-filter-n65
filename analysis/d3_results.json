@@ -1,0 +1,149 @@
+{
+ "samples": {
+  "train": 30714,
+  "val": 6582,
+  "test": 6582
+ },
+ "split": {
+  "train_end": "2021-12-30 02:00:00",
+  "val_end": "2023-09-24 14:00:00",
+  "test_end": "2025-04-09 21:00:00"
+ },
+ "features": [
+  "pm_lag0",
+  "pm_lag1",
+  "pm_lag2",
+  "pm_lag23",
+  "pm_mean6",
+  "pm_d1",
+  "hour_sin",
+  "hour_cos",
+  "mon_sin",
+  "mon_cos",
+  "temp",
+  "rh",
+  "dew",
+  "pres",
+  "wind",
+  "cloud",
+  "blh",
+  "rain3",
+  "wdir_sin",
+  "wdir_cos"
+ ],
+ "xgb_val": {
+  "raw": {
+   "MAE": 7.9,
+   "RMSE": 12.33,
+   "R2": 0.846,
+   "best_iteration": 175
+  },
+  "log": {
+   "MAE": 7.78,
+   "RMSE": 12.32,
+   "R2": 0.846,
+   "best_iteration": 180
+  }
+ },
+ "xgb_chosen_target": "log",
+ "test": {
+  "Persistence": {
+   "MAE": 8.9,
+   "RMSE": 15.87,
+   "R2": 0.777
+  },
+  "Seasonal naive 24 h": {
+   "MAE": 21.42,
+   "RMSE": 31.32,
+   "R2": 0.131
+  },
+  "XGBoost": {
+   "MAE": 8.21,
+   "RMSE": 14.05,
+   "R2": 0.825
+  }
+ },
+ "test_by_season": {
+  "dry": {
+   "n": 3538,
+   "Persistence": {
+    "MAE": 9.49,
+    "RMSE": 17.48,
+    "R2": 0.777
+   },
+   "Seasonal naive 24 h": {
+    "MAE": 24.82,
+    "RMSE": 35.28,
+    "R2": 0.092
+   },
+   "XGBoost": {
+    "MAE": 8.72,
+    "RMSE": 15.31,
+    "R2": 0.829
+   }
+  },
+  "wet": {
+   "n": 1455,
+   "Persistence": {
+    "MAE": 5.96,
+    "RMSE": 9.47,
+    "R2": 0.618
+   },
+   "Seasonal naive 24 h": {
+    "MAE": 12.13,
+    "RMSE": 17.63,
+    "R2": -0.323
+   },
+   "XGBoost": {
+    "MAE": 5.57,
+    "RMSE": 8.62,
+    "R2": 0.683
+   }
+  },
+  "transition": {
+   "n": 1589,
+   "Persistence": {
+    "MAE": 10.29,
+    "RMSE": 16.74,
+    "R2": 0.679
+   },
+   "Seasonal naive 24 h": {
+    "MAE": 22.34,
+    "RMSE": 31.75,
+    "R2": -0.154
+   },
+   "XGBoost": {
+    "MAE": 9.49,
+    "RMSE": 15.09,
+    "R2": 0.739
+   }
+  }
+ },
+ "skill_vs_persistence_RMSE_pct": 11.5,
+ "mae_gain_ci95": [
+  0.52,
+  0.87
+ ],
+ "feature_importance_gain": {
+  "pm_lag0": 0.562,
+  "pm_lag1": 0.291,
+  "pm_d1": 0.031,
+  "pm_mean6": 0.025,
+  "pm_lag23": 0.008,
+  "blh": 0.007,
+  "mon_cos": 0.007,
+  "rain3": 0.006,
+  "hour_sin": 0.006,
+  "pm_lag2": 0.006,
+  "wind": 0.006,
+  "hour_cos": 0.006,
+  "mon_sin": 0.005,
+  "temp": 0.005,
+  "wdir_cos": 0.005,
+  "dew": 0.005,
+  "cloud": 0.005,
+  "pres": 0.005,
+  "rh": 0.004,
+  "wdir_sin": 0.004
+ }
+}

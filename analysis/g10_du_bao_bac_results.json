@@ -1,0 +1,121 @@
+{
+ "data": "moitruongthudo site 48, 5 phút",
+ "n": {
+  "tr": 7849,
+  "va": 1682,
+  "te": 1682
+ },
+ "scan_val": {
+  "w1_d2": {
+   "val_F1": 0.434,
+   "nodes": 7
+  },
+  "w1_d3": {
+   "val_F1": 0.406,
+   "nodes": 15
+  },
+  "w1_d4": {
+   "val_F1": 0.391,
+   "nodes": 27
+  },
+  "w1_d5": {
+   "val_F1": 0.428,
+   "nodes": 45
+  },
+  "w1_d6": {
+   "val_F1": 0.412,
+   "nodes": 63
+  },
+  "w3_d2": {
+   "val_F1": 0.515,
+   "nodes": 7
+  },
+  "w3_d3": {
+   "val_F1": 0.516,
+   "nodes": 15
+  },
+  "w3_d4": {
+   "val_F1": 0.536,
+   "nodes": 27
+  },
+  "w3_d5": {
+   "val_F1": 0.51,
+   "nodes": 45
+  },
+  "w3_d6": {
+   "val_F1": 0.563,
+   "nodes": 65
+  },
+  "w5_d2": {
+   "val_F1": 0.515,
+   "nodes": 7
+  },
+  "w5_d3": {
+   "val_F1": 0.51,
+   "nodes": 15
+  },
+  "w5_d4": {
+   "val_F1": 0.489,
+   "nodes": 25
+  },
+  "w5_d5": {
+   "val_F1": 0.504,
+   "nodes": 43
+  },
+  "w5_d6": {
+   "val_F1": 0.496,
+   "nodes": 63
+  }
+ },
+ "class_weight_up": 3,
+ "depth": 6,
+ "nodes": 65,
+ "flash_B": 650,
+ "label_dist_test": [
+  890,
+  582,
+  202,
+  8,
+  0
+ ],
+ "test": {
+  "Persistence (không nâng)": {
+   "n": 1682,
+   "rises": 89,
+   "caught": 0,
+   "recall_pct": 0.0,
+   "boosts": 0,
+   "false_boosts": 0,
+   "false_boost_pct_of_time": 0.0,
+   "E_rel_pct": 6.59
+  },
+  "Ngoại suy pm + d15": {
+   "n": 1682,
+   "rises": 89,
+   "caught": 30,
+   "recall_pct": 33.7,
+   "boosts": 81,
+   "false_boosts": 51,
+   "false_boost_pct_of_time": 3.03,
+   "E_rel_pct": 7.18
+  },
+  "Cây dự báo (du)": {
+   "n": 1682,
+   "rises": 89,
+   "caught": 36,
+   "recall_pct": 40.4,
+   "boosts": 83,
+   "false_boosts": 47,
+   "false_boost_pct_of_time": 2.79,
+   "E_rel_pct": 7.17
+  }
+ },
+ "val_extrap_F1": 0.462,
+ "importance": {
+  "pm": 0.048,
+  "d5": 0.061,
+  "d15": 0.061,
+  "gap": 0.83
+ },
+ "note": "Số liệu trạm không có xung > 113 µg/m³ hay d5 > 76; trong buồng, đầu vào vượt dải học rơi vào lá biên."
+}

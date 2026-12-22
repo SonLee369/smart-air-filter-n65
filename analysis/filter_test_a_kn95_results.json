@@ -1,0 +1,10 @@
+{
+ "file": "data/node_20261206_1308.csv",
+ "material": "KN95",
+ "base_ratio_bg_pms": 1.128,
+ "wrapped_ratio": 1.084,
+ "pms_mean": 34.8,
+ "bg_mean": 37.7,
+ "rh": 55.3,
+ "eta_pct": 3.9
+}

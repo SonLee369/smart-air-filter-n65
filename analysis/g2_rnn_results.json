@@ -1,0 +1,204 @@
+{
+ "window_h": 24,
+ "inputs_per_step": [
+  "lpm",
+  "miss",
+  "temp",
+  "rh",
+  "dew",
+  "pres",
+  "wind",
+  "cloud",
+  "blh",
+  "rain",
+  "wdir_s",
+  "wdir_c",
+  "h_s",
+  "h_c",
+  "m_s",
+  "m_c"
+ ],
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "samples": {
+  "train": 30714,
+  "val": 6582,
+  "test": 6582
+ },
+ "runs": {
+  "LSTM": [
+   {
+    "seed": 0,
+    "val_RMSE": 12.36,
+    "epochs": 13,
+    "sec": 13,
+    "MAE": 8.29,
+    "RMSE": 14.65,
+    "R2": 0.81
+   },
+   {
+    "seed": 1,
+    "val_RMSE": 12.31,
+    "epochs": 14,
+    "sec": 14,
+    "MAE": 8.24,
+    "RMSE": 14.58,
+    "R2": 0.812
+   },
+   {
+    "seed": 2,
+    "val_RMSE": 12.29,
+    "epochs": 11,
+    "sec": 11,
+    "MAE": 8.26,
+    "RMSE": 14.44,
+    "R2": 0.815
+   }
+  ],
+  "GRU": [
+   {
+    "seed": 0,
+    "val_RMSE": 12.28,
+    "epochs": 15,
+    "sec": 26,
+    "MAE": 8.25,
+    "RMSE": 14.52,
+    "R2": 0.813
+   },
+   {
+    "seed": 1,
+    "val_RMSE": 12.28,
+    "epochs": 17,
+    "sec": 30,
+    "MAE": 8.23,
+    "RMSE": 14.58,
+    "R2": 0.812
+   },
+   {
+    "seed": 2,
+    "val_RMSE": 12.3,
+    "epochs": 11,
+    "sec": 20,
+    "MAE": 8.24,
+    "RMSE": 14.37,
+    "R2": 0.817
+   }
+  ]
+ },
+ "test": {
+  "Persistence": {
+   "MAE": 8.9,
+   "RMSE": 15.87,
+   "R2": 0.777
+  },
+  "XGBoost": {
+   "MAE": 8.21,
+   "RMSE": 14.05,
+   "R2": 0.825
+  },
+  "LSTM": {
+   "MAE": "8.26 ± 0.02",
+   "RMSE": "14.56 ± 0.09",
+   "R2": "0.812 ± 0.002"
+  },
+  "LSTM (trung bình 3 lần chạy)": {
+   "MAE": 8.22,
+   "RMSE": 14.5,
+   "R2": 0.814
+  },
+  "GRU": {
+   "MAE": "8.24 ± 0.01",
+   "RMSE": "14.49 ± 0.09",
+   "R2": "0.814 ± 0.002"
+  },
+  "GRU (trung bình 3 lần chạy)": {
+   "MAE": 8.19,
+   "RMSE": 14.44,
+   "R2": 0.815
+  }
+ },
+ "test_by_season": {
+  "dry": {
+   "n": 3538,
+   "Persistence": {
+    "MAE": 9.49,
+    "RMSE": 17.48,
+    "R2": 0.777
+   },
+   "XGBoost": {
+    "MAE": 8.72,
+    "RMSE": 15.31,
+    "R2": 0.829
+   },
+   "LSTM": {
+    "MAE": 8.7,
+    "RMSE": 16.02,
+    "R2": 0.813
+   },
+   "GRU": {
+    "MAE": 8.68,
+    "RMSE": 15.97,
+    "R2": 0.814
+   }
+  },
+  "wet": {
+   "n": 1455,
+   "Persistence": {
+    "MAE": 5.96,
+    "RMSE": 9.47,
+    "R2": 0.618
+   },
+   "XGBoost": {
+    "MAE": 5.57,
+    "RMSE": 8.62,
+    "R2": 0.683
+   },
+   "LSTM": {
+    "MAE": 5.64,
+    "RMSE": 8.76,
+    "R2": 0.673
+   },
+   "GRU": {
+    "MAE": 5.56,
+    "RMSE": 8.68,
+    "R2": 0.679
+   }
+  },
+  "transition": {
+   "n": 1589,
+   "Persistence": {
+    "MAE": 10.29,
+    "RMSE": 16.74,
+    "R2": 0.679
+   },
+   "XGBoost": {
+    "MAE": 9.49,
+    "RMSE": 15.09,
+    "R2": 0.739
+   },
+   "LSTM": {
+    "MAE": 9.54,
+    "RMSE": 15.12,
+    "R2": 0.738
+   },
+   "GRU": {
+    "MAE": 9.51,
+    "RMSE": 15.08,
+    "R2": 0.74
+   }
+  }
+ },
+ "mae_gain_vs_xgb_ci95": {
+  "LSTM": [
+   -0.16,
+   0.11
+  ],
+  "GRU": [
+   -0.11,
+   0.14
+  ]
+ }
+}

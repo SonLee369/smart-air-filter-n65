@@ -1,0 +1,57 @@
+{
+ "file": "data/node_20261206_0519.csv",
+ "minutes": 11,
+ "samples_1hz": 671,
+ "rows": 673,
+ "pms_pm25": [
+  50.1,
+  51.2,
+  52.5
+ ],
+ "bgsy_pm25": [
+  57.3,
+  59.0,
+  60.6
+ ],
+ "CAL_A": 0.155,
+ "CAL_B": 42.05,
+ "CAL_A_ci95": [
+  0.013,
+  1.393
+ ],
+ "CAL_B_ci95": [
+  -32.05,
+  50.46
+ ],
+ "ratio_through_origin": 0.867,
+ "ratio_ci95": [
+  0.858,
+  0.883
+ ],
+ "r2": 0.085,
+ "rmse": 0.56,
+ "rh": [
+  59.0,
+  60.6,
+  63.0
+ ],
+ "temp": [
+  33.6,
+  34.3,
+  34.7
+ ],
+ "epa_ref_only_mean": 27.4,
+ "lora_sent": 11,
+ "lora_acked": 10,
+ "lora_rtt_ms": [
+  365,
+  366,
+  367
+ ],
+ "lora_rssi": [
+  -66.0,
+  -61.0
+ ],
+ "boots": 0,
+ "stat_last": "#STAT pms 1773/1773 bgsy 1864/1864 lora 15/30"
+}

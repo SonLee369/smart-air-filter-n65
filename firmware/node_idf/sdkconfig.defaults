@@ -1,0 +1,16 @@
+# ESP32-S3-DevKitC-1 N16R8
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+# Flash DIO mặc định, không bật PSRAM (nút không cần)
+# In ra cả hai cổng của DevKitC: "UART" (cầu CH343 → UART0) và "USB" (USB-Serial-JTAG tích hợp).
+# Cả hai đều hiện là /dev/ttyACM0 tùy cáp cắm cổng nào.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG=y
+# Tick 1 ms để vòng lặp nhường CPU 1 ms như delay(1) của Arduino
+CONFIG_FREERTOS_HZ=1000
+# Watchdog 10 s, treo thì panic → khởi động lại (dòng #BOOT reset=task-wdt)
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=10
+CONFIG_ESP_TASK_WDT_PANIC=y
+# Bỏ log hệ thống để serial chỉ có CSV và dòng '#'
+CONFIG_LOG_DEFAULT_LEVEL_WARN=y
+CONFIG_BOOTLOADER_LOG_LEVEL_WARN=y

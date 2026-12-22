@@ -1,0 +1,25 @@
+{
+ "n": 6569,
+ "true_category_share_pct": {
+  "Trung bình": 40.5,
+  "Kém": 23.0,
+  "Tốt": 22.0,
+  "Xấu": 13.4,
+  "Rất xấu": 1.1,
+  "Nguy hại": 0.0
+ },
+ "Persistence": {
+  "AQI_MAE": 6.62,
+  "category_accuracy_pct": 86.7,
+  "within_one_category_pct": 99.9,
+  "poor_or_worse_recall_pct": 92.7,
+  "poor_or_worse_precision_pct": 93.8
+ },
+ "XGBoost": {
+  "AQI_MAE": 6.15,
+  "category_accuracy_pct": 87.6,
+  "within_one_category_pct": 99.9,
+  "poor_or_worse_recall_pct": 92.8,
+  "poor_or_worse_precision_pct": 94.6
+ }
+}

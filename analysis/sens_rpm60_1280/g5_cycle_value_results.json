@@ -1,0 +1,73 @@
+{
+ "source": "moitruongthudo.vn site 48 (Công viên Nhân Chính), PM2.5 5 phút",
+ "period": [
+  "2026-11-06 00:00:00",
+  "2026-12-14 12:50:00"
+ ],
+ "valid_5min": 10901,
+ "mean_pm25": 34.7,
+ "lambda_star": 2.517,
+ "alpha": 0.05,
+ "cycles_min": {
+  "5": {
+   "n_decisions": 10793,
+   "Persistence": {
+    "local_pm": 33.6599,
+    "energy_pct": 13.29,
+    "J": 33.9945
+   },
+   "biết trước": {
+    "local_pm": 33.6585,
+    "energy_pct": 13.29,
+    "J": 33.9931
+   },
+   "J_gap": 0.0014,
+   "mae_now_vs_next": 1.17
+  },
+  "15": {
+   "n_decisions": 3530,
+   "Persistence": {
+    "local_pm": 33.5194,
+    "energy_pct": 13.21,
+    "J": 33.852
+   },
+   "biết trước": {
+    "local_pm": 33.5171,
+    "energy_pct": 13.21,
+    "J": 33.8496
+   },
+   "J_gap": 0.0024,
+   "mae_now_vs_next": 1.74
+  },
+  "30": {
+   "n_decisions": 1716,
+   "Persistence": {
+    "local_pm": 33.3485,
+    "energy_pct": 13.09,
+    "J": 33.678
+   },
+   "biết trước": {
+    "local_pm": 33.3442,
+    "energy_pct": 13.09,
+    "J": 33.6738
+   },
+   "J_gap": 0.0042,
+   "mae_now_vs_next": 2.51
+  },
+  "60": {
+   "n_decisions": 817,
+   "Persistence": {
+    "local_pm": 33.2616,
+    "energy_pct": 13.0,
+    "J": 33.5889
+   },
+   "biết trước": {
+    "local_pm": 33.2498,
+    "energy_pct": 13.12,
+    "J": 33.58
+   },
+   "J_gap": 0.0089,
+   "mae_now_vs_next": 3.86
+  }
+ }
+}

@@ -1,0 +1,3 @@
+dependencies:
+  jgromes/radiolib: "7.8.1"
+  espressif/mqtt: "1.1.0"

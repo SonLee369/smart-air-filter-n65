@@ -1,0 +1,205 @@
+{
+ "note": "Nhãn = mức của bộ tối ưu (λ*, η đo E1); tập kiểm tra theo thời gian; MAE/RMSE theo % dải 0–95 % PWM",
+ "n_train": 30714,
+ "n_test": 6582,
+ "label_share_test_pct": {
+  "0": 0.0,
+  "20": 21.0,
+  "40": 79.0,
+  "60": 0.0,
+  "80": 0.0,
+  "95": 0.0
+ },
+ "models": {
+  "Luôn chọn mức phổ biến nhất": {
+   "teacher_forced": {
+    "acc_pct": 79.0,
+    "mae_pct_range": 4.42,
+    "rmse_pct_range": 9.647,
+    "r2": -0.2658,
+    "within_one_level_pct": 100.0
+   },
+   "closed_loop": {
+    "acc_pct": 79.0,
+    "mae_pct_range": 4.42,
+    "rmse_pct_range": 9.647,
+    "r2": -0.2658,
+    "within_one_level_pct": 100.0
+   },
+   "params": 1,
+   "c_bytes_est": 1,
+   "ops_per_inference": "0",
+   "closed_loop_runtime_s_python": 0.0
+  },
+  "Một ngưỡng PM2.5": {
+   "teacher_forced": {
+    "acc_pct": 97.3,
+    "mae_pct_range": 0.569,
+    "rmse_pct_range": 3.462,
+    "r2": 0.837,
+    "within_one_level_pct": 100.0
+   },
+   "closed_loop": {
+    "acc_pct": 97.3,
+    "mae_pct_range": 0.569,
+    "rmse_pct_range": 3.462,
+    "r2": 0.837,
+    "within_one_level_pct": 100.0
+   },
+   "thresholds": [
+    24.95
+   ],
+   "c_bytes_est": 4,
+   "ops_per_inference": "1 phép so sánh",
+   "closed_loop_runtime_s_python": 0.7
+  },
+  "Hai ngưỡng PM2.5 (cây sâu 2 chỉ dùng PM2.5)": {
+   "teacher_forced": {
+    "acc_pct": 97.3,
+    "mae_pct_range": 0.569,
+    "rmse_pct_range": 3.462,
+    "r2": 0.837,
+    "within_one_level_pct": 100.0
+   },
+   "closed_loop": {
+    "acc_pct": 97.3,
+    "mae_pct_range": 0.569,
+    "rmse_pct_range": 3.462,
+    "r2": 0.837,
+    "within_one_level_pct": 100.0
+   },
+   "thresholds": [
+    22.95,
+    24.95,
+    25.95
+   ],
+   "c_bytes_est": 70,
+   "ops_per_inference": "≤ 2 phép so sánh",
+   "closed_loop_runtime_s_python": 0.7
+  },
+  "Hồi quy logistic": {
+   "teacher_forced": {
+    "acc_pct": 97.55,
+    "mae_pct_range": 0.515,
+    "rmse_pct_range": 3.293,
+    "r2": 0.8525,
+    "within_one_level_pct": 100.0
+   },
+   "closed_loop": {
+    "acc_pct": 97.25,
+    "mae_pct_range": 0.579,
+    "rmse_pct_range": 3.491,
+    "r2": 0.8342,
+    "within_one_level_pct": 100.0
+   },
+   "params": 21,
+   "c_bytes_est": 132,
+   "ops_per_inference": "K×6 nhân-cộng + chuẩn hóa + argmax",
+   "closed_loop_runtime_s_python": 1.9
+  },
+  "Hồi quy tuyến tính (làm tròn)": {
+   "teacher_forced": {
+    "acc_pct": 90.78,
+    "mae_pct_range": 1.945,
+    "rmse_pct_range": 6.409,
+    "r2": 0.4413,
+    "within_one_level_pct": 99.98
+   },
+   "closed_loop": {
+    "acc_pct": 52.37,
+    "mae_pct_range": 10.031,
+    "rmse_pct_range": 14.536,
+    "r2": -1.8741,
+    "within_one_level_pct": 99.98
+   },
+   "params": 7,
+   "c_bytes_est": 28,
+   "ops_per_inference": "6 nhân-cộng + làm tròn",
+   "closed_loop_runtime_s_python": 0.6
+  },
+  "Cây CART sâu 5 (đang nạp)": {
+   "teacher_forced": {
+    "acc_pct": 97.75,
+    "mae_pct_range": 0.473,
+    "rmse_pct_range": 3.157,
+    "r2": 0.8644,
+    "within_one_level_pct": 100.0
+   },
+   "closed_loop": {
+    "acc_pct": 97.63,
+    "mae_pct_range": 0.499,
+    "rmse_pct_range": 3.241,
+    "r2": 0.8571,
+    "within_one_level_pct": 100.0
+   },
+   "nodes": 61,
+   "c_bytes_est": 610,
+   "ops_per_inference": "≤ 5 phép so sánh",
+   "closed_loop_runtime_s_python": 0.7,
+   "measured_on_esp32s3": {
+    "inference_us": 1.31,
+    "tree_bytes": 610
+   }
+  },
+  "Random Forest (30 cây, sâu ≤ 8)": {
+   "teacher_forced": {
+    "acc_pct": 97.66,
+    "mae_pct_range": 0.493,
+    "rmse_pct_range": 3.22,
+    "r2": 0.859,
+    "within_one_level_pct": 100.0
+   },
+   "closed_loop": {
+    "acc_pct": 97.36,
+    "mae_pct_range": 0.557,
+    "rmse_pct_range": 3.423,
+    "r2": 0.8406,
+    "within_one_level_pct": 100.0
+   },
+   "nodes": 6252,
+   "c_bytes_est": 62520,
+   "ops_per_inference": "≤ 30×8 so sánh + bỏ phiếu",
+   "closed_loop_runtime_s_python": 80.0
+  },
+  "MLP 6-16-16-6": {
+   "teacher_forced": {
+    "acc_pct": 97.66,
+    "mae_pct_range": 0.493,
+    "rmse_pct_range": 3.22,
+    "r2": 0.859,
+    "within_one_level_pct": 100.0
+   },
+   "closed_loop": {
+    "acc_pct": 97.51,
+    "mae_pct_range": 0.525,
+    "rmse_pct_range": 3.323,
+    "r2": 0.8498,
+    "within_one_level_pct": 100.0
+   },
+   "params": 435,
+   "ops_per_inference": "≈ 448 nhân-cộng + ReLU + chuẩn hóa",
+   "c_bytes_est": 1788,
+   "closed_loop_runtime_s_python": 2.5
+  },
+  "XGBoost (60 vòng × 6 lớp, sâu 3)": {
+   "teacher_forced": {
+    "acc_pct": 98.04,
+    "mae_pct_range": 0.413,
+    "rmse_pct_range": 2.947,
+    "r2": 0.8818,
+    "within_one_level_pct": 100.0
+   },
+   "closed_loop": {
+    "acc_pct": 97.9,
+    "mae_pct_range": 0.441,
+    "rmse_pct_range": 3.048,
+    "r2": 0.8736,
+    "within_one_level_pct": 100.0
+   },
+   "nodes": 2350,
+   "c_bytes_est": 23500,
+   "ops_per_inference": "360 cây × ≤ 3 so sánh + softmax",
+   "closed_loop_runtime_s_python": 2.1
+  }
+ }
+}

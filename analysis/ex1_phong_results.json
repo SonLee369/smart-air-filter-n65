@@ -1,0 +1,70 @@
+{
+ "logs": [
+  "data/node_20261221_0251.csv",
+  "data/node_20261221_0320.csv",
+  "data/node_20261221_0351.csv"
+ ],
+ "setup": "phòng < 10 m³ kín, KB1 nhang 3 nén cách cửa hút ~50 cm (1′, 3′, 5′), dập ở 7′; du reset đầu lượt; PM hiệu chỉnh = thô × 0,30",
+ "raw_max": {
+  "R1": 870,
+  "R2": 1017,
+  "R3": 726
+ },
+ "raw_s_ge_500": {
+  "R1": 86,
+  "R2": 280,
+  "R3": 91
+ },
+ "raw_s_ge_1000": {
+  "R1": 0,
+  "R2": 5,
+  "R3": 0
+ },
+ "segments": {
+  "R1_duon": {
+   "pm_base": 9.3,
+   "pm_peak": 260.8,
+   "auc25_ugm3_min": 705.0,
+   "recover_s": null,
+   "fan_on_vs_cross25_s": 0,
+   "fan_max_pct": 95,
+   "fan_changes": 11,
+   "duration_s": 596,
+   "lag_bom_to_fan40_s": 28,
+   "lag_bom_to_fanmax_s": 261,
+   "lag_bom_to_peak_s": 271,
+   "E_rel_pct": 49.6,
+   "du_boost_s": 122
+  },
+  "R2_duoff": {
+   "pm_base": 16.2,
+   "pm_peak": 304.8,
+   "auc25_ugm3_min": 1019.7,
+   "recover_s": null,
+   "fan_on_vs_cross25_s": 0,
+   "fan_max_pct": 95,
+   "fan_changes": 11,
+   "duration_s": 596,
+   "lag_bom_to_fan40_s": 47,
+   "lag_bom_to_fanmax_s": 176,
+   "lag_bom_to_peak_s": 384,
+   "E_rel_pct": 59.32,
+   "du_boost_s": 0
+  },
+  "R3_duon": {
+   "pm_base": 16.4,
+   "pm_peak": 217.6,
+   "auc25_ugm3_min": 648.4,
+   "recover_s": null,
+   "fan_on_vs_cross25_s": 0,
+   "fan_max_pct": 95,
+   "fan_changes": 9,
+   "duration_s": 596,
+   "lag_bom_to_fan40_s": 0,
+   "lag_bom_to_fanmax_s": 348,
+   "lag_bom_to_peak_s": 412,
+   "E_rel_pct": 49.11,
+   "du_boost_s": 163
+  }
+ }
+}

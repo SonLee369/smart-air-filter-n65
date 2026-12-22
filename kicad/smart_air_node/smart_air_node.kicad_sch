@@ -1,0 +1,620 @@
+(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "194dc8f7-0711-5e24-b6e9-b4f8a3285aec") (paper "A3") (title_block (title "Smart air filter column - node v3") (date "2026-12-13") (rev "3") (company "Group 63") (comment 1 "Generated from kicad/gen/design.py (matches firmware/node_idf, thesis Bang 2.8)")) (lib_symbols (symbol "smart_air:ESP32-S3-DevKitC-1" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0.00 5.08 0) (effects (font (size 1.27 1.27)))) (property "Value" "ESP32-S3-DevKitC-1 N16R8" (at 0.00 -57.15 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "ESP32-S3-DevKitC-1_0_1" (rectangle (start -12.70 2.54) (end 12.70 -55.88) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "ESP32-S3-DevKitC-1_1_1" (pin passive line (at -15.24 0.00 0) (length 2.54) (name "3V3" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -15.24 -2.54 0) (length 2.54) (name "3V3" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at -15.24 -5.08 0) (length 2.54) (name "RST" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin passive line (at -15.24 -7.62 0) (length 2.54) (name "IO4" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin passive line (at -15.24 -10.16 0) (length 2.54) (name "IO5" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))) (pin passive line (at -15.24 -12.70 0) (length 2.54) (name "IO6" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27))))) (pin passive line (at -15.24 -15.24 0) (length 2.54) (name "IO7" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27))))) (pin passive line (at -15.24 -17.78 0) (length 2.54) (name "IO15" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27))))) (pin passive line (at -15.24 -20.32 0) (length 2.54) (name "IO16" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27))))) (pin passive line (at -15.24 -22.86 0) (length 2.54) (name "IO17" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27))))) (pin passive line (at -15.24 -25.40 0) (length 2.54) (name "IO18" (effects (font (size 1.27 1.27)))) (number "11" (effects (font (size 1.27 1.27))))) (pin passive line (at -15.24 -27.94 0) (length 2.54) (name "IO8" (effects (font (size 1.27 1.27)))) (number "12" (effects (font (size 1.27 1.27))))) (pin passive line (at -15.24 -30.48 0) (length 2.54) (name "IO3" (effects (font (size 1.27 1.27)))) (number "13" (effects (font (size 1.27 1.27))))) (pin passive line (at -15.24 -33.02 0) (length 2.54) (name "IO46" (effects (font (size 1.27 1.27)))) (number "14" (effects (font (size 1.27 1.27))))) (pin passive line (at -15.24 -35.56 0) (length 2.54) (name "IO9" (effects (font (size 1.27 1.27)))) (number "15" (effects (font (size 1.27 1.27))))) (pin passive line (at -15.24 -38.10 0) (length 2.54) (name "IO10" (effects (font (size 1.27 1.27)))) (number "16" (effects (font (size 1.27 1.27))))) (pin passive line (at -15.24 -40.64 0) (length 2.54) (name "IO11" (effects (font (size 1.27 1.27)))) (number "17" (effects (font (size 1.27 1.27))))) (pin passive line (at -15.24 -43.18 0) (length 2.54) (name "IO12" (effects (font (size 1.27 1.27)))) (number "18" (effects (font (size 1.27 1.27))))) (pin passive line (at -15.24 -45.72 0) (length 2.54) (name "IO13" (effects (font (size 1.27 1.27)))) (number "19" (effects (font (size 1.27 1.27))))) (pin passive line (at -15.24 -48.26 0) (length 2.54) (name "IO14" (effects (font (size 1.27 1.27)))) (number "20" (effects (font (size 1.27 1.27))))) (pin passive line (at -15.24 -50.80 0) (length 2.54) (name "5V" (effects (font (size 1.27 1.27)))) (number "21" (effects (font (size 1.27 1.27))))) (pin passive line (at -15.24 -53.34 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "22" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 0.00 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "23" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 -2.54 180) (length 2.54) (name "IO43" (effects (font (size 1.27 1.27)))) (number "24" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 -5.08 180) (length 2.54) (name "IO44" (effects (font (size 1.27 1.27)))) (number "25" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 -7.62 180) (length 2.54) (name "IO1" (effects (font (size 1.27 1.27)))) (number "26" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 -10.16 180) (length 2.54) (name "IO2" (effects (font (size 1.27 1.27)))) (number "27" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 -12.70 180) (length 2.54) (name "IO42" (effects (font (size 1.27 1.27)))) (number "28" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 -15.24 180) (length 2.54) (name "IO41" (effects (font (size 1.27 1.27)))) (number "29" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 -17.78 180) (length 2.54) (name "IO40" (effects (font (size 1.27 1.27)))) (number "30" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 -20.32 180) (length 2.54) (name "IO39" (effects (font (size 1.27 1.27)))) (number "31" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 -22.86 180) (length 2.54) (name "IO38" (effects (font (size 1.27 1.27)))) (number "32" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 -25.40 180) (length 2.54) (name "IO37" (effects (font (size 1.27 1.27)))) (number "33" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 -27.94 180) (length 2.54) (name "IO36" (effects (font (size 1.27 1.27)))) (number "34" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 -30.48 180) (length 2.54) (name "IO35" (effects (font (size 1.27 1.27)))) (number "35" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 -33.02 180) (length 2.54) (name "IO0" (effects (font (size 1.27 1.27)))) (number "36" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 -35.56 180) (length 2.54) (name "IO45" (effects (font (size 1.27 1.27)))) (number "37" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 -38.10 180) (length 2.54) (name "IO48" (effects (font (size 1.27 1.27)))) (number "38" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 -40.64 180) (length 2.54) (name "IO47" (effects (font (size 1.27 1.27)))) (number "39" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 -43.18 180) (length 2.54) (name "IO21" (effects (font (size 1.27 1.27)))) (number "40" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 -45.72 180) (length 2.54) (name "IO20" (effects (font (size 1.27 1.27)))) (number "41" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 -48.26 180) (length 2.54) (name "IO19" (effects (font (size 1.27 1.27)))) (number "42" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 -50.80 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "43" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 -53.34 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "44" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) (symbol "smart_air:Ra-02_Socket" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 1.27 5.08 0) (effects (font (size 1.27 1.27)))) (property "Value" "Ra-02 SX1278 433 MHz" (at 1.27 -21.59 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "Ra-02_Socket_0_1" (rectangle (start -5.08 2.54) (end 7.62 -20.32) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "Ra-02_Socket_1_1" (pin passive line (at -7.62 0.00 0) (length 2.54) (name "MISO" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -2.54 0) (length 2.54) (name "DIO0" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -5.08 0) (length 2.54) (name "SCK" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -7.62 0) (length 2.54) (name "MOSI" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -10.16 0) (length 2.54) (name "RST" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -12.70 0) (length 2.54) (name "NSS" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -15.24 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -17.78 0) (length 2.54) (name "3V3" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) (symbol "smart_air:DS1307_Module" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 1.27 5.08 0) (effects (font (size 1.27 1.27)))) (property "Value" "DS1307 Tiny RTC (5 V pull-ups removed)" (at 1.27 -13.97 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "DS1307_Module_0_1" (rectangle (start -5.08 2.54) (end 7.62 -12.70) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "DS1307_Module_1_1" (pin passive line (at -7.62 0.00 0) (length 2.54) (name "DS" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -2.54 0) (length 2.54) (name "SCL" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -5.08 0) (length 2.54) (name "SDA" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -7.62 0) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -10.16 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) (symbol "smart_air:Conn_24V_In" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "J" (at 1.27 5.08 0) (effects (font (size 1.27 1.27)))) (property "Value" "24 V in" (at 1.27 -6.35 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "Conn_24V_In_0_1" (rectangle (start -5.08 2.54) (end 7.62 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "Conn_24V_In_1_1" (pin passive line (at -7.62 0.00 0) (length 2.54) (name "+24V" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -2.54 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) (symbol "smart_air:LM2596_Module" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "J" (at 1.27 5.08 0) (effects (font (size 1.27 1.27)))) (property "Value" "LM2596 module 24 V -> 5 V (wired)" (at 1.27 -11.43 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "LM2596_Module_0_1" (rectangle (start -5.08 2.54) (end 7.62 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "LM2596_Module_1_1" (pin passive line (at -7.62 0.00 0) (length 2.54) (name "IN+" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -2.54 0) (length 2.54) (name "IN-" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -5.08 0) (length 2.54) (name "OUT+" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -7.62 0) (length 2.54) (name "OUT-" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) (symbol "smart_air:PMS5003_Inlet" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "J" (at 1.27 5.08 0) (effects (font (size 1.27 1.27)))) (property "Value" "PMS5003 (inlet)" (at 1.27 -16.51 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "PMS5003_Inlet_0_1" (rectangle (start -5.08 2.54) (end 7.62 -15.24) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "PMS5003_Inlet_1_1" (pin passive line (at -7.62 0.00 0) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -2.54 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -5.08 0) (length 2.54) (name "SET" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -7.62 0) (length 2.54) (name "RX" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -10.16 0) (length 2.54) (name "TX" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -12.70 0) (length 2.54) (name "RESET" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) (symbol "smart_air:PMS5003_Outlet" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "J" (at 1.27 5.08 0) (effects (font (size 1.27 1.27)))) (property "Value" "PMS5003 (outlet)" (at 1.27 -16.51 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "PMS5003_Outlet_0_1" (rectangle (start -5.08 2.54) (end 7.62 -15.24) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "PMS5003_Outlet_1_1" (pin passive line (at -7.62 0.00 0) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -2.54 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -5.08 0) (length 2.54) (name "SET" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -7.62 0) (length 2.54) (name "RX" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -10.16 0) (length 2.54) (name "TX" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -12.70 0) (length 2.54) (name "RESET" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) (symbol "smart_air:DHT11_Conn" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "J" (at 1.27 5.08 0) (effects (font (size 1.27 1.27)))) (property "Value" "DHT11" (at 1.27 -8.89 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "DHT11_Conn_0_1" (rectangle (start -5.08 2.54) (end 7.62 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "DHT11_Conn_1_1" (pin passive line (at -7.62 0.00 0) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -2.54 0) (length 2.54) (name "DATA" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -5.08 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) (symbol "smart_air:Button_Conn" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "J" (at 1.27 5.08 0) (effects (font (size 1.27 1.27)))) (property "Value" "Button" (at 1.27 -6.35 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "Button_Conn_0_1" (rectangle (start -5.08 2.54) (end 7.62 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "Button_Conn_1_1" (pin passive line (at -7.62 0.00 0) (length 2.54) (name "BTN" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -2.54 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) (symbol "smart_air:MQ-7_Conn" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "J" (at 1.27 5.08 0) (effects (font (size 1.27 1.27)))) (property "Value" "MQ-7 module (heater GND cut -> H-)" (at 1.27 -11.43 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "MQ-7_Conn_0_1" (rectangle (start -5.08 2.54) (end 7.62 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "MQ-7_Conn_1_1" (pin passive line (at -7.62 0.00 0) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -2.54 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -5.08 0) (length 2.54) (name "AO" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -7.62 0) (length 2.54) (name "H-" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) (symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "Transistor_BJT:Q_NPN_EBC"
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "Q"
+			(at 5.08 1.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Q_NPN_EBC"
+			(at 5.08 -1.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "NPN transistor, emitter/base/collector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" "NPN"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=E 2=B 3=C"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "BJT"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Q_NPN_EBC_0_1"
+			(polyline
+				(pts
+					(xy -2.54 0) (xy 0.635 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.635 1.905) (xy 0.635 -1.905)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 1.27 0)
+				(radius 2.8194)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Q_NPN_EBC_1_1"
+			(polyline
+				(pts
+					(xy 0.635 0.635) (xy 2.54 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.635 -0.635) (xy 2.54 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.778) (xy 1.778 -1.27) (xy 2.286 -2.286) (xy 1.27 -1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "E"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "smart_air:TFT_ST7735_Conn" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "J" (at 1.27 5.08 0) (effects (font (size 1.27 1.27)))) (property "Value" "TFT 1.8 in ST7735" (at 1.27 -21.59 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "TFT_ST7735_Conn_0_1" (rectangle (start -5.08 2.54) (end 7.62 -20.32) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "TFT_ST7735_Conn_1_1" (pin passive line (at -7.62 0.00 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -2.54 0) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -5.08 0) (length 2.54) (name "SCL" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -7.62 0) (length 2.54) (name "SDA" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -10.16 0) (length 2.54) (name "RES" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -12.70 0) (length 2.54) (name "DC" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -15.24 0) (length 2.54) (name "CS" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -17.78 0) (length 2.54) (name "BLK" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) (symbol "smart_air:Fan_BLDC_Conn" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "J" (at 1.27 5.08 0) (effects (font (size 1.27 1.27)))) (property "Value" "Fan BLDC 24 V" (at 1.27 -11.43 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "Fan_BLDC_Conn_0_1" (rectangle (start -5.08 2.54) (end 7.62 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "Fan_BLDC_Conn_1_1" (pin passive line (at -7.62 0.00 0) (length 2.54) (name "+24V" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -2.54 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -5.08 0) (length 2.54) (name "PWM" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 -7.62 0) (length 2.54) (name "FG" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) (symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "Mechanical:MountingHole"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "H"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3.175 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "mounting hole"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "MountingHole*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "MountingHole_0_1"
+			(circle
+				(center 0 0)
+				(radius 1.27)
+				(stroke
+					(width 1.27)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)) (symbol (lib_id "smart_air:ESP32-S3-DevKitC-1") (at 190.5 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6295b761-f109-510b-9698-4f02a6e9d5db") (property "Reference" "U1" (at 190.5 106.68 0) (effects (font (size 1.27 1.27)))) (property "Value" "ESP32-S3-DevKitC-1 N16R8" (at 190.5 168.91 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "smart_air:ESP32-S3-DevKitC-1_Socket" (at 190.5 111.76 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 190.5 111.76 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 190.5 111.76 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "34ca48bb-49fb-539b-977f-58096d4f23f1")) (pin "2" (uuid "e0ec4bf0-2d9f-59fc-9260-c7edb66d47b0")) (pin "3" (uuid "bdfccaca-cd54-51e5-8da2-3d8699025cc4")) (pin "4" (uuid "cbe7267d-630d-590c-9926-724c625ac0bb")) (pin "5" (uuid "b122b5e0-e9db-54c0-90b8-0350a641022e")) (pin "6" (uuid "66d67ace-9511-5a86-894e-f19fbbe47f38")) (pin "7" (uuid "0254db19-8181-58b4-8681-4f9773486ce8")) (pin "8" (uuid "fba21e1f-deec-5261-837f-10abd2594724")) (pin "9" (uuid "5fd768de-7688-5bb0-aaac-a94d600d1d75")) (pin "10" (uuid "bbb008ad-5d2b-5ada-9612-d76dac2c89b9")) (pin "11" (uuid "109be501-e3e7-5bcf-befd-964874a5e989")) (pin "12" (uuid "c495a2b0-6b73-5eb4-bdd5-6526cd9a1260")) (pin "13" (uuid "9c785374-ad88-5a35-bc17-2461ba46f3e1")) (pin "14" (uuid "acae9fe8-d067-5f27-b8cc-a65ea61660bf")) (pin "15" (uuid "348e51af-1abe-5e5d-b250-863b9f9a107b")) (pin "16" (uuid "ba00c6e5-f6f8-58fe-9311-20ead219fdd6")) (pin "17" (uuid "0ceb5479-e621-5212-ba70-e42d78ad7e9a")) (pin "18" (uuid "70edb77e-8e5a-5d30-89cb-5594b9d01320")) (pin "19" (uuid "31f19292-731f-5912-b2b3-0826a6ac89b6")) (pin "20" (uuid "6517df3f-b133-5b64-b5b3-7164391d4c18")) (pin "21" (uuid "2cc624ee-e90c-5ec1-9462-cf1f28baf3b6")) (pin "22" (uuid "bd4cc459-1f23-558a-98d5-54aa0a6429ab")) (pin "23" (uuid "3b6e15b8-449c-54d8-892d-4ef86d654bb3")) (pin "24" (uuid "2d014770-38c6-5473-af8b-6f4587da98b6")) (pin "25" (uuid "94098170-f078-5c8d-ae2f-0f5a185dafbc")) (pin "26" (uuid "d46c7d7e-c86c-5c7e-98ac-b93b008f3a6f")) (pin "27" (uuid "a620e050-2726-515b-9896-3072e4faeb70")) (pin "28" (uuid "934d90c3-9495-5942-b49d-afa53ee6bbc5")) (pin "29" (uuid "f88133ca-6c81-5b97-9bfc-cd2a1e5e17ab")) (pin "30" (uuid "85568589-16ec-586f-8e16-0ec258db2f4f")) (pin "31" (uuid "c4889fe9-9d46-54a4-a888-4961f0ca1e08")) (pin "32" (uuid "e4878413-d04f-516c-807a-d8aac6658a95")) (pin "33" (uuid "b14d3fb8-d855-5045-9848-b8f955831ecb")) (pin "34" (uuid "d219dfaf-6079-5e9b-9062-74b8b2dfb133")) (pin "35" (uuid "cd77f03d-dd1e-5382-8989-236acc743205")) (pin "36" (uuid "bbe570d2-3cba-5c12-83a7-eb409a464a32")) (pin "37" (uuid "d65f5f11-d8f6-5650-8484-0db1d743cd54")) (pin "38" (uuid "8d7a018b-4b75-56dd-98f5-7b5ceb5aaa29")) (pin "39" (uuid "ef04deda-abd5-5343-9fba-c2c84253cde0")) (pin "40" (uuid "15c5227d-e24c-5236-8908-ab608a709a6e")) (pin "41" (uuid "f89ff880-41bc-5d76-96e6-ccd3dc09537f")) (pin "42" (uuid "42ab5323-a13b-5e3f-b9c5-9178ff8a04bb")) (pin "43" (uuid "811245da-baff-5028-bfca-efcc403c824d")) (pin "44" (uuid "fcc7f83d-30fd-5fac-9b65-0bb7b634f491")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "U1") (unit 1))))) (wire (pts (xy 175.26 111.76) (xy 172.72 111.76)) (stroke (width 0) (type default)) (uuid "b65f2cb8-a577-5e94-b667-188fafac0db3")) (label "+3V3" (at 172.72 111.76 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "7ce53045-d972-53d5-b7dc-1378aaf07f85")) (wire (pts (xy 175.26 114.3) (xy 172.72 114.3)) (stroke (width 0) (type default)) (uuid "fe86cd0c-349d-58fb-89d5-dba9ebe3b4da")) (label "+3V3" (at 172.72 114.3 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "fad98251-9fcd-54be-8130-be09df137153")) (no_connect (at 175.26 116.84) (uuid "e446ea16-1b8f-501d-87f4-f3e6d4673049")) (wire (pts (xy 175.26 119.38) (xy 172.72 119.38)) (stroke (width 0) (type default)) (uuid "52f82057-73e2-53ea-b6b0-13d16d5f6ead")) (label "IO4" (at 172.72 119.38 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d034f591-55c1-5360-aca7-6a039f76ef7f")) (wire (pts (xy 175.26 121.92) (xy 172.72 121.92)) (stroke (width 0) (type default)) (uuid "33d90bd1-1a87-5832-a600-336f4fc50425")) (label "IO5" (at 172.72 121.92 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "90c72c60-ce12-53a6-9c41-08a2416a3725")) (wire (pts (xy 175.26 124.46) (xy 172.72 124.46)) (stroke (width 0) (type default)) (uuid "d779bcf9-9e8e-5245-a922-911abcf165f1")) (label "IO6" (at 172.72 124.46 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "cfa4fb6f-84ea-50f6-8870-756af11c93da")) (wire (pts (xy 175.26 127.0) (xy 172.72 127.0)) (stroke (width 0) (type default)) (uuid "bc7a9b06-c074-559e-a2b3-6b8d77aa461e")) (label "IO7" (at 172.72 127.0 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "920fdf09-1989-53f2-8045-c7295ac7bf35")) (wire (pts (xy 175.26 129.54) (xy 172.72 129.54)) (stroke (width 0) (type default)) (uuid "42125d08-d26e-57b8-ab2e-b6982497105b")) (label "IO15" (at 172.72 129.54 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c5e8d532-4c40-5315-b63c-d3d356b26c85")) (wire (pts (xy 175.26 132.08) (xy 172.72 132.08)) (stroke (width 0) (type default)) (uuid "c89f4876-7583-5f3a-bdec-29d6138f2ffa")) (label "IO16" (at 172.72 132.08 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "820cc190-4b27-52b0-8232-e297234c553e")) (wire (pts (xy 175.26 134.62) (xy 172.72 134.62)) (stroke (width 0) (type default)) (uuid "70199ab5-77a7-5439-a62c-cac337f98959")) (label "IO17" (at 172.72 134.62 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "9fccd4c5-5342-5007-990a-0ca395cb8e8a")) (wire (pts (xy 175.26 137.16) (xy 172.72 137.16)) (stroke (width 0) (type default)) (uuid "7c6015f8-f9e9-5057-8d66-12374c793584")) (label "IO18" (at 172.72 137.16 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "6e49351e-08e9-50c5-ba83-aa76ce34930a")) (wire (pts (xy 175.26 139.7) (xy 172.72 139.7)) (stroke (width 0) (type default)) (uuid "7c8ea16a-a25d-5565-bb01-6ff856ba8f94")) (label "IO8" (at 172.72 139.7 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "477f8e06-33a5-55ee-a643-dc2158c1ae52")) (no_connect (at 175.26 142.24) (uuid "aaa8beea-22fe-5a7e-a240-0987f86e8bc0")) (wire (pts (xy 175.26 144.78) (xy 172.72 144.78)) (stroke (width 0) (type default)) (uuid "377a0aaf-d030-5493-9bf5-d2189991a047")) (label "IO46" (at 172.72 144.78 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "4be87792-6797-5564-aa9f-40d0735a0f9a")) (wire (pts (xy 175.26 147.32) (xy 172.72 147.32)) (stroke (width 0) (type default)) (uuid "5b7c4117-16b2-5071-a108-0df0591276a4")) (label "IO9" (at 172.72 147.32 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "423f2c7a-30b2-5db7-92d4-1f76132b0428")) (wire (pts (xy 175.26 149.86) (xy 172.72 149.86)) (stroke (width 0) (type default)) (uuid "b4fe457e-476c-5c2d-b86b-f7d81e0ab590")) (label "IO10" (at 172.72 149.86 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "4ce4faeb-3d37-582a-8dd7-10c0b9b27739")) (wire (pts (xy 175.26 152.4) (xy 172.72 152.4)) (stroke (width 0) (type default)) (uuid "f014cf3a-e985-5884-9e0c-55f3e24b5d0c")) (label "IO11" (at 172.72 152.4 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "0c4d76e6-405b-5003-aae6-a43c4423e71b")) (wire (pts (xy 175.26 154.94) (xy 172.72 154.94)) (stroke (width 0) (type default)) (uuid "b277d2d0-fee6-51e2-a97b-8bfedc08c9f8")) (label "IO12" (at 172.72 154.94 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "820111a6-752a-56bc-9b20-519755bfe05f")) (wire (pts (xy 175.26 157.48) (xy 172.72 157.48)) (stroke (width 0) (type default)) (uuid "151985fd-e0ad-5328-b98f-a3e36210f74b")) (label "IO13" (at 172.72 157.48 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "a094a899-253a-537e-8ffe-2de796ee03a8")) (wire (pts (xy 175.26 160.02) (xy 172.72 160.02)) (stroke (width 0) (type default)) (uuid "5fb79f99-bc72-595f-ac88-ff4499ae00d4")) (label "IO14" (at 172.72 160.02 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "03eb8cfb-45a3-5b88-9c0c-536d4d8d91f1")) (wire (pts (xy 175.26 162.56) (xy 172.72 162.56)) (stroke (width 0) (type default)) (uuid "d35869da-d2dc-561b-850a-0c7a09482ccf")) (label "+5V" (at 172.72 162.56 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "63aade6f-e742-535e-8230-fabd99d4fa18")) (wire (pts (xy 175.26 165.1) (xy 172.72 165.1)) (stroke (width 0) (type default)) (uuid "0e2a0d9f-bc52-54e9-af88-0250dee95c6a")) (label "GND" (at 172.72 165.1 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "9e6ca29d-78e6-57f1-b86b-d226fed1353c")) (wire (pts (xy 205.74 111.76) (xy 208.28 111.76)) (stroke (width 0) (type default)) (uuid "0605cb07-6c2a-5408-8bbf-f20d032d4f42")) (label "GND" (at 208.28 111.76 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b88089bb-e700-5e20-ac9d-0bd86850a20d")) (no_connect (at 205.74 114.3) (uuid "a25a7e44-a2b8-5d8a-a21e-7841f4bc6777")) (no_connect (at 205.74 116.84) (uuid "7d1bf5a1-55c6-502b-bce0-b9357ab89bae")) (no_connect (at 205.74 119.38) (uuid "9eda2a37-1212-5c04-9d3f-bfb6d6364055")) (no_connect (at 205.74 121.92) (uuid "f31adf53-7970-5ad0-8587-07848ef7546c")) (no_connect (at 205.74 124.46) (uuid "ef78b3e0-b2e7-5242-9891-aced58aab6f0")) (wire (pts (xy 205.74 127.0) (xy 208.28 127.0)) (stroke (width 0) (type default)) (uuid "ce6b53b9-481e-568d-a1cd-effb75bda5be")) (label "IO41" (at 208.28 127.0 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e6ae249d-63a9-5598-8bae-07bc1b0466d9")) (wire (pts (xy 205.74 129.54) (xy 208.28 129.54)) (stroke (width 0) (type default)) (uuid "921b6e43-377f-5fb9-8910-f81338919354")) (label "IO40" (at 208.28 129.54 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3ce3e404-51d3-53ad-bcb5-b4734b9104ae")) (wire (pts (xy 205.74 132.08) (xy 208.28 132.08)) (stroke (width 0) (type default)) (uuid "4af064cf-2f45-58f7-b250-5946f3d2b115")) (label "IO39" (at 208.28 132.08 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "53b06e43-289f-57e9-93e1-f8ac8edde552")) (wire (pts (xy 205.74 134.62) (xy 208.28 134.62)) (stroke (width 0) (type default)) (uuid "b6f822e1-670a-57da-89aa-5840a37b89cc")) (label "IO38" (at 208.28 134.62 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4c0a635a-6a4f-56fd-adf7-9c0080172901")) (no_connect (at 205.74 137.16) (uuid "da394d95-7700-52bb-ac17-f5b818725ecb")) (no_connect (at 205.74 139.7) (uuid "cf7e349f-2fd0-5d8a-a065-3ff23e17ba99")) (no_connect (at 205.74 142.24) (uuid "99211f68-2632-5e54-8cc5-257db26e1a92")) (no_connect (at 205.74 144.78) (uuid "4b2246e5-5bdf-5a7d-acf4-756f1fe7dc67")) (no_connect (at 205.74 147.32) (uuid "29673b17-97ce-5f57-86f2-8361b2037f3f")) (wire (pts (xy 205.74 149.86) (xy 208.28 149.86)) (stroke (width 0) (type default)) (uuid "9cd0d434-ee59-500f-b0c8-0f8f620ef131")) (label "IO48" (at 208.28 149.86 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3142d53b-1bde-5024-8ec9-d130d97d97c4")) (wire (pts (xy 205.74 152.4) (xy 208.28 152.4)) (stroke (width 0) (type default)) (uuid "9c6e2483-4f33-5f86-b1dd-85765b526cb1")) (label "IO47" (at 208.28 152.4 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f143697a-564a-5707-a0d7-8847ea93c0fc")) (wire (pts (xy 205.74 154.94) (xy 208.28 154.94)) (stroke (width 0) (type default)) (uuid "c9c46e84-52b7-515b-b98d-be295e3145ba")) (label "IO21" (at 208.28 154.94 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "dae5be73-6ebd-5bfb-82d3-d72af139796c")) (no_connect (at 205.74 157.48) (uuid "a0acd224-4aaf-5182-adde-df866aed8cab")) (no_connect (at 205.74 160.02) (uuid "322ffced-3763-55ce-8203-b0aa9b8be727")) (wire (pts (xy 205.74 162.56) (xy 208.28 162.56)) (stroke (width 0) (type default)) (uuid "d48e88c8-e576-5149-980e-3e62cda7e8e0")) (label "GND" (at 208.28 162.56 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3b130080-7f65-508b-95c1-b2f54ba8cde5")) (wire (pts (xy 205.74 165.1) (xy 208.28 165.1)) (stroke (width 0) (type default)) (uuid "e7d3531a-620c-5291-8bf8-7d0f7f5bfe53")) (label "GND" (at 208.28 165.1 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "db8eb6a4-d33d-5de2-b414-5cfed93092b4")) (symbol (lib_id "smart_air:Ra-02_Socket") (at 309.88 55.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "daaf4433-9071-5d8e-9708-32647bfca7e0") (property "Reference" "U2" (at 309.88 50.80 0) (effects (font (size 1.27 1.27)))) (property "Value" "Ra-02 SX1278 433 MHz" (at 309.88 77.47 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_2x04_P2.54mm_Vertical" (at 309.88 55.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 309.88 55.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 309.88 55.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "b45f159d-a056-5f64-a79b-a5384ffd3927")) (pin "2" (uuid "2d213a65-bc97-52c0-bf9c-ad63ba3f528e")) (pin "3" (uuid "e82149c1-f4b6-54f0-85a2-20fdfd802e07")) (pin "4" (uuid "f05b48d4-2542-5a61-8ac5-e8e901f10f8d")) (pin "5" (uuid "eee8d523-c8e3-5d85-85e5-cb7ca2aee5d9")) (pin "6" (uuid "2f93b5a5-1798-5e2a-9b38-7071c83b11e4")) (pin "7" (uuid "6f782585-641a-5c63-a891-daa74fd88c91")) (pin "8" (uuid "7bf9e368-4365-5cd2-aa0b-687164c237b5")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "U2") (unit 1))))) (wire (pts (xy 302.26 55.88) (xy 299.72 55.88)) (stroke (width 0) (type default)) (uuid "361c14d2-2c03-5397-a2c9-880937fe52d4")) (label "IO13" (at 299.72 55.88 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f97422ab-b820-5680-b0ac-7376a2d8d067")) (wire (pts (xy 302.26 58.42) (xy 299.72 58.42)) (stroke (width 0) (type default)) (uuid "512a4017-8fca-59d9-a82c-a2c16e738965")) (label "IO21" (at 299.72 58.42 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "54159150-65b8-5c02-bd63-312c56d7d5f2")) (wire (pts (xy 302.26 60.96) (xy 299.72 60.96)) (stroke (width 0) (type default)) (uuid "f8961cd4-11ac-503d-b08e-980e89309849")) (label "IO12" (at 299.72 60.96 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "df839197-630b-5f50-854a-20f343f09df8")) (wire (pts (xy 302.26 63.5) (xy 299.72 63.5)) (stroke (width 0) (type default)) (uuid "ad376fd5-66b9-50c9-a449-f8dbf944551c")) (label "IO11" (at 299.72 63.5 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "3398fbde-2609-569f-962f-60db3b516148")) (wire (pts (xy 302.26 66.04) (xy 299.72 66.04)) (stroke (width 0) (type default)) (uuid "6bb7617d-7eb5-56a8-83b5-56927e7a0332")) (label "IO14" (at 299.72 66.04 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "0a06c469-2eff-502e-85fd-44ab410a3407")) (wire (pts (xy 302.26 68.58) (xy 299.72 68.58)) (stroke (width 0) (type default)) (uuid "9c27b47f-3a30-57e7-bc89-70f60eb6b31d")) (label "IO10" (at 299.72 68.58 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c10c0046-a54a-5e8e-9697-73ef2198dbef")) (wire (pts (xy 302.26 71.12) (xy 299.72 71.12)) (stroke (width 0) (type default)) (uuid "e907b554-c336-5478-a827-70ebf0cc9a9b")) (label "GND" (at 299.72 71.12 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "93cf37c4-1c66-5ac1-9dc5-a8404e62ed9a")) (wire (pts (xy 302.26 73.66) (xy 299.72 73.66)) (stroke (width 0) (type default)) (uuid "934aa585-5740-5534-9a8f-4486d86c602d")) (label "+3V3" (at 299.72 73.66 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "626bc4ea-81f4-53aa-bcac-ae7208314d68")) (symbol (lib_id "smart_air:DS1307_Module") (at 309.88 93.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1356e703-c2c5-5489-bb31-59e89cdeb667") (property "Reference" "U3" (at 309.88 88.90 0) (effects (font (size 1.27 1.27)))) (property "Value" "DS1307 Tiny RTC (5 V pull-ups removed)" (at 309.88 107.95 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x05_P2.54mm_Vertical" (at 309.88 93.98 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 309.88 93.98 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 309.88 93.98 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "da503b16-fb77-57c7-bf7a-9b70da05ec89")) (pin "2" (uuid "3688a5c3-9885-5ff7-adba-b600ec214efb")) (pin "3" (uuid "c8b69c22-0872-58a3-8249-fb2d4ca9b3bf")) (pin "4" (uuid "4b89c365-9171-5bb2-9c44-98286aeed344")) (pin "5" (uuid "ce7caed9-ac84-5322-867f-dc0793facc31")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "U3") (unit 1))))) (no_connect (at 302.26 93.98) (uuid "2cebc1a8-98a7-5ec8-bdb0-8180f96a7cbc")) (wire (pts (xy 302.26 96.52) (xy 299.72 96.52)) (stroke (width 0) (type default)) (uuid "00c4b9d7-d2a4-59bf-8ba4-242c47565754")) (label "IO9" (at 299.72 96.52 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "3fc54211-cd23-5fc0-b6d7-9daf253f31f6")) (wire (pts (xy 302.26 99.06) (xy 299.72 99.06)) (stroke (width 0) (type default)) (uuid "252fc67c-3021-5d3a-ad48-9d6376006f93")) (label "IO8" (at 299.72 99.06 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "da2d0efb-4854-567b-b635-7fc21b6eb0e5")) (wire (pts (xy 302.26 101.6) (xy 299.72 101.6)) (stroke (width 0) (type default)) (uuid "ae1a28ca-0072-56bf-bc47-ebb1d2e5a42e")) (label "+5V" (at 299.72 101.6 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "eb0b6044-a377-51ac-8ed5-94494f27f3a5")) (wire (pts (xy 302.26 104.14) (xy 299.72 104.14)) (stroke (width 0) (type default)) (uuid "b68b058a-c3eb-53e5-9077-97cd0418d667")) (label "GND" (at 299.72 104.14 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f957813d-8a07-50a2-94b2-15e401a30c57")) (symbol (lib_id "smart_air:Conn_24V_In") (at 63.5 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "454be4af-d9e2-5b91-a71f-a92070e0ffa3") (property "Reference" "J1" (at 63.5 45.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "24 V in" (at 63.5 57.15 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal" (at 63.5 50.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 63.5 50.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 63.5 50.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "b372dacf-5379-5510-9714-b729d0da8249")) (pin "2" (uuid "56064f7b-5220-5a8f-88e9-e17401c8d75b")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "J1") (unit 1))))) (wire (pts (xy 55.88 50.8) (xy 53.34 50.8)) (stroke (width 0) (type default)) (uuid "f0c956c7-9c68-5035-bb26-a6c991096ed9")) (label "+24V" (at 53.34 50.8 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "77548773-da04-52d7-8030-e8019cdcdf34")) (wire (pts (xy 55.88 53.34) (xy 53.34 53.34)) (stroke (width 0) (type default)) (uuid "cfee0e56-95bd-5488-9402-9758f608092a")) (label "GND" (at 53.34 53.34 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ae8f8976-38f5-5bdb-80f0-ca476a9b091a")) (symbol (lib_id "smart_air:LM2596_Module") (at 63.5 78.74 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "13f3e871-9a0a-5c90-b962-ab2129c9ffa2") (property "Reference" "J8" (at 63.5 73.66 0) (effects (font (size 1.27 1.27)))) (property "Value" "LM2596 module 24 V -> 5 V (wired)" (at 63.5 90.17 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical" (at 63.5 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 63.5 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 63.5 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "e08b3b4a-0858-5136-af81-d4d50221bee5")) (pin "2" (uuid "f01842bb-52c0-586c-9cd3-b58e8d44add3")) (pin "3" (uuid "f221cd99-8fb3-54a7-82f1-479fbfd3538a")) (pin "4" (uuid "dc89bd3e-9996-5ca2-81a5-2e154971c641")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "J8") (unit 1))))) (wire (pts (xy 55.88 78.74) (xy 53.34 78.74)) (stroke (width 0) (type default)) (uuid "158c58c8-b3b6-5385-a480-33f01812c5b1")) (label "+24V" (at 53.34 78.74 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "4cb610ee-b34e-5a19-960d-32b26bc5cccc")) (wire (pts (xy 55.88 81.28) (xy 53.34 81.28)) (stroke (width 0) (type default)) (uuid "9fe6e01d-2015-5199-9360-e1072cd89ce9")) (label "GND" (at 53.34 81.28 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "5fe7964c-bddb-5a39-9b0e-f5f6a88952a1")) (wire (pts (xy 55.88 83.82) (xy 53.34 83.82)) (stroke (width 0) (type default)) (uuid "78ea4909-cb2b-52a6-9507-8e25e631c729")) (label "+5V" (at 53.34 83.82 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "2c60937c-55c5-5654-ab52-c215bae6a400")) (wire (pts (xy 55.88 86.36) (xy 53.34 86.36)) (stroke (width 0) (type default)) (uuid "82ad80fd-aae0-58d9-a41c-74d04b5d9577")) (label "GND" (at 53.34 86.36 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "2ca8b0ef-af42-5c78-92cc-f5d2a3ac23f8")) (symbol (lib_id "smart_air:PMS5003_Inlet") (at 63.5 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3ae00e98-8e66-5b66-af9d-5d4daddaf352") (property "Reference" "J2" (at 63.5 106.68 0) (effects (font (size 1.27 1.27)))) (property "Value" "PMS5003 (inlet)" (at 63.5 128.27 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical" (at 63.5 111.76 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 63.5 111.76 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 63.5 111.76 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "d32d83a4-83a0-5598-a3b1-aff44d96798f")) (pin "2" (uuid "4d20ce48-d2f5-51e6-a1fe-4b9a2337cba5")) (pin "3" (uuid "1a4ce92e-7c87-5acc-ae58-1fcf9c5ce77d")) (pin "4" (uuid "62cea49b-6fd4-56db-8368-9807c31226b9")) (pin "5" (uuid "31acd4e0-cf1d-5e91-a27f-0e910cde677b")) (pin "6" (uuid "d8c635a5-0452-5cee-9140-d1f4318db1d1")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "J2") (unit 1))))) (wire (pts (xy 55.88 111.76) (xy 53.34 111.76)) (stroke (width 0) (type default)) (uuid "eb6a6dc1-47f8-5e44-8238-bee60c7e3478")) (label "+5V" (at 53.34 111.76 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "a0161a14-37ee-5a8c-8c20-47b2a40d21ca")) (wire (pts (xy 55.88 114.3) (xy 53.34 114.3)) (stroke (width 0) (type default)) (uuid "de3c3d01-141c-5262-ae57-2bab74b86c75")) (label "GND" (at 53.34 114.3 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "4a7fca41-4172-5a1d-98c6-61f087fc1914")) (wire (pts (xy 55.88 116.84) (xy 53.34 116.84)) (stroke (width 0) (type default)) (uuid "6495fa6b-df7d-5424-9054-1d972f321444")) (label "IO16" (at 53.34 116.84 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "4e2e653b-df9c-5ca1-a02a-509260f14227")) (wire (pts (xy 55.88 119.38) (xy 53.34 119.38)) (stroke (width 0) (type default)) (uuid "d3b74d1c-4761-5fa7-80d4-82ec2a12a580")) (label "IO17" (at 53.34 119.38 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "5b347f5e-0daf-5525-8bf4-0e5709c14061")) (wire (pts (xy 55.88 121.92) (xy 53.34 121.92)) (stroke (width 0) (type default)) (uuid "ae2fd8d1-95be-50b9-b612-61a32e81f205")) (label "IO18" (at 53.34 121.92 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "81da14c4-8781-5bde-a121-8952411e01a4")) (no_connect (at 55.88 124.46) (uuid "621dbb39-d1d4-5a29-b8e3-5ebabe8083a5")) (symbol (lib_id "smart_air:PMS5003_Outlet") (at 63.5 147.32 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "408503ba-4b06-5056-bc7f-8c05c0c9903e") (property "Reference" "J3" (at 63.5 142.24 0) (effects (font (size 1.27 1.27)))) (property "Value" "PMS5003 (outlet)" (at 63.5 163.83 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical" (at 63.5 147.32 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 63.5 147.32 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 63.5 147.32 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "c188ec8f-b3a2-5eff-bcae-7707a3bd8bfa")) (pin "2" (uuid "26933b35-7e4d-5647-b902-0140342c9737")) (pin "3" (uuid "ffc7bb2c-c437-592a-8c5d-39f1b116d26b")) (pin "4" (uuid "efa05f77-f491-5e1e-9cfb-6ba6e7e0d213")) (pin "5" (uuid "d18d443f-0518-5a0d-8262-bd5556413197")) (pin "6" (uuid "cb385cc7-b5d1-5ad6-86f0-84af3ad67a52")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "J3") (unit 1))))) (wire (pts (xy 55.88 147.32) (xy 53.34 147.32)) (stroke (width 0) (type default)) (uuid "f97c9517-8b9b-5ae2-991c-a41592cf92fa")) (label "+5V" (at 53.34 147.32 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "2bb0495a-e0bd-51f1-ae4e-df27b3382eb7")) (wire (pts (xy 55.88 149.86) (xy 53.34 149.86)) (stroke (width 0) (type default)) (uuid "ef425d6e-88c6-5a37-bdca-dde7c0fb5445")) (label "GND" (at 53.34 149.86 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "12d17821-8438-598f-a99e-7bfc05ef8e3c")) (wire (pts (xy 55.88 152.4) (xy 53.34 152.4)) (stroke (width 0) (type default)) (uuid "67c4bf18-14c2-5aff-9abf-4d307ef01834")) (label "IO16" (at 53.34 152.4 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "b9bacdd4-ffa7-5c46-8abf-09dcd0f53342")) (no_connect (at 55.88 154.94) (uuid "e7322eec-915f-5d45-bbcf-3e1c2e74baad")) (wire (pts (xy 55.88 157.48) (xy 53.34 157.48)) (stroke (width 0) (type default)) (uuid "dece8687-f230-5c89-bc67-4adc9eda7b5a")) (label "IO7" (at 53.34 157.48 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8fcc8bd0-ccdc-5cfd-8540-0d5e1372e2d1")) (no_connect (at 55.88 160.02) (uuid "1e192814-d0ad-5e84-968f-9ba8e923b0fa")) (symbol (lib_id "smart_air:DHT11_Conn") (at 309.88 200.66 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "900f73ae-e9b7-567f-868a-ad6b16442c58") (property "Reference" "J5" (at 309.88 195.58 0) (effects (font (size 1.27 1.27)))) (property "Value" "DHT11" (at 309.88 209.55 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" (at 309.88 200.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 309.88 200.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 309.88 200.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "43813c8a-5bb4-557f-af14-8f2a75b959e8")) (pin "2" (uuid "80d5115e-430b-5e4a-92cd-807f8b0df83c")) (pin "3" (uuid "4794775d-1888-59ea-987c-5f25dd4a7689")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "J5") (unit 1))))) (wire (pts (xy 302.26 200.66) (xy 299.72 200.66)) (stroke (width 0) (type default)) (uuid "95f6fb79-74a7-53cc-89a7-ad231f18f101")) (label "+3V3" (at 299.72 200.66 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "92485417-2eed-5c11-bf10-9f8593d53b9c")) (wire (pts (xy 302.26 203.2) (xy 299.72 203.2)) (stroke (width 0) (type default)) (uuid "fa2d7a82-0680-5f67-8011-73ae65cced04")) (label "IO15" (at 299.72 203.2 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "81904636-7a51-5f70-9719-35ceaa230069")) (wire (pts (xy 302.26 205.74) (xy 299.72 205.74)) (stroke (width 0) (type default)) (uuid "cb984ff1-66d6-52a7-88b6-0b955aecf5e4")) (label "GND" (at 299.72 205.74 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "4e12a964-7873-5030-a231-47e96461e61d")) (symbol (lib_id "smart_air:Button_Conn") (at 309.88 226.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ba5476fa-83fe-524f-bab6-4e427caa5f9e") (property "Reference" "J9" (at 309.88 220.98 0) (effects (font (size 1.27 1.27)))) (property "Value" "Button" (at 309.88 232.41 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical" (at 309.88 226.06 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 309.88 226.06 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 309.88 226.06 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "9aefd143-e2fe-5e06-bec6-6e8e26f6aa26")) (pin "2" (uuid "acadcbed-4d41-52dd-84e0-92da90c92c6a")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "J9") (unit 1))))) (wire (pts (xy 302.26 226.06) (xy 299.72 226.06)) (stroke (width 0) (type default)) (uuid "e17ac679-bc1f-50a8-a35a-16cbcc566bfd")) (label "IO6" (at 299.72 226.06 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "74302172-95e1-5b5f-9f11-69706e489b8b")) (wire (pts (xy 302.26 228.6) (xy 299.72 228.6)) (stroke (width 0) (type default)) (uuid "03f65fab-f2a6-5e69-a246-bfd06c77db49")) (label "GND" (at 299.72 228.6 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "9aed63dc-b980-5cc2-b77f-21535e1c5829")) (symbol (lib_id "smart_air:MQ-7_Conn") (at 309.88 165.1 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "116d3b57-8adf-5de6-a9b8-5a93b9a91807") (property "Reference" "J4" (at 309.88 160.02 0) (effects (font (size 1.27 1.27)))) (property "Value" "MQ-7 module (heater GND cut -> H-)" (at 309.88 176.53 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical" (at 309.88 165.1 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 309.88 165.1 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 309.88 165.1 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "141d20e3-0c0d-5245-894d-16f24b580eaa")) (pin "2" (uuid "5893ac1c-4020-56b1-bc60-3aaa2571a540")) (pin "3" (uuid "eb0d5d3d-3463-5099-ab4d-7f1e391e62ed")) (pin "4" (uuid "52bf485e-a4c5-57e5-80ff-92039aaa291f")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "J4") (unit 1))))) (wire (pts (xy 302.26 165.1) (xy 299.72 165.1)) (stroke (width 0) (type default)) (uuid "279017b0-b99f-55a3-b9df-b40fe1dcebb1")) (label "+5V" (at 299.72 165.1 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "4cdd9eea-5a5c-5e03-a983-0cbd5e9c07c8")) (wire (pts (xy 302.26 167.64) (xy 299.72 167.64)) (stroke (width 0) (type default)) (uuid "e0330759-9863-585e-b970-67dd6c5210d0")) (label "GND" (at 299.72 167.64 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "05fd8469-47b0-54bb-93fa-fe19c069cbc3")) (wire (pts (xy 302.26 170.18) (xy 299.72 170.18)) (stroke (width 0) (type default)) (uuid "b2a015c3-17d8-56b2-8ccd-8db016ce5646")) (label "MQ_AO" (at 299.72 170.18 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "67cbbfdd-1142-5d27-bbb5-38c9be111e5b")) (wire (pts (xy 302.26 172.72) (xy 299.72 172.72)) (stroke (width 0) (type default)) (uuid "17be5bb1-e693-5f30-a5c2-9fd9a9272b5b")) (label "MQ_HEAT" (at 299.72 172.72 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "826c01f9-f889-5a91-9762-61e4734ca8ca")) (symbol (lib_id "Device:R") (at 228.6 172.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "76f1ab8d-088c-5c9f-a224-b43370dfa681") (property "Reference" "R2" (at 231.14 171.45 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "10k" (at 231.14 173.99 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 228.6 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 228.6 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 228.6 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "6a2e6551-fe03-5ba6-8f27-ca54afbb3413")) (pin "2" (uuid "c4698474-a026-587b-8103-f24719a50994")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "R2") (unit 1))))) (wire (pts (xy 228.6 168.91) (xy 228.6 166.37)) (stroke (width 0) (type default)) (uuid "395bf527-6abb-55de-9790-fbf52852f609")) (label "MQ_AO" (at 228.6 166.37 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1e463faf-e961-577d-91bd-2dc93a477b84")) (wire (pts (xy 228.6 176.53) (xy 228.6 179.07)) (stroke (width 0) (type default)) (uuid "c6e8a6da-c0c6-52a7-9a8a-28b57f0bb652")) (label "IO4" (at 228.6 179.07 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8653b45e-2e9b-5306-8d3c-2f69e05223e1")) (symbol (lib_id "Device:R") (at 241.3 172.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3e8aef15-1398-5a15-b6f6-3816c37d2aca") (property "Reference" "R3" (at 243.84 171.45 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "15k" (at 243.84 173.99 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 241.3 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 241.3 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 241.3 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "c7c698bc-3032-5359-a848-02955acdf7f4")) (pin "2" (uuid "0d246334-4689-56e5-9bbb-4c05aaab284b")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "R3") (unit 1))))) (wire (pts (xy 241.3 168.91) (xy 241.3 166.37)) (stroke (width 0) (type default)) (uuid "56f075c3-80b6-5ce8-be49-bbe89119da79")) (label "IO4" (at 241.3 166.37 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6ba19c63-5921-52de-bcdc-7a5b8255d17a")) (wire (pts (xy 241.3 176.53) (xy 241.3 179.07)) (stroke (width 0) (type default)) (uuid "1ec9770e-38dd-5aa8-b344-1b818e6f9e6c")) (label "GND" (at 241.3 179.07 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f3b083af-a6e2-5a69-840e-66e6ff2807db")) (symbol (lib_id "Device:R") (at 254.0 172.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "506302e4-fa65-53e9-9b87-3345ea258428") (property "Reference" "R4" (at 256.54 171.45 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "180" (at 256.54 173.99 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 254.0 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 254.0 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 254.0 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "8081b679-ade3-5f87-ac6a-77332bfffcef")) (pin "2" (uuid "6293b6af-07f4-5cbc-a139-ec697b9a051f")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "R4") (unit 1))))) (wire (pts (xy 254.0 168.91) (xy 254.0 166.37)) (stroke (width 0) (type default)) (uuid "7237453d-fb77-56ac-917f-173a26c7c110")) (label "IO5" (at 254.0 166.37 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "06b006fb-0dcd-55f4-bf56-367307b5441d")) (wire (pts (xy 254.0 176.53) (xy 254.0 179.07)) (stroke (width 0) (type default)) (uuid "16c61a75-24e3-5bf2-94bc-af8c46f2d73a")) (label "MQ_BASE" (at 254.0 179.07 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "e6be9485-a587-5b88-b12b-5b06eabcc8bd")) (symbol (lib_id "Transistor_BJT:Q_NPN_EBC") (at 279.4 172.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "09ce8dbf-0084-54a9-bd23-390ed1dbcffb") (property "Reference" "Q1" (at 285.75 171.45 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "S8050" (at 285.75 173.99 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Package_TO_SOT_THT:TO-92_Inline" (at 279.4 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 279.4 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 279.4 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "15fd067e-2de7-5ca9-85b6-1ee51d17c147")) (pin "2" (uuid "8c2b131b-f1c9-59a3-a976-110b94c06b75")) (pin "3" (uuid "0dfa3fe2-0ae8-55e6-a592-47e0bdb32a1e")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "Q1") (unit 1))))) (wire (pts (xy 281.94 177.8) (xy 281.94 180.34)) (stroke (width 0) (type default)) (uuid "b4687822-1c0b-538a-96b6-937b54a987ba")) (label "GND" (at 281.94 180.34 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "a41ddec3-a0ed-5ab8-89c7-c9bf415c5a52")) (wire (pts (xy 274.32 172.72) (xy 271.78 172.72)) (stroke (width 0) (type default)) (uuid "943c8362-97eb-5326-9545-e68f6b3dbb34")) (label "MQ_BASE" (at 271.78 172.72 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "4d233fa7-abbc-5ca0-99a8-0c8b29836326")) (wire (pts (xy 281.94 167.64) (xy 281.94 165.1)) (stroke (width 0) (type default)) (uuid "b40c157b-2b9f-5164-87d8-e2c11df5cefe")) (label "MQ_HEAT" (at 281.94 165.1 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "df76420b-5d49-5b45-904e-7ccee1971be8")) (symbol (lib_id "Device:R") (at 241.3 203.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "198e8598-5b9d-5c92-8e66-5a7b7978d415") (property "Reference" "R9" (at 243.84 201.92999999999998 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "10k" (at 243.84 204.47 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 241.3 203.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 241.3 203.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 241.3 203.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "5355925c-8832-5dad-a848-0a3a2751577b")) (pin "2" (uuid "0910c3e4-54c2-54ee-94af-b98567b71168")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "R9") (unit 1))))) (wire (pts (xy 241.3 199.39) (xy 241.3 196.85)) (stroke (width 0) (type default)) (uuid "15650390-6b45-5a4a-8e80-5f816355b102")) (label "IO15" (at 241.3 196.85 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5f6ed361-f7e6-5396-b89c-79727dd79798")) (wire (pts (xy 241.3 207.01) (xy 241.3 209.55)) (stroke (width 0) (type default)) (uuid "02dde5d7-5d91-5f31-9e3a-fcb266fd87c6")) (label "+3V3" (at 241.3 209.55 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8b4f2cb4-e7c2-5312-bdc1-15a5058129ca")) (symbol (lib_id "Device:R") (at 241.3 88.9 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ffff4fe3-0728-565e-9d5a-294fe8c89dbd") (property "Reference" "R7" (at 243.84 87.63000000000001 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "4.7k" (at 243.84 90.17 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 241.3 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 241.3 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 241.3 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "e0b82bbf-9ebc-573c-90d2-c976c4f59008")) (pin "2" (uuid "9a07255f-5216-5daa-858a-a2fb4a710c65")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "R7") (unit 1))))) (wire (pts (xy 241.3 85.09) (xy 241.3 82.55)) (stroke (width 0) (type default)) (uuid "bd7a1c33-ca28-5a26-bb3f-80a431fe33c7")) (label "IO8" (at 241.3 82.55 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ff9b8072-db6f-5bf5-a921-bea75c0ea9a5")) (wire (pts (xy 241.3 92.71) (xy 241.3 95.25)) (stroke (width 0) (type default)) (uuid "59247015-0114-5983-bba4-7b00940b955a")) (label "+3V3" (at 241.3 95.25 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "3f49949e-3c2f-509f-8648-d3b9d7638e1a")) (symbol (lib_id "Device:R") (at 254.0 88.9 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c0d5bd9f-b99f-5b01-b209-c0d9b43e14dc") (property "Reference" "R8" (at 256.54 87.63000000000001 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "4.7k" (at 256.54 90.17 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 254.0 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 254.0 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 254.0 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "4b5a1d11-2a29-5a72-858f-4ef41f8299a9")) (pin "2" (uuid "2e7ad530-29df-5f74-9d46-5581def9bff7")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "R8") (unit 1))))) (wire (pts (xy 254.0 85.09) (xy 254.0 82.55)) (stroke (width 0) (type default)) (uuid "4bafe3eb-ceb1-5051-b554-9def9ab08afa")) (label "IO9" (at 254.0 82.55 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6dbbe965-a52f-5a7c-a982-9fa0a8f2ce51")) (wire (pts (xy 254.0 92.71) (xy 254.0 95.25)) (stroke (width 0) (type default)) (uuid "63d5a32b-80b1-5161-926b-4a0c8a4fdea1")) (label "+3V3" (at 254.0 95.25 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "5c85d2f1-30e6-5070-9621-43de27517be2")) (symbol (lib_id "smart_air:TFT_ST7735_Conn") (at 309.88 127.0 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b25819ff-307e-5deb-a366-28289f05d5e0") (property "Reference" "J6" (at 309.88 121.92 0) (effects (font (size 1.27 1.27)))) (property "Value" "TFT 1.8 in ST7735" (at 309.88 148.59 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical" (at 309.88 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 309.88 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 309.88 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "a3b5466b-2573-5461-ac56-dcc7cdd4b60e")) (pin "2" (uuid "aa519f89-aefa-5f41-a634-daf228dea62f")) (pin "3" (uuid "d41821be-96bc-511a-81cf-b24d8c901602")) (pin "4" (uuid "dff8d337-c5fe-5cca-ba40-13ab2144e00a")) (pin "5" (uuid "7514bbef-1326-5c4e-8382-bcb6b27ace2b")) (pin "6" (uuid "a7301a08-b3c2-595d-ad53-2d25868e3ff6")) (pin "7" (uuid "3e6a0263-c8be-510a-bb59-459a8494a882")) (pin "8" (uuid "ad2f92a0-4e60-5228-a039-c0cedc6226c6")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "J6") (unit 1))))) (wire (pts (xy 302.26 127.0) (xy 299.72 127.0)) (stroke (width 0) (type default)) (uuid "ac809a2e-2d98-5c4f-b36d-ebd6e2de6c31")) (label "GND" (at 299.72 127.0 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "21bc2d67-586f-5ef1-a8e8-b0fda747aad9")) (wire (pts (xy 302.26 129.54) (xy 299.72 129.54)) (stroke (width 0) (type default)) (uuid "b2288cb2-7b92-52d7-8401-bc2cf1c4469c")) (label "+3V3" (at 299.72 129.54 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ae0e9165-590e-5074-a822-74cfe88ccc55")) (wire (pts (xy 302.26 132.08) (xy 299.72 132.08)) (stroke (width 0) (type default)) (uuid "356a6c93-a16a-5b54-ac59-614a44258721")) (label "IO47" (at 299.72 132.08 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "acc0cec8-7df3-55ea-ad09-3deb71b4f8fc")) (wire (pts (xy 302.26 134.62) (xy 299.72 134.62)) (stroke (width 0) (type default)) (uuid "76f8923f-e868-59cb-b16b-b4023b759449")) (label "IO48" (at 299.72 134.62 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d1af0f79-4c27-5e8f-ad10-928f7d348b81")) (wire (pts (xy 302.26 137.16) (xy 299.72 137.16)) (stroke (width 0) (type default)) (uuid "51199fe4-cc3f-5027-99e4-3d379289856d")) (label "IO40" (at 299.72 137.16 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "4da081ad-de7a-55ba-b96b-ae04954c58ef")) (wire (pts (xy 302.26 139.7) (xy 299.72 139.7)) (stroke (width 0) (type default)) (uuid "54a35eb6-6346-53b5-bcb5-5f70ddbcb1d6")) (label "IO39" (at 299.72 139.7 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "0c444204-c13b-53d1-8d04-f43055530d5c")) (wire (pts (xy 302.26 142.24) (xy 299.72 142.24)) (stroke (width 0) (type default)) (uuid "dc75ca57-a81b-5ad0-a658-068b81952e91")) (label "IO38" (at 299.72 142.24 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "db110d65-9083-5707-8f62-10a24d44f9a7")) (wire (pts (xy 302.26 144.78) (xy 299.72 144.78)) (stroke (width 0) (type default)) (uuid "9fbb13f9-42ec-534c-80c8-6954c3ef06d9")) (label "+3V3" (at 299.72 144.78 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "78fc5bd7-350c-5bec-a917-bc665ba3420f")) (symbol (lib_id "smart_air:Fan_BLDC_Conn") (at 63.5 182.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0aee4d16-ccb8-5853-92b5-0e3925f6066c") (property "Reference" "J7" (at 63.5 177.80 0) (effects (font (size 1.27 1.27)))) (property "Value" "Fan BLDC 24 V" (at 63.5 194.31 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical" (at 63.5 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 63.5 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 63.5 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "56a5aa59-81ca-50a6-8502-d56252455aca")) (pin "2" (uuid "e733bb8e-9fbc-58a0-a5dc-ea77a94c72a8")) (pin "3" (uuid "79ea5cb8-486d-5b88-8c7f-e9686fa71e0c")) (pin "4" (uuid "072f16cf-1238-5a2a-a1ff-a95d239d3be1")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "J7") (unit 1))))) (wire (pts (xy 55.88 182.88) (xy 53.34 182.88)) (stroke (width 0) (type default)) (uuid "a99d345c-b55f-5aa0-9812-2b2dfb50e4d2")) (label "+24V" (at 53.34 182.88 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "cea980ee-0a68-53d8-8a25-ce81a1b59629")) (wire (pts (xy 55.88 185.42) (xy 53.34 185.42)) (stroke (width 0) (type default)) (uuid "b7e26037-6f6c-5219-a2e6-a7517f76f20a")) (label "GND" (at 53.34 185.42 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "834932f4-321e-5812-8b7f-302369bd1953")) (wire (pts (xy 55.88 187.96) (xy 53.34 187.96)) (stroke (width 0) (type default)) (uuid "9307ec24-0f1d-5ee7-a5b6-46a024b27fe3")) (label "IO46" (at 53.34 187.96 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "5f3bce76-18f4-5802-9192-0f3d89fd80ec")) (wire (pts (xy 55.88 190.5) (xy 53.34 190.5)) (stroke (width 0) (type default)) (uuid "104646ac-999b-5a4f-86a4-bba8d5c2b0d1")) (label "FG_RAW" (at 53.34 190.5 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "1fc262ab-2a46-5e7c-bdab-8a49d5d4cee7")) (symbol (lib_id "Device:R") (at 88.9 190.5 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5104a9fc-a985-5d10-90b9-5aaf6d3fe626") (property "Reference" "R5" (at 91.44000000000001 189.23 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "4.7k" (at 91.44000000000001 191.77 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 88.9 190.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 88.9 190.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 88.9 190.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "678fdc35-4868-50c8-a347-8befbf2c6cb9")) (pin "2" (uuid "6c1413bb-15c6-5625-b3cc-7a52c606b1c0")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "R5") (unit 1))))) (wire (pts (xy 88.9 186.69) (xy 88.9 184.15)) (stroke (width 0) (type default)) (uuid "c265a4e5-b4a7-511e-97ff-c55f4df54c9c")) (label "FG_RAW" (at 88.9 184.15 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9c160a58-2ada-549f-95b3-4223d3e012a3")) (wire (pts (xy 88.9 194.31) (xy 88.9 196.85)) (stroke (width 0) (type default)) (uuid "21e8dc1c-c2c2-5889-942f-6330ac59a80c")) (label "+3V3" (at 88.9 196.85 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "327b0f56-c269-54c7-ba27-4dd82a975102")) (symbol (lib_id "Device:R") (at 101.6 190.5 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ad0e2bf1-47aa-52e0-ac3b-7db0082ba54e") (property "Reference" "R6" (at 104.14 189.23 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "1k" (at 104.14 191.77 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 101.6 190.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 101.6 190.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 101.6 190.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "12f3dfbb-3f65-5eed-a6ec-e0313277dacd")) (pin "2" (uuid "79806545-34fd-5225-ac70-e42463b9fc91")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "R6") (unit 1))))) (wire (pts (xy 101.6 186.69) (xy 101.6 184.15)) (stroke (width 0) (type default)) (uuid "25f43a9e-82dd-5bef-ab73-177dc17077ad")) (label "FG_RAW" (at 101.6 184.15 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b449be2c-a0f1-52e5-b3e8-4b5a05474535")) (wire (pts (xy 101.6 194.31) (xy 101.6 196.85)) (stroke (width 0) (type default)) (uuid "dc54a4bf-8298-5e95-91cf-2dd677dc11ba")) (label "IO41" (at 101.6 196.85 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d68002a2-6c34-5a11-9893-bcd6c645c316")) (symbol (lib_id "Device:C") (at 114.3 190.5 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d0b2118f-abd5-56df-9370-8cd98730088a") (property "Reference" "C2" (at 116.84 189.23 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100n" (at 116.84 191.77 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm" (at 114.3 190.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 114.3 190.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 114.3 190.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "fd680e8d-ec21-55e9-a995-504c2c8d9cc2")) (pin "2" (uuid "4d27db76-3bf1-5a78-adfa-8cc90a3108fc")) (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "C2") (unit 1))))) (wire (pts (xy 114.3 186.69) (xy 114.3 184.15)) (stroke (width 0) (type default)) (uuid "e12bbf07-389e-5ee0-b552-8c40f697ac36")) (label "IO41" (at 114.3 184.15 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "dc13b663-be08-5519-b20e-49853c2b66dc")) (wire (pts (xy 114.3 194.31) (xy 114.3 196.85)) (stroke (width 0) (type default)) (uuid "788ae634-70f1-53da-b4d0-8c93eea28ab1")) (label "GND" (at 114.3 196.85 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "89238278-a298-56d1-8a05-97a1ab536388")) (symbol (lib_id "Mechanical:MountingHole") (at 330.2 241.3 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "9df04b52-48c9-5143-80b5-a2970bb9e4f0") (property "Reference" "H1" (at 330.2 237.49 0) (effects (font (size 1.27 1.27)))) (property "Value" "M3" (at 330.2 245.11 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 330.2 241.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 330.2 241.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 330.2 241.3 0) (hide yes) (effects (font (size 1.27 1.27))))  (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "H1") (unit 1))))) (symbol (lib_id "Mechanical:MountingHole") (at 342.9 241.3 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "40a5405d-30f9-5768-a4e7-9d3a32e28087") (property "Reference" "H2" (at 342.9 237.49 0) (effects (font (size 1.27 1.27)))) (property "Value" "M3" (at 342.9 245.11 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 342.9 241.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 342.9 241.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 342.9 241.3 0) (hide yes) (effects (font (size 1.27 1.27))))  (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "H2") (unit 1))))) (symbol (lib_id "Mechanical:MountingHole") (at 355.6 241.3 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "f57ac2a7-e09d-519f-8b6f-9892b2e933c5") (property "Reference" "H3" (at 355.6 237.49 0) (effects (font (size 1.27 1.27)))) (property "Value" "M3" (at 355.6 245.11 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 355.6 241.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 355.6 241.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 355.6 241.3 0) (hide yes) (effects (font (size 1.27 1.27))))  (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "H3") (unit 1))))) (symbol (lib_id "Mechanical:MountingHole") (at 368.3 241.3 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "7dfabaca-174f-544b-96e1-a9cf6dcf304d") (property "Reference" "H4" (at 368.3 237.49 0) (effects (font (size 1.27 1.27)))) (property "Value" "M3" (at 368.3 245.11 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 368.3 241.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 368.3 241.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 368.3 241.3 0) (hide yes) (effects (font (size 1.27 1.27))))  (instances (project "smart_air_node" (path "/194dc8f7-0711-5e24-b6e9-b4f8a3285aec" (reference "H4") (unit 1))))) (text "Smart air filter column - node v3 (ESP32-S3), 13/12/2026. Modules plug into sockets and headers; 24 V in, fan on J7." (exclude_from_sim no) (at 25.4 259.08 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4973922f-f0bd-5377-9754-a8c779b3ceb3")) (text "U1 sockets: header rows assumed 25.4 mm apart - verify against the real ESP32-S3-DevKitC-1 before ordering." (exclude_from_sim no) (at 25.4 264.15999999999997 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "60acc606-d097-51aa-956e-f2718e7bc22f")) (text "J8: wire the LM2596 module, set OUT to 5.0 V before plugging U1. U3: remove the TinyRTC 5 V I2C pull-ups (R7/R8 pull to 3.3 V)." (exclude_from_sim no) (at 25.4 269.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "da4d81dc-b1f1-5712-96e6-ec25353d2a4e")) (text "J4: cut the MQ-7 module heater ground and bring it out as H- (Q1 S8050, E-B-C, switches it). J7 FG: R5 pull-up, R6/C2 RC filter vs PWM coupling." (exclude_from_sim no) (at 25.4 274.32 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ff493e8c-bb7d-5d8b-828a-1a565697e9cf")) (text "J3: PMS5003 outlet sensor TX -> GPIO7 (UART2 RX); SET shared with the inlet sensor on GPIO16. U2: check the Ra-02 pin order against the silkscreen." (exclude_from_sim no) (at 25.4 279.4 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b008f507-f59b-5c5d-8e9a-438f9f6d4235")) (sheet_instances (path "/" (page "1"))) (embedded_fonts no))
