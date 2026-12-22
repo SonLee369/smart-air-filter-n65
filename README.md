@@ -1,13 +1,15 @@
-# Run and test the PM2.5 fan controller
+# Cột hút bụi thông minh: hướng dẫn chạy và kiểm thử
 
-The ESP32-S3 node measures inlet PM2.5 and controls the fan. The ESP32 gateway relays telemetry and commands over LoRa and Wi-Fi. The computer runs Mosquitto, the dashboard, SQLite and the XGBoost controller for node 1.
+Nút ESP32-S3 đo PM2.5 ở cửa hút và điều khiển quạt. Gateway ESP32 chuyển số đo và lệnh qua LoRa và Wi-Fi. Máy tính chạy Mosquitto, trang giám sát, SQLite và bộ điều khiển XGBoost cho nút 1.
 
-Use Bash from `~/thesis-finally`. On a configured bench, start below. For a new installation, begin with [first-time setup](#first-time-setup). Without hardware, go straight to [offline tests](#offline-tests).
+Các lệnh dùng Bash, chạy từ thư mục `~/thesis-finally`. Nếu hệ thống đã cài đặt xong, bắt đầu từ mục ngay bên dưới. Cài mới thì xem [cài đặt lần đầu](#cài-đặt-lần-đầu). Không có phần cứng thì chuyển thẳng đến [kiểm thử không cần phần cứng](#kiểm-thử-không-cần-phần-cứng).
 
-## Daily startup
+Muốn hiểu mã nguồn mà không cần biết lập trình, đọc [giải thích firmware](firmware/GIAI_THICH_MA_NGUON.md) và [giải thích phần AI](analysis/GIAI_THICH_AI.md).
 
-1. Attach both LoRa antennas, secure the fan and keep the blades clear. Power the gateway, node and fan supply. USB is optional during normal LoRa operation.
-2. Start the services and controller on the computer.
+## Khởi động hằng ngày
+
+1. Gắn ăng-ten LoRa cho cả hai thiết bị, cố định quạt và để trống khu vực cánh quạt. Cấp nguồn cho gateway, nút và quạt. Khi chạy bình thường qua LoRa thì không bắt buộc cắm USB.
+2. Khởi động các dịch vụ và bộ điều khiển trên máy tính.
 
    ```bash
    cd ~/thesis-finally
@@ -16,42 +18,46 @@ Use Bash from `~/thesis-finally`. On a configured bench, start below. For a new 
    curl -fsS http://127.0.0.1:8080/api/nodes | .venv/bin/python -m json.tool
    ```
 
-3. Open the [dashboard](http://127.0.0.1:8080). Look for `mqtt` = `connected`, `gateway` = `online` and fresh readings from node 1. Allow about a minute for the first packet. Check that `last.seq` advances. The dashboard can display old data from disk.
-4. Select node 1, set the slider to **0%** and click **Theo server**. The fan can start immediately if PM2.5 is elevated. Wait for a fresh packet with `last.mode` = **2**. Repeat this step after a node reset.
-5. Check the decision and the following telemetry packet. Press **Ctrl+C** to leave the log view. Background services keep running.
+3. Mở [trang giám sát](http://127.0.0.1:8080). Cần thấy `mqtt` = `connected`, `gateway` = `online` và số đo mới từ nút 1. Gói đầu tiên có thể mất khoảng một phút. Kiểm tra `last.seq` có tăng không, vì trang giám sát có thể đang hiện số liệu cũ lưu trên đĩa.
+4. Chọn nút 1, kéo thanh trượt về **0%** rồi bấm **Theo server**. Quạt có thể chạy ngay nếu PM2.5 đang cao. Chờ một gói mới có `last.mode` = **2**. Làm lại bước này mỗi khi nút khởi động lại.
+5. Xem quyết định của bộ điều khiển và gói số đo tiếp theo. Bấm **Ctrl+C** để thoát phần xem nhật ký; các dịch vụ nền vẫn chạy.
 
    ```bash
    tail -n 2 -F data/controller.jsonl data/telemetry.jsonl
    ```
 
-**Pass condition** — The controller logs `policy: hybrid` and `action: send` or `hold`. With sustained valid inlet PM2.5 below 25 µg/m³, look for `reason: good_off`, a target of 0%, then telemetry with `pwm: 0` and `rpm: 0`. A successful HTTP request alone only confirms that the server accepted the command.
+**Thế nào là đạt:** bộ điều khiển ghi `policy: hybrid` và `action: send` hoặc `hold`. Khi PM2.5 cửa hút hợp lệ và giữ dưới 25 µg/m³, nhật ký phải có `reason: good_off` với mức đích 0%, sau đó gói số đo có `pwm: 0` và `rpm: 0`. Yêu cầu HTTP thành công chỉ cho biết máy chủ đã nhận lệnh, chưa cho biết quạt đã làm theo.
 
-| Dashboard button | Mode | Behavior |
+| Nút bấm trên trang giám sát | Chế độ | Hoạt động |
 |---|---|---|
-| **Thủ công** | 0 | Manual slider setting. The node boots here at 0%. |
-| **Tự động (dự phòng)** | 1 | The node controls the fan locally, even without the computer. |
-| **Theo server** | 2 | The server can raise the local target within the hybrid limits. |
+| **Thủ công** | 0 | Chạy theo thanh trượt. Nút luôn khởi động ở chế độ này, mức 0%. |
+| **Tự động (dự phòng)** | 1 | Nút tự điều khiển quạt, kể cả khi không có máy tính. |
+| **Theo server** | 2 | Máy chủ được nâng mức mà nút tự chọn, trong giới hạn của chế độ hybrid. |
 
-The controller waits in modes 0 and 1. In mode 2, the node returns to mode 1 after 15 minutes without a remote command.
+Ở chế độ 0 và 1, bộ điều khiển đứng chờ. Ở chế độ 2, nếu 15 phút không có lệnh từ xa, nút tự về chế độ 1.
 
-### Stop the fan or restart the controller
+### Dừng quạt hoặc khởi động lại bộ điều khiển
 
-To leave the fan off, run `./scripts/bench.sh controller-stop`, set the slider to **0%** and click **Thủ công**. Verify a new packet with mode 0, PWM 0 and RPM 0. Stopping the controller alone leaves local fan control active. If the radio link is down, use `p 0` on the [node console](#test-the-physical-fan).
+Để quạt tắt hẳn, chạy `./scripts/bench.sh controller-stop`, kéo thanh trượt về **0%** và bấm **Thủ công**. Kiểm tra có gói mới với chế độ 0, PWM 0 và RPM 0. Nếu chỉ dừng bộ điều khiển, nút vẫn tự điều khiển quạt. Khi mất kết nối LoRa, gõ `p 0` trong [cổng serial của nút](#thử-quạt-thật).
 
-After changing `server/controller.py`, restart the process with the commands below. Check the mode again.
+Sau khi sửa `server/controller.py`, khởi động lại bằng các lệnh dưới đây rồi kiểm tra lại chế độ.
 
 ```bash
 ./scripts/bench.sh controller-stop
 ./scripts/bench.sh controller
 ```
 
-`./scripts/bench.sh services` starts the broker, MQTT logger and dashboard without starting a new controller. `./scripts/bench.sh stop` stops the serial and MQTT loggers and can also stop other local `mosquitto_sub` sessions. It leaves the broker, dashboard and controller running.
+`./scripts/bench.sh services` khởi động broker, bộ ghi MQTT và trang giám sát, không bật thêm bộ điều khiển. `./scripts/bench.sh stop` dừng bộ ghi serial và MQTT, và có thể dừng cả các phiên `mosquitto_sub` khác trên máy; broker, trang giám sát và bộ điều khiển vẫn chạy.
 
-## First-time setup
+## Cài đặt lần đầu
 
-### Computer
+### Máy tính
 
-This bench uses Linux, Python 3.14 and ESP-IDF 6.1.1. Keep the existing `.venv` if it works. For a fresh Ubuntu installation, install the tools and Python packages used by this guide.
+Hệ thống đang dùng Linux, Python 3.14 và ESP-IDF 6.1.1. Nếu `.venv` có sẵn vẫn chạy tốt thì giữ nguyên. Với máy Ubuntu mới, tải mã nguồn về rồi cài các công cụ và gói Python mà hướng dẫn này cần.
+
+```bash
+git clone https://github.com/SonLee369/smart-air-filter-n65 ~/thesis-finally
+```
 
 ```bash
 cd ~/thesis-finally
@@ -61,18 +67,24 @@ python3 -m venv .venv
 mkdir -p data/run
 ```
 
-The full research environment is listed in [requirements.lock.txt](requirements.lock.txt). Check the runtime model files before starting AI.
+Danh sách gói đầy đủ cho phần nghiên cứu nằm trong [requirements.lock.txt](requirements.lock.txt). Trước khi chạy AI, kiểm tra các tệp mô hình.
 
 ```bash
 ls -lh analysis/g2_control_results.json analysis/models/xgb_h1{,_meta}.json
 .venv/bin/python -c 'import paho.mqtt.client, serial, xgboost, numpy'
 ```
 
-If model files are missing, restore them from the project backup. With the [training data](data/raw/README.md) available, `.venv/bin/python analysis/d3_baseline.py` can regenerate the two XGBoost files. It replaces existing model files, D3 results and figures. Keep a backup before retraining. Restore the G2 results file separately.
+Nếu thiếu tệp mô hình, lấy lại từ bản sao lưu của dự án. Khi có dữ liệu huấn luyện, lệnh `.venv/bin/python analysis/d3_baseline.py` tạo lại được hai tệp XGBoost. Lệnh này ghi đè mô hình, kết quả D3 và hình đang có, nên hãy sao lưu trước khi huấn luyện lại. Tệp kết quả G2 phải khôi phục riêng.
 
-### Wi-Fi and MQTT
+Thư mục `data/` không có trong repo. Lệnh sau tải dữ liệu huấn luyện về `data/raw/`:
 
-Use a trusted network where the gateway can reach the computer on TCP **1884**. The dashboard has no login. Keep it on its default loopback address.
+```bash
+.venv/bin/python server/fetch_d1.py
+```
+
+### Wi-Fi và MQTT
+
+Dùng một mạng tin cậy, trong đó gateway kết nối được tới máy tính qua cổng TCP **1884**. Trang giám sát không có đăng nhập, vì vậy hãy giữ nó ở địa chỉ mặc định, chỉ mở được trên chính máy này.
 
 ```bash
 ip -brief -4 address
@@ -80,16 +92,16 @@ cp -n firmware/include/secrets.example.h firmware/include/secrets.h
 chmod 600 firmware/include/secrets.h
 ```
 
-Edit `firmware/include/secrets.h` locally. Keep the existing macro names and spacing.
+Sửa `firmware/include/secrets.h` trên máy. Giữ nguyên tên các macro và khoảng trắng.
 
-| Setting | Value |
+| Mục | Giá trị |
 |---|---|
-| `WIFI_SSID`, `WIFI_PASS` | Gateway's 2.4 GHz Wi-Fi credentials |
-| `MQTT_HOST` | Computer's LAN IPv4 address on that network |
-| `MQTT_PORT` | **1884** as an integer. Change the example's 1883. |
-| `MQTT_USER`, `MQTT_PASS` | Match the broker account. Use `gw1` for the command below and a password without spaces. |
+| `WIFI_SSID`, `WIFI_PASS` | Tên và mật khẩu Wi-Fi 2,4 GHz cho gateway |
+| `MQTT_HOST` | Địa chỉ IPv4 của máy tính trong mạng đó |
+| `MQTT_PORT` | Số nguyên **1884**. Tệp mẫu ghi 1883, cần đổi lại. |
+| `MQTT_USER`, `MQTT_PASS` | Trùng với tài khoản của broker. Dùng `gw1` cho lệnh bên dưới và một mật khẩu không có khoảng trắng. |
 
-Create the password file **only if it is missing**. Enter the same MQTT password at the prompt. Keep the header, password file and gateway binary private.
+**Chỉ tạo tệp mật khẩu khi chưa có.** Khi được hỏi, nhập đúng mật khẩu MQTT ở trên. Không chia sẻ `secrets.h`, tệp mật khẩu và tệp nhị phân của gateway.
 
 ```bash
 if [ ! -e broker/passwd ]; then
@@ -99,11 +111,11 @@ fi
 ss -ltn | grep -E ':(1884|8080) '
 ```
 
-Expect both ports to be listening. The app and MQTT logger read the header at startup. The gateway embeds the settings at build time. Rebuild and flash the gateway after changing its Wi-Fi or broker settings.
+Cả hai cổng phải ở trạng thái lắng nghe. Trang giám sát và bộ ghi MQTT đọc `secrets.h` lúc khởi động, còn gateway nhúng các giá trị này lúc biên dịch. Vì vậy, mỗi khi đổi Wi-Fi hoặc broker phải biên dịch và nạp lại gateway.
 
-## Build and flash with ESP-IDF
+## Biên dịch và nạp bằng ESP-IDF
 
-Skip flashing for an already configured system. Use an ESP-IDF 6.1.1 shell. The activation path below is specific to this computer. A first build may need internet access to fetch RadioLib and ESP-MQTT.
+Hệ thống đã cài đặt xong thì bỏ qua phần nạp. Dùng shell có ESP-IDF 6.1.1; đường dẫn kích hoạt bên dưới là của máy đang dùng, máy khác có thể khác. Lần biên dịch đầu có thể cần Internet để tải RadioLib và ESP-MQTT.
 
 ```bash
 cd ~/thesis-finally
@@ -114,30 +126,30 @@ ls -l /dev/serial/by-id/
 (cd firmware/node_idf && idf.py build)
 ```
 
-Both builds should print `Project build complete`. Building leaves the boards unchanged. **Confirm each port by connecting one board at a time** and checking `ls /dev/ttyUSB* /dev/ttyACM*`. Close other serial monitors before flashing. Substitute your actual port in each command.
+Cả hai lần đều phải in `Project build complete`. Biên dịch chưa làm thay đổi gì trên bo mạch. **Xác định cổng bằng cách cắm từng bo một** và xem `ls /dev/ttyUSB* /dev/ttyACM*`. Đóng các chương trình đang mở cổng serial trước khi nạp, và thay đúng tên cổng của bạn vào từng lệnh.
 
-| Board | ESP-IDF project | Example USB port |
+| Bo mạch | Dự án ESP-IDF | Ví dụ cổng USB |
 |---|---|---|
-| ESP32 DevKit gateway, 4 MB | `firmware/gateway_idf` | `/dev/ttyUSB0` |
-| ESP32-S3 DevKitC-1 N16R8 node | `firmware/node_idf` | `/dev/ttyACM0` |
+| Gateway ESP32 DevKit, 4 MB | `firmware/gateway_idf` | `/dev/ttyUSB0` |
+| Nút ESP32-S3 DevKitC-1 N16R8 | `firmware/node_idf` | `/dev/ttyACM0` |
 
-Flash the **gateway** and check for `#LORA init 0`, `#WIFI ok` and `#MQTT connected`. Once the node transmits, expect `#RX`. Press **Ctrl+]** to exit the monitor.
+Nạp **gateway** và tìm các dòng `#LORA init 0`, `#WIFI ok`, `#MQTT connected`. Khi nút bắt đầu phát sẽ có thêm `#RX`. Bấm **Ctrl+]** để thoát.
 
 ```bash
 (cd firmware/gateway_idf && idf.py -p /dev/ttyUSB0 flash monitor)
 ```
 
-Flash the **node** and check for `#BOOT node idf`, `#LORA init 0` and one CSV row per second. Exit with **Ctrl+]** and follow [daily startup](#daily-startup).
+Nạp **nút** và tìm `#BOOT node idf`, `#LORA init 0` cùng một dòng CSV mỗi giây. Thoát bằng **Ctrl+]** rồi làm theo [khởi động hằng ngày](#khởi-động-hằng-ngày).
 
 ```bash
 (cd firmware/node_idf && idf.py -p /dev/ttyACM0 flash monitor)
 ```
 
-## Offline tests
+## Kiểm thử không cần phần cứng
 
-These tests run without a broker, USB device or moving fan. Run the blocks from the project root in Bash. Each block stops on the first failure and cleans up its temporary files.
+Các bài này không cần broker, thiết bị USB hay quạt. Chạy từng khối lệnh bằng Bash ở thư mục gốc của dự án. Mỗi khối dừng ngay khi có lỗi đầu tiên và tự dọn tệp tạm.
 
-### Firmware, API, AQI and serial parsing
+### Firmware, API, AQI và phần đọc serial
 
 ```bash
 (
@@ -155,11 +167,11 @@ These tests run without a broker, USB device or moving fan. Run the blocks from 
 )
 ```
 
-Expect sample gateway JSON and a final `Basic tests passed`. The C++ checks cover sensor frames, hybrid fan thresholds, command parsing and gateway telemetry.
+Kết quả đúng gồm một mẫu JSON của gateway và dòng cuối `Basic tests passed`. Phần C++ kiểm tra khung dữ liệu cảm biến, các ngưỡng quạt hybrid, cách đọc lệnh và số đo của gateway.
 
-### Controller and model
+### Bộ điều khiển và mô hình
 
-This test requires `openaq_7441_hanoi_us_embassy.csv` and `openmeteo_hanoi_hourly.csv` under `data/raw/`. Run the copy below because `test_controller.py` retrains the model. All generated outputs stay in a temporary directory.
+Bài này cần `openaq_7441_hanoi_us_embassy.csv` và `openmeteo_hanoi_hourly.csv` trong `data/raw/`. Hãy chạy bản sao như bên dưới, vì `test_controller.py` huấn luyện lại mô hình. Mọi tệp sinh ra đều nằm trong thư mục tạm.
 
 ```bash
 (
@@ -175,66 +187,66 @@ This test requires `openaq_7441_hanoi_us_embassy.csv` and `openmeteo_hanoi_hourl
 )
 ```
 
-Expect `OK` followed by a sample decision. The test checks 200 feature vectors, model reload, firmware thresholds, stale readings, sensor faults and the hybrid response to a short PM2.5 spike.
+Kết quả đúng là `OK`, theo sau là một quyết định mẫu. Bài thử kiểm tra 200 vectơ đặc trưng, việc nạp lại mô hình, các ngưỡng của firmware, số đo quá cũ, lỗi cảm biến và phản ứng của hybrid khi PM2.5 tăng vọt trong thời gian ngắn.
 
-### Preview one decision using existing telemetry
+### Xem trước một quyết định từ số đo đã có
 
 ```bash
 .venv/bin/python server/controller.py --once --dry-run --node 1
 ```
 
-This reads `data/cotloc.db`, may fetch weather and appends to `data/controller.jsonl`. It sends no fan command. Expect `dry-run` for a valid sample or `skip` with a reason. A dry run can show a proposed target even in manual mode.
+Lệnh này đọc `data/cotloc.db`, có thể tải thời tiết và ghi thêm vào `data/controller.jsonl`, nhưng không gửi lệnh quạt. Kết quả là `dry-run` nếu số đo hợp lệ, hoặc `skip` kèm lý do. Lệnh vẫn có thể đề xuất một mức quạt dù nút đang ở chế độ thủ công.
 
-## Verify hybrid control
+## Kiểm tra điều khiển hybrid
 
-Use the latest **calibrated inlet** reading (`pm25_latest` in the controller log or `pm25_cal` in the API). The raw telemetry field `pm25` uses a provisional multiplier of **0.30**. For example, raw 83 becomes 24.9 µg/m³ and raw 172 becomes 51.6 µg/m³. The hourly AQI and outlet sensor are separate measurements.
+Dùng số đo **cửa hút đã hiệu chỉnh** mới nhất: `pm25_latest` trong nhật ký bộ điều khiển hoặc `pm25_cal` trong API. Trường thô `pm25` được nhân hệ số tạm thời **0,30**. Ví dụ, số thô 83 thành 24,9 µg/m³ và 172 thành 51,6 µg/m³. AQI theo giờ và cảm biến cửa xả là các phép đo riêng.
 
-| Rising inlet PM2.5 (µg/m³) | Base command | Highest command with forecast boost |
+| PM2.5 cửa hút khi đang tăng (µg/m³) | Mức cơ bản | Mức cao nhất khi dự báo nâng thêm |
 |---|---:|---:|
-| Below 25 | 0% | 0% |
-| 25 to below 50 | 40% | 60% |
-| 50 to below 80 | 60% | 80% |
-| 80 to below 150 | 80% | 80% |
-| 150 or higher | 95% | 95% |
+| Dưới 25 | 0% | 0% |
+| Từ 25 đến dưới 50 | 40% | 60% |
+| Từ 50 đến dưới 80 | 60% | 80% |
+| Từ 80 đến dưới 150 | 80% | 80% |
+| Từ 150 trở lên | 95% | 95% |
 
-- **Timing.** The node checks once per second. The server polls every two seconds for new packets, usually received about once a minute. It refreshes the one-hour forecast every five minutes.
-- **Forecast.** When the corrected forecast reaches the next threshold, the controller can raise 40% to 60% or 60% to 80%. Look for `forecast_boost` in the log. Only a measured high band can request 95%.
-- **Boundaries.** On the way down, the upper bands drop below 147, 77 and 47. A valid reading below 25 always sets a zero target. When restarting between 25 and 28, the node may wait for three consecutive readings.
-- **Feedback.** The controller's `pwm` is a target and `actual_pwm` comes from the packet before the command. The node ramps by about five percentage points per second and scales full output to 95% duty. A 40% command typically appears as 37% duty. Verify RPM in a later packet.
+- **Nhịp làm việc.** Nút kiểm tra mỗi giây một lần. Máy chủ hỏi gói mới hai giây một lần, thường khoảng một phút mới có một gói. Dự báo một giờ tới được tính lại mỗi năm phút.
+- **Dự báo.** Khi dự báo đã hiệu chỉnh chạm ngưỡng kế tiếp, bộ điều khiển có thể nâng 40% lên 60% hoặc 60% lên 80%. Tìm `forecast_boost` trong nhật ký. Mức 95% chỉ được dùng khi số đo thật đã ở mức cao nhất.
+- **Ngưỡng khi giảm.** Khi bụi giảm, các mức trên hạ xuống ở dưới 147, 77 và 47. Số đo hợp lệ dưới 25 luôn đưa mức đích về 0. Khi bật lại trong khoảng 25–28, nút có thể chờ đủ ba số đo liên tiếp.
+- **Phản hồi.** `pwm` của bộ điều khiển là mức đích, còn `actual_pwm` lấy từ gói trước khi gửi lệnh. Nút đổi tốc độ khoảng năm điểm phần trăm mỗi giây, và mức 100% tương ứng với độ rộng xung (duty) 95%. Vì vậy lệnh 40% thường hiện thành duty 37%. Kiểm tra RPM ở gói sau đó.
 
-### Test the physical fan
+### Thử quạt thật
 
-This optional test turns the real fan on. It simulates the inlet reading inside the node, so no smoke or dust is needed. The dashboard continues to show real sensor readings. Use the offline controller test above to check the server response separately.
+Bài này không bắt buộc và **sẽ làm quạt quay thật**. Số đo cửa hút được giả lập bên trong nút nên không cần khói hay bụi. Trang giám sát vẫn hiện số đo thật của cảm biến. Muốn kiểm tra riêng phản ứng của máy chủ, dùng bài thử bộ điều khiển ở mục trên.
 
-Run the first line below to stop the controller. Select **Thủ công** at **0%**, confirm mode 0, then connect the node by USB. Close any other monitor before running the second line. Opening the port can reset the node.
+Chạy dòng đầu bên dưới để dừng bộ điều khiển. Chọn **Thủ công** ở mức **0%**, kiểm tra chế độ là 0, rồi nối nút với máy tính qua USB. Đóng mọi chương trình đang mở cổng serial trước khi chạy dòng thứ hai. Việc mở cổng có thể làm nút khởi động lại.
 
 ```bash
 ./scripts/bench.sh controller-stop
 .venv/bin/python -m serial.tools.miniterm /dev/ttyACM0 115200 --eol LF --echo
 ```
 
-Type these commands **in the serial console**, one row at a time. Press Enter after each command. Watch `#AUTO` and the last three CSV fields (`pwm,rpm,mode`). Allow up to 25 seconds per step for the fan to settle.
+Gõ các lệnh sau **trong cửa sổ serial**, lần lượt từng hàng, nhấn Enter sau mỗi lệnh. Theo dõi `#AUTO` và ba trường cuối của dòng CSV (`pwm,rpm,mode`). Mỗi bước chờ tối đa 25 giây để quạt ổn định.
 
-| Step | Serial input | Expected result |
+| Bước | Lệnh gõ | Kết quả mong đợi |
 |---|---|---|
-| 1 | `p 0` then `ctl hybrid` | Manual zero and `#OK ctl hybrid` |
-| 2 | `inj 20 0 12` then `m auto` | Mode 1, target 0%, RPM 0 |
-| 3 | `inj 55 0 12` | Target 60%, duty around 56%, RPM rises |
-| 4 | `inj 20 0 12` | Target 0%, duty and RPM fall to zero |
-| 5 | `p 0` then `inj off` | Manual zero, `#INJ off`, real sensor input restored |
+| 1 | `p 0` rồi `ctl hybrid` | Thủ công mức 0 và `#OK ctl hybrid` |
+| 2 | `inj 20 0 12` rồi `m auto` | Chế độ 1, mức đích 0%, RPM 0 |
+| 3 | `inj 55 0 12` | Mức đích 60%, duty khoảng 56%, RPM tăng |
+| 4 | `inj 20 0 12` | Mức đích 0%, duty và RPM về 0 |
+| 5 | `p 0` rồi `inj off` | Thủ công mức 0, `#INJ off`, dùng lại số đo thật |
 
-Always finish step 5, including after an interrupted test. Exit with **Ctrl+]**. To resume server AI, repeat [daily startup](#daily-startup).
+Luôn làm xong bước 5, kể cả khi bài thử bị ngắt giữa chừng. Thoát bằng **Ctrl+]**. Để AI trên máy chủ chạy lại, làm theo [khởi động hằng ngày](#khởi-động-hằng-ngày).
 
-## Troubleshooting
+## Xử lý sự cố
 
-| Symptom | What to check |
+| Hiện tượng | Cần kiểm tra |
 |---|---|
-| Missing USB port or access denied | Try a data cable and another USB port. Check `ls -l /dev/serial/by-id/`, `groups` and `fuser /dev/ttyACM0` for the node. If the port belongs to `dialout`, membership takes effect after signing out and back in. |
-| MQTT disconnected or gateway offline | Check `data/run/broker.log`, `data/run/app.log` and gateway serial logs. Verify the computer's current LAN address, port 1884 and matching credentials. DHCP may have changed the address. |
-| Gateway online but no fresh node packets | Check gateway `#RX`, node `#LORA`, both antennas and matching [radio settings](firmware/include/radio_cfg.h). Check `data/run/mqtt.log` if only the text log is missing. |
-| Controller skips commands | Read `action` in `data/controller.jsonl`. Verify mode 2, receipt within 120 seconds and a sample timestamp no more than 300 seconds old or 60 seconds ahead. Compare node `rtc` with computer `date +%s`. |
-| PM2.5 rises but the fan stays off | Check the calibrated inlet value and mode. In `last.flags`, mask `0x01` indicates a fan stall and `0x02` indicates stale inlet data. The server skips either fault. On missing inlet data the node holds its previous target. |
-| `#FAN_STALL` or no RPM | Return to manual zero. Disconnect power before checking the fan supply, obstruction and FG feedback wiring. Clear the latch with serial `s` only after correcting the cause. |
-| Forecast missing or `weather_ok` false | Check model files, network access and the amount of hourly history. Hybrid can still choose the measured level from a valid packet. |
+| Không thấy cổng USB hoặc bị từ chối truy cập | Thử cáp có dây dữ liệu và cổng USB khác. Xem `ls -l /dev/serial/by-id/`, `groups` và `fuser /dev/ttyACM0` (cho nút). Nếu cổng thuộc nhóm `dialout`, quyền chỉ có hiệu lực sau khi đăng xuất rồi đăng nhập lại. |
+| MQTT mất kết nối hoặc gateway offline | Xem `data/run/broker.log`, `data/run/app.log` và nhật ký serial của gateway. Kiểm tra địa chỉ IP hiện tại của máy tính, cổng 1884 và tài khoản có khớp không. DHCP có thể đã đổi địa chỉ. |
+| Gateway online nhưng không có gói mới từ nút | Xem `#RX` ở gateway, `#LORA` ở nút, hai ăng-ten và [cài đặt sóng](firmware/include/radio_cfg.h) có giống nhau không. Nếu chỉ thiếu nhật ký dạng chữ, xem `data/run/mqtt.log`. |
+| Bộ điều khiển bỏ qua, không gửi lệnh | Đọc `action` trong `data/controller.jsonl`. Kiểm tra chế độ 2, gói nhận trong vòng 120 giây, giờ của số đo không cũ quá 300 giây và không sớm quá 60 giây. So `rtc` của nút với `date +%s` trên máy tính. |
+| PM2.5 tăng nhưng quạt vẫn tắt | Kiểm tra số đo cửa hút đã hiệu chỉnh và chế độ. Trong `last.flags`, bit `0x01` là quạt kẹt, `0x02` là số đo cửa hút quá cũ. Gặp một trong hai lỗi này, máy chủ không gửi lệnh. Khi mất số đo cửa hút, nút giữ mức đích trước đó. |
+| `#FAN_STALL` hoặc không có RPM | Đưa về thủ công mức 0. **Ngắt nguồn trước khi** kiểm tra nguồn quạt, vật cản và dây phản hồi FG. Chỉ xóa lỗi bằng lệnh serial `s` sau khi đã sửa nguyên nhân. |
+| Thiếu dự báo hoặc `weather_ok` là false | Kiểm tra tệp mô hình, kết nối mạng và số giờ dữ liệu đã có. Hybrid vẫn chọn được mức theo số đo nếu gói hợp lệ. |
 
-For more detail, see the [server API](server/README.md), [node firmware](firmware/node_idf/main/main.cpp), [hybrid thresholds](firmware/include/control.h) and [bench script](scripts/bench.sh).
+Xem thêm: [API của máy chủ](server/README.md), [firmware của nút](firmware/node_idf/main/main.cpp), [các ngưỡng hybrid](firmware/include/control.h) và [script vận hành](scripts/bench.sh).
