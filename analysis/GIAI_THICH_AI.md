@@ -328,7 +328,7 @@ Những con số trong ngoặc là **siêu tham số**, tức cài đặt do ng�
 | `early_stopping_rounds=100` | Nếu thêm 100 cây mà điểm thi thử không khá hơn thì dừng |
 | `subsample`, `colsample_bytree` = 0.8 | Mỗi cây chỉ xem 80 % ví dụ và 80 % manh mối, để các cây không giống hệt nhau |
 
-Nhờ dừng sớm, mô hình thật chỉ dùng **181 cây**. Học quá lâu, máy sẽ thuộc lòng sách bài tập mà làm kém ở đề mới; hiện tượng này gọi là **quá khớp**. Nhóm chưa thử các giá trị khác cho độ sâu và tốc độ học, nên chưa biết đây có phải bộ cài đặt tốt nhất.
+Nhờ dừng sớm, mô hình thật chỉ dùng **181 cây**. Học quá lâu, máy sẽ thuộc lòng sách bài tập mà làm kém ở đề mới; hiện tượng này gọi là **quá khớp**. Nhóm đã thử 36 bộ cài đặt khác nhau về độ sâu, tốc độ học và cỡ nhánh tối thiểu ([g12_xgb_sweep.py](g12_xgb_sweep.py)). Điểm thi thử chỉ chênh từ 12,22 đến 12,55; bộ đứng đầu khi thi thật đạt 14,06, ngang với 14,05 của bộ đang dùng. Vì vậy cài đặt cũ được giữ nguyên.
 
 Tham số `log_target` cho phép thử hai cách ghi đáp án: số bụi thường, hoặc logarit của nó (làm các đợt bụi cực lớn bớt lấn át). Mã thử cả hai rồi chọn theo điểm thi thử:
 

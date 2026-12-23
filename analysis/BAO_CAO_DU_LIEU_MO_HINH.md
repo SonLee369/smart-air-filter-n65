@@ -88,7 +88,8 @@ Với số liệu 5 phút, XGBoost giảm RMSE 11,9 % (15 phút) và 8,1 % (30 p
 | Thang log hay gốc | RMSE kiểm định 12,32 so với 12,33 [DL] | Gần như không khác |
 | Hiệu chỉnh Duan (×1,0437) | Độ lệch −1,58 → +0,57; RMSE 14,05 → 14,01 [DL] | Sửa lỗi dự báo thấp, hầu như không đổi RMSE |
 | LSTM hay GRU, hạt giống | Lệch chuẩn RMSE 0,04–0,10 ở 1–3 giờ; 0,20–0,47 ở 6–24 giờ [DL] | Ở 24 giờ, dao động hạt giống lớn hơn chênh lệch XGBoost–LSTM |
-| Độ sâu, tốc độ học, tỉ lệ mẫu, L2 | **Chưa quét** | Cây sâu hơn dễ quá khớp; tốc độ học nhỏ cần nhiều cây hơn [LT] |
+| Độ sâu 3–8, tốc độ học 0,01–0,1, min_child_weight 1–20 | 36 cấu hình: RMSE kiểm định 12,22–12,55; cấu hình đứng đầu (3; 0,03; 20) đạt 14,06 trên tập kiểm tra, cấu hình đang dùng 14,05 [DL] | Ít nhạy; cây nông hơn hơi tốt trên kiểm định (`g12_xgb_sweep.py`) |
+| Tỉ lệ mẫu, tỉ lệ cột, L2 của XGBoost | **Chưa quét** | |
 | Số đơn vị, dropout, cửa sổ 24 giờ | **Chưa quét** | Chưa biết cấu hình hiện tại có tối ưu không |
 
 ## 4. Mô hình chọn mức quạt
@@ -239,7 +240,7 @@ Xếp theo mức ảnh hưởng.
 | 2 | Đo công suất quạt theo mức | S_E là 17 % hay 2 %? | Có |
 | – | Mô phỏng hybrid với XGBoost và với `du` | **Đã làm 23/12**, mục 6.1: tùy đường η | Không |
 | 4 | Đánh giá XGBoost khi thiếu `pm_lag23` và khi giờ chưa đủ | Sai số thật lúc vận hành? | Không |
-| 5 | Quét XGBoost: độ sâu 3/4/6/8, tốc độ học 0,01/0,03/0,1, min_child_weight 1/5/20 | Cấu hình hiện tại đã tốt chưa? | Không |
+| – | Quét XGBoost 36 cấu hình | **Đã làm 23/12**, mục 3.3: cấu hình hiện tại đủ tốt | Không |
 | 6 | Cho XGBoost đủ 24 độ trễ ở 6 và 24 giờ | GRU hơn do kiến trúc hay do đầu vào? | Không |
 | 7 | Quét GRU: 32/64/128 đơn vị, cửa sổ 12/24/48 giờ | Có cải thiện tầm 6–24 giờ? | Không |
 | 8 | Bootstrap cho `du` so với ngoại suy; thêm số liệu trạm | 36 so với 30 có ý nghĩa? | Không |

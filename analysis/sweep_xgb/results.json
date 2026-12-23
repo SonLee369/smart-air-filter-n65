@@ -1,0 +1,358 @@
+{
+ "n_configs": 36,
+ "rows_sorted_by_val": [
+  {
+   "max_depth": 3,
+   "learning_rate": 0.03,
+   "min_child_weight": 20,
+   "trees": 508,
+   "train_RMSE": 12.72,
+   "val_RMSE": 12.221
+  },
+  {
+   "max_depth": 3,
+   "learning_rate": 0.01,
+   "min_child_weight": 5,
+   "trees": 1395,
+   "train_RMSE": 12.708,
+   "val_RMSE": 12.231
+  },
+  {
+   "max_depth": 3,
+   "learning_rate": 0.03,
+   "min_child_weight": 1,
+   "trees": 344,
+   "train_RMSE": 12.835,
+   "val_RMSE": 12.244
+  },
+  {
+   "max_depth": 3,
+   "learning_rate": 0.01,
+   "min_child_weight": 20,
+   "trees": 1051,
+   "train_RMSE": 12.839,
+   "val_RMSE": 12.254
+  },
+  {
+   "max_depth": 3,
+   "learning_rate": 0.03,
+   "min_child_weight": 5,
+   "trees": 344,
+   "train_RMSE": 12.839,
+   "val_RMSE": 12.254
+  },
+  {
+   "max_depth": 3,
+   "learning_rate": 0.01,
+   "min_child_weight": 1,
+   "trees": 1048,
+   "train_RMSE": 12.825,
+   "val_RMSE": 12.258
+  },
+  {
+   "max_depth": 3,
+   "learning_rate": 0.1,
+   "min_child_weight": 1,
+   "trees": 291,
+   "train_RMSE": 12.461,
+   "val_RMSE": 12.258
+  },
+  {
+   "max_depth": 4,
+   "learning_rate": 0.03,
+   "min_child_weight": 20,
+   "trees": 225,
+   "train_RMSE": 12.767,
+   "val_RMSE": 12.294
+  },
+  {
+   "max_depth": 4,
+   "learning_rate": 0.03,
+   "min_child_weight": 5,
+   "trees": 225,
+   "train_RMSE": 12.725,
+   "val_RMSE": 12.305
+  },
+  {
+   "max_depth": 4,
+   "learning_rate": 0.1,
+   "min_child_weight": 5,
+   "trees": 65,
+   "train_RMSE": 12.751,
+   "val_RMSE": 12.309
+  },
+  {
+   "max_depth": 3,
+   "learning_rate": 0.1,
+   "min_child_weight": 20,
+   "trees": 99,
+   "train_RMSE": 12.887,
+   "val_RMSE": 12.31
+  },
+  {
+   "max_depth": 4,
+   "learning_rate": 0.01,
+   "min_child_weight": 20,
+   "trees": 599,
+   "train_RMSE": 12.829,
+   "val_RMSE": 12.31
+  },
+  {
+   "max_depth": 6,
+   "learning_rate": 0.01,
+   "min_child_weight": 20,
+   "trees": 481,
+   "train_RMSE": 12.277,
+   "val_RMSE": 12.317
+  },
+  {
+   "max_depth": 6,
+   "learning_rate": 0.03,
+   "min_child_weight": 5,
+   "trees": 181,
+   "train_RMSE": 12.046,
+   "val_RMSE": 12.323
+  },
+  {
+   "max_depth": 6,
+   "learning_rate": 0.03,
+   "min_child_weight": 1,
+   "trees": 190,
+   "train_RMSE": 11.911,
+   "val_RMSE": 12.331
+  },
+  {
+   "max_depth": 3,
+   "learning_rate": 0.1,
+   "min_child_weight": 5,
+   "trees": 84,
+   "train_RMSE": 12.946,
+   "val_RMSE": 12.332
+  },
+  {
+   "max_depth": 4,
+   "learning_rate": 0.1,
+   "min_child_weight": 1,
+   "trees": 61,
+   "train_RMSE": 12.782,
+   "val_RMSE": 12.338
+  },
+  {
+   "max_depth": 6,
+   "learning_rate": 0.01,
+   "min_child_weight": 5,
+   "trees": 464,
+   "train_RMSE": 12.163,
+   "val_RMSE": 12.34
+  },
+  {
+   "max_depth": 4,
+   "learning_rate": 0.03,
+   "min_child_weight": 1,
+   "trees": 189,
+   "train_RMSE": 12.863,
+   "val_RMSE": 12.357
+  },
+  {
+   "max_depth": 8,
+   "learning_rate": 0.01,
+   "min_child_weight": 20,
+   "trees": 405,
+   "train_RMSE": 11.683,
+   "val_RMSE": 12.359
+  },
+  {
+   "max_depth": 8,
+   "learning_rate": 0.03,
+   "min_child_weight": 5,
+   "trees": 198,
+   "train_RMSE": 10.613,
+   "val_RMSE": 12.36
+  },
+  {
+   "max_depth": 6,
+   "learning_rate": 0.01,
+   "min_child_weight": 1,
+   "trees": 463,
+   "train_RMSE": 12.092,
+   "val_RMSE": 12.368
+  },
+  {
+   "max_depth": 4,
+   "learning_rate": 0.01,
+   "min_child_weight": 5,
+   "trees": 518,
+   "train_RMSE": 12.93,
+   "val_RMSE": 12.369
+  },
+  {
+   "max_depth": 6,
+   "learning_rate": 0.1,
+   "min_child_weight": 5,
+   "trees": 46,
+   "train_RMSE": 12.177,
+   "val_RMSE": 12.369
+  },
+  {
+   "max_depth": 8,
+   "learning_rate": 0.01,
+   "min_child_weight": 5,
+   "trees": 435,
+   "train_RMSE": 10.981,
+   "val_RMSE": 12.373
+  },
+  {
+   "max_depth": 4,
+   "learning_rate": 0.01,
+   "min_child_weight": 1,
+   "trees": 518,
+   "train_RMSE": 12.932,
+   "val_RMSE": 12.377
+  },
+  {
+   "max_depth": 8,
+   "learning_rate": 0.03,
+   "min_child_weight": 20,
+   "trees": 139,
+   "train_RMSE": 11.632,
+   "val_RMSE": 12.382
+  },
+  {
+   "max_depth": 4,
+   "learning_rate": 0.1,
+   "min_child_weight": 20,
+   "trees": 55,
+   "train_RMSE": 12.924,
+   "val_RMSE": 12.393
+  },
+  {
+   "max_depth": 6,
+   "learning_rate": 0.03,
+   "min_child_weight": 20,
+   "trees": 138,
+   "train_RMSE": 12.451,
+   "val_RMSE": 12.401
+  },
+  {
+   "max_depth": 8,
+   "learning_rate": 0.1,
+   "min_child_weight": 20,
+   "trees": 39,
+   "train_RMSE": 11.763,
+   "val_RMSE": 12.405
+  },
+  {
+   "max_depth": 6,
+   "learning_rate": 0.1,
+   "min_child_weight": 1,
+   "trees": 39,
+   "train_RMSE": 12.296,
+   "val_RMSE": 12.442
+  },
+  {
+   "max_depth": 6,
+   "learning_rate": 0.1,
+   "min_child_weight": 20,
+   "trees": 36,
+   "train_RMSE": 12.648,
+   "val_RMSE": 12.473
+  },
+  {
+   "max_depth": 8,
+   "learning_rate": 0.01,
+   "min_child_weight": 1,
+   "trees": 368,
+   "train_RMSE": 11.073,
+   "val_RMSE": 12.48
+  },
+  {
+   "max_depth": 8,
+   "learning_rate": 0.03,
+   "min_child_weight": 1,
+   "trees": 119,
+   "train_RMSE": 11.159,
+   "val_RMSE": 12.519
+  },
+  {
+   "max_depth": 8,
+   "learning_rate": 0.1,
+   "min_child_weight": 1,
+   "trees": 39,
+   "train_RMSE": 10.91,
+   "val_RMSE": 12.536
+  },
+  {
+   "max_depth": 8,
+   "learning_rate": 0.1,
+   "min_child_weight": 5,
+   "trees": 35,
+   "train_RMSE": 11.447,
+   "val_RMSE": 12.545
+  }
+ ],
+ "val_RMSE_range": [
+  12.221,
+  12.545
+ ],
+ "current": [
+  6,
+  0.03,
+  5
+ ],
+ "current_rank": 14,
+ "current_seed_val_RMSE": [
+  12.39,
+  12.361,
+  12.36,
+  12.336,
+  12.378
+ ],
+ "best": [
+  3,
+  0.03,
+  20
+ ],
+ "mean_val_RMSE_by": {
+  "max_depth": {
+   "3": 12.262,
+   "4": 12.339,
+   "6": 12.374,
+   "8": 12.44
+  },
+  "learning_rate": {
+   "0.01": 12.336,
+   "0.03": 12.333,
+   "0.1": 12.392
+  },
+  "min_child_weight": {
+   "1": 12.376,
+   "5": 12.342,
+   "20": 12.343
+  }
+ },
+ "val_gain_ci95": [
+  -0.023,
+  0.24
+ ],
+ "test": {
+  "Persistence": {
+   "MAE": 8.9,
+   "RMSE": 15.87,
+   "R2": 0.777
+  },
+  "current": {
+   "MAE": 8.21,
+   "RMSE": 14.05,
+   "R2": 0.825
+  },
+  "best": {
+   "MAE": 8.23,
+   "RMSE": 14.06,
+   "R2": 0.825
+  }
+ },
+ "test_gain_ci95": [
+  -0.096,
+  0.084
+ ]
+}
