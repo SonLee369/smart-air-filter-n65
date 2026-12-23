@@ -2,7 +2,7 @@
 
 Tài liệu này kể lại việc nhóm đã làm với dữ liệu và AI: lấy số liệu ở đâu, dạy máy ra sao, máy học được đến mức nào, và kết quả đó giúp gì cho chiếc quạt. Bạn không cần biết lập trình. Mỗi phần có đoạn mã thật kèm lời giải thích; bỏ qua khung mã bạn vẫn theo dõi được.
 
-**Phạm vi:** các script Python trong `analysis/` và bộ điều khiển trên máy chủ trong `server/`, đọc ngày 23/12/2026. Phần mã nằm trong thiết bị có tài liệu riêng: [firmware/GIAI_THICH_MA_NGUON.md](../firmware/GIAI_THICH_MA_NGUON.md). Bản dành cho người có chuyên môn: [BAO_CAO_DU_LIEU_MO_HINH.md](BAO_CAO_DU_LIEU_MO_HINH.md).
+**Phạm vi:** các script Python trong `analysis/` và bộ điều khiển trên máy chủ trong `server/`, đọc ngày 23/12/2026. Phần mã nằm trong thiết bị có tài liệu riêng: [firmware/phan_tich_firmware.md](../firmware/phan_tich_firmware.md). Bản dành cho người có chuyên môn: [BAO_CAO_DU_LIEU_MO_HINH.md](BAO_CAO_DU_LIEU_MO_HINH.md).
 
 **Ba loại con số.** Tài liệu dùng số từ các tệp kết quả đã lưu, không huấn luyện lại. Độ tin cậy của chúng khác nhau, nên mỗi kết quả đều ghi rõ loại:
 
@@ -470,7 +470,17 @@ Mạng khởi đầu bằng các con số ngẫu nhiên, nên nhóm dạy ba l�
 
 ![Sai số khi dự báo xa dần](figs/g2_2_horizons.png)
 
-Ở một giờ, chưa thể nói XGBoost và GRU ai hơn ai. Ở 6 và 24 giờ, GRU hơn thật. Hệ thống dùng XGBoost cho dự báo một giờ, khoảng mà nó có sai số thấp nhất trong bảng. Cuộc so tài ở 6 và 24 giờ cũng chưa hẳn công bằng: GRU được xem đủ 24 giờ, còn XGBoost chỉ được xem bốn thời điểm.
+Ở một giờ, chưa thể nói XGBoost và GRU ai hơn ai. Nhóm đã thử thêm 18 bộ cài đặt cho LSTM và GRU ([g13_rnn_sweep.py](g13_rnn_sweep.py)); bộ đứng đầu khi thi thử đạt 14,45 khi thi thật, vẫn chưa hơn 14,05 của XGBoost. Ở 6 và 24 giờ, GRU hơn thật. Hệ thống dùng XGBoost cho dự báo một giờ, khoảng mà nó có sai số thấp nhất trong bảng. Cuộc so tài ở 6 và 24 giờ cũng chưa hẳn công bằng: GRU được xem đủ 24 giờ, còn XGBoost chỉ được xem bốn thời điểm.
+
+Nhóm đã thử thêm hai việc để cải thiện ([g14_rnn_sweep2.py](g14_rnn_sweep2.py), [g15_improve.py](g15_improve.py)). Cho XGBoost xem đủ 24 giờ và lấy trung bình với GRU đã tinh chỉnh, sai số đổi như sau:
+
+| Đoán trước | XGBoost đang dùng | XGBoost xem đủ 24 giờ | GRU đã tinh chỉnh | Trung bình hai mô hình |
+|---|---|---|---|---|
+| 1 giờ | **14,05** | 14,36 | 14,42 | 14,31 |
+| 6 giờ | 22,72 | 21,72 | 21,52 | **21,23** |
+| 24 giờ | 25,88 | 25,88 | **25,16** | 25,32 |
+
+Ở 6 và 24 giờ, lấy trung bình giúp giảm sai số thật. Ở một giờ thì chưa thấy lợi, nên hệ thống giữ mô hình cũ.
 
 ### Dự báo 15 và 30 phút
 

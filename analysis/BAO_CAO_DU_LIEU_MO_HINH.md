@@ -72,11 +72,21 @@ RMSE (µg/m³); trong ngoặc là mức giảm so với Persistence. LSTM/GRU l�
 | 6 giờ | 30,75 | 22,72 (26,1 %) | 21,74 (29,3 %) | **21,53** (30,0 %) |
 | 24 giờ | 31,39 | 25,88 (17,6 %) | 25,54 (18,6 %) | **25,22** (19,7 %) |
 
-Ở 1 giờ, XGBoost và GRU không khác nhau có ý nghĩa thống kê. Ở 6 và 24 giờ, GRU tốt hơn, khoảng tin cậy 95 % của mức giảm RMSE là 0,60–1,79 và 0,08–1,26.
+Ở 1 giờ, XGBoost và GRU không khác nhau có ý nghĩa thống kê, kể cả sau khi quét 18 cấu hình LSTM/GRU: cấu hình được chọn (GRU, 64 đơn vị, cửa sổ 48 giờ) đạt 14,45, khoảng tin cậy 95 % của mức giảm RMSE so với XGBoost là −1,34 đến 0,29 (`g13_rnn_sweep.py`). Ở 6 và 24 giờ, GRU tốt hơn, khoảng tin cậy 95 % của mức giảm RMSE là 0,60–1,79 và 0,08–1,26.
 
 **Lưu ý khi so XGBoost với GRU:** đầu vào không ngang nhau. GRU thấy đủ 24 giờ quá khứ; XGBoost chỉ có bốn độ trễ. `pm_lag23` là "cùng giờ hôm trước" khi dự báo 1 giờ, nhưng ở 6 giờ thì phải là trễ 18. Một phần lợi thế của GRU có thể đến từ chỗ này [LT].
 
 Với số liệu 5 phút, XGBoost giảm RMSE 11,9 % (15 phút) và 8,1 % (30 phút), nhưng cả hai khoảng tin cậy đều chứa 0. Tập kiểm tra chỉ dài khoảng 6 ngày, chưa đủ để kết luận.
+
+**Thử cải thiện (23/12, `g15_improve.py`).** Chọn bằng kiểm định cuốn chiếu 4 đoạn trên 85 % dữ liệu đầu; tập kiểm tra chỉ chấm sau khi chọn. RMSE trên tập kiểm tra [DL]:
+
+| Tầm | XGBoost hiện tại | XGBoost cải tiến | GRU đã tinh chỉnh | Kết hợp (tỉ trọng XGBoost) | KTC 95 % mức giảm của Kết hợp |
+|---|---|---|---|---|---|
+| 1 giờ | 14,05 | 14,36 | 14,42 | 14,31 (0,45) | −1,08 đến 0,32 |
+| 6 giờ | 22,72 | 21,72 | 21,52 | 21,23 (0,50) | 1,05 đến 1,94 |
+| 24 giờ | 25,88 | 25,88 | 25,16 | 25,32 (0,70) | 0,32 đến 0,85 |
+
+XGBoost cải tiến dùng thêm đủ 24 độ trễ, trung bình và độ lệch chuẩn 12/24 giờ, thay đổi 3 giờ của gió, áp suất, lớp biên; ở 1 giờ học mức thay đổi theo thang log, ở 6 và 24 giờ học thang gốc. Kiểm định cuốn chiếu chọn "Kết hợp" ở cả ba tầm. Ở 1 giờ, nó giảm RMSE từ 12,55 xuống 11,99 trên cuốn chiếu nhưng không giảm trên tập kiểm tra, nên mô hình đang chạy được giữ nguyên. Tham số GRU được chọn trên tập kiểm định, vốn trùng một phần với các đoạn cuốn chiếu, nên điểm cuốn chiếu của GRU hơi lạc quan.
 
 ### 3.3. Tham số ảnh hưởng thế nào
 
@@ -87,10 +97,11 @@ Với số liệu 5 phút, XGBoost giảm RMSE 11,9 % (15 phút) và 8,1 % (30 p
 | Thêm CAMS(t) | RMSE 15,36 → 14,44 ở 1 giờ; không có lợi ở 24 giờ [DL] | Có ích khi ít dữ liệu; chưa hơn mô hình dùng đủ lịch sử |
 | Thang log hay gốc | RMSE kiểm định 12,32 so với 12,33 [DL] | Gần như không khác |
 | Hiệu chỉnh Duan (×1,0437) | Độ lệch −1,58 → +0,57; RMSE 14,05 → 14,01 [DL] | Sửa lỗi dự báo thấp, hầu như không đổi RMSE |
+| Số đơn vị 32–128, cửa sổ 12–48 giờ của LSTM/GRU (1 giờ) | 18 cấu hình: RMSE kiểm định 12,25–12,36 [DL] | Ít nhạy; thêm đơn vị hay kéo dài cửa sổ gần như không giúp |
 | LSTM hay GRU, hạt giống | Lệch chuẩn RMSE 0,04–0,10 ở 1–3 giờ; 0,20–0,47 ở 6–24 giờ [DL] | Ở 24 giờ, dao động hạt giống lớn hơn chênh lệch XGBoost–LSTM |
 | Độ sâu 3–8, tốc độ học 0,01–0,1, min_child_weight 1–20 | 36 cấu hình: RMSE kiểm định 12,22–12,55; cấu hình đứng đầu (3; 0,03; 20) đạt 14,06 trên tập kiểm tra, cấu hình đang dùng 14,05 [DL] | Ít nhạy; cây nông hơn hơi tốt trên kiểm định (`g12_xgb_sweep.py`) |
 | Tỉ lệ mẫu, tỉ lệ cột, L2 của XGBoost | **Chưa quét** | |
-| Số đơn vị, dropout, cửa sổ 24 giờ | **Chưa quét** | Chưa biết cấu hình hiện tại có tối ưu không |
+| Tốc độ học, số lớp, dropout của LSTM/GRU; thêm số đơn vị và cửa sổ ở 6 và 24 giờ | Quét từng bước (`g14_rnn_sweep2.py`). GRU tốt nhất so với GRU cũ trên tập kiểm tra: 1 giờ 14,42/14,46; 6 giờ 21,52/21,75; 24 giờ 25,16/25,55 [DL] | Có ích ở 6 và 24 giờ, không rõ ở 1 giờ; tham số tốt nhất khác nhau theo tầm |
 
 ## 4. Mô hình chọn mức quạt
 
@@ -241,8 +252,8 @@ Xếp theo mức ảnh hưởng.
 | – | Mô phỏng hybrid với XGBoost và với `du` | **Đã làm 23/12**, mục 6.1: tùy đường η | Không |
 | 4 | Đánh giá XGBoost khi thiếu `pm_lag23` và khi giờ chưa đủ | Sai số thật lúc vận hành? | Không |
 | – | Quét XGBoost 36 cấu hình | **Đã làm 23/12**, mục 3.3: cấu hình hiện tại đủ tốt | Không |
-| 6 | Cho XGBoost đủ 24 độ trễ ở 6 và 24 giờ | GRU hơn do kiến trúc hay do đầu vào? | Không |
-| 7 | Quét GRU: 32/64/128 đơn vị, cửa sổ 12/24/48 giờ | Có cải thiện tầm 6–24 giờ? | Không |
+| – | Cho XGBoost đủ 24 độ trễ ở 6 và 24 giờ | **Đã làm 23/12**, mục 3.2: ở 6 giờ phần lớn khoảng cách do đầu vào; ở 24 giờ thì không | Không |
+| – | Quét LSTM/GRU ở 1, 6 và 24 giờ | **Đã làm 23/12**, mục 3.3 | Không |
 | 8 | Bootstrap cho `du` so với ngoại suy; thêm số liệu trạm | 36 so với 30 có ý nghĩa? | Không |
 
 Khi quét, chọn cấu hình trên tập kiểm định và chỉ chạm tập kiểm tra một lần ở cuối. Kết quả nên ghi vào thư mục riêng vì `g2_control_sim.py` và các script gọi nó ghi đè JSON hiện có.

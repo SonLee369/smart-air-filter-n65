@@ -4,7 +4,7 @@ Nút ESP32-S3 đo PM2.5 ở cửa hút và điều khiển quạt. Gateway ESP32
 
 Các lệnh dùng Bash, chạy từ thư mục `~/thesis-finally`. Nếu hệ thống đã cài đặt xong, bắt đầu từ mục ngay bên dưới. Cài mới thì xem [cài đặt lần đầu](#cài-đặt-lần-đầu). Không có phần cứng thì chuyển thẳng đến [kiểm thử không cần phần cứng](#kiểm-thử-không-cần-phần-cứng).
 
-Muốn hiểu mã nguồn mà không cần biết lập trình, đọc [giải thích firmware](firmware/GIAI_THICH_MA_NGUON.md) và [giải thích phần AI](analysis/GIAI_THICH_AI.md).
+Muốn hiểu mã nguồn mà không cần biết lập trình, đọc [giải thích firmware](firmware/phan_tich_firmware.md) và [giải thích phần AI](analysis/phan_tich_AI_data_training_.md).
 
 ## Khởi động hằng ngày
 
